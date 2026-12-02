@@ -4,7 +4,7 @@
 
 
 
-$version = "1.4.1"
+$version = "1.4.2"
 
 $repoRoot = $PSScriptRoot
 
