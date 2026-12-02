@@ -1,5 +1,7 @@
 package com.snakeusbip.ui.settings
 
+import com.snakeusbip.BuildConfig
+
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -169,9 +171,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun checkForUpdates() {
         val currentVersion = try {
             @Suppress("DEPRECATION")
-            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.3.0"
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: BuildConfig.VERSION_NAME
         } catch (_: Exception) {
-            "1.3.0"
+            BuildConfig.VERSION_NAME
         }
         _updateState.value = UpdateUiState.Checking
         viewModelScope.launch(Dispatchers.IO) {

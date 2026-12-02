@@ -24,15 +24,16 @@ public class UpdateService : IUpdateService
     private readonly ILogger<UpdateService> _logger;
     private readonly IEnvironmentService _env;
     private readonly HttpClient _httpClient;
+    public string CurrentVersion => _currentVersion;
 
     public UpdateService(ILogger<UpdateService> logger, IEnvironmentService env)
     {
         _logger = logger;
         _env = env;
         _currentVersion = System.Reflection.Assembly.GetExecutingAssembly()
-            .GetName().Version?.ToString(3) ?? "1.3.0";
+            .GetName().Version?.ToString(3) ?? "1.4.1";
         _httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
-        _httpClient.DefaultRequestHeaders.Add("User-Agent", "SnakeUSBIP-WPF/1.3.0");
+        _httpClient.DefaultRequestHeaders.Add("User-Agent", $"SnakeUSBIP-WPF/{_currentVersion}");
     }
 
     public async Task<UpdateInfo> CheckForUpdatesAsync(CancellationToken ct = default)

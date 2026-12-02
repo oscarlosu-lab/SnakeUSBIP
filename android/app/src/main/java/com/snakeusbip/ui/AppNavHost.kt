@@ -1,5 +1,7 @@
 package com.snakeusbip.ui
 
+import com.snakeusbip.BuildConfig
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -78,7 +80,7 @@ fun AppNavHost(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = "SnakeUSBIP",
+                            text = "SnakeUSBIP v${BuildConfig.VERSION_NAME}",
                             color = Color.White,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold

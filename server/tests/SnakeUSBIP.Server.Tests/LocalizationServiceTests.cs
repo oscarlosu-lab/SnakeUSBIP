@@ -50,6 +50,16 @@ public class LocalizationServiceTests
         Assert.Contains("192.168.1.100:3240", formattedIp);
     }
 
+    [Theory]
+    [InlineData("es", "🌐 SnakeUSBIP Server v1.4.1 — Servidor USB/IP para Windows")]
+    [InlineData("en", "🌐 SnakeUSBIP Server v1.4.1 — Windows USB/IP Server")]
+    public void LocalizationService_FormatsServerStartedVersion(string language, string expected)
+    {
+        var message = _loc.GetFormattedText("log_server_started", language, "1.4.1");
+
+        Assert.Equal(expected, message);
+    }
+
     [Fact]
     public void LocalizationService_FallbackToEnglish()
     {

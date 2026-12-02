@@ -7,6 +7,7 @@ namespace SnakeUSBIP.Services.Interfaces;
 
 public interface IUpdateService
 {
+    string CurrentVersion { get; }
     Task<UpdateInfo> CheckForUpdatesAsync(CancellationToken ct = default);
     Task<OperationResult> StartUpdateAsync(
         string downloadUrl,
