@@ -1,5 +1,14 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.4.2] - 2026-12-02
+
+### Fixed
+- **English Translations & Bilingual Installers (`#27`)**: Removed duplicate `btn_pair` dictionary entry overriding English text, localized `PairServerDialog` and runtime pairing/API-token/attach-mode log messages, and localized Client and Server Inno Setup tasks/shortcuts via `[CustomMessages]`.
+- **CIDR-Aware Subnet Discovery (`#28`)**: Replaced hardcoded `/24` assumption with actual interface `IPv4Mask` detection (`NetworkScanner.BuildCidrFromInterface`), real subnet broadcast UDP `3241` probing, bounded TCP scan concurrency (`96`), and a `4094`-host window centered on the local IP for large subnets.
+
+### Added
+- **Dynamic Version Display**: Unified version display across Client, Server, macOS, and Android (`3e89865`).
+
 ## [1.4.1] - 2026-11-28
 
 > **Migration Notice:** `SnakeUSBIP` is being migrated into [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere). `SnakeUSBIP` acts as the staging branch for new improvements prior to full stabilization, while `USBAnywhere` is the final production product.
