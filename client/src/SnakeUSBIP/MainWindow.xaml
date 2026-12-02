@@ -36,7 +36,7 @@
 
                 <!-- Logo and Title -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
-                    <TextBlock Text="🌐 SnakeUSBIP" 
+                    <TextBlock x:Name="txtAppTitle" Text="🌐 SnakeUSBIP"
                                FontSize="18" FontWeight="Bold" 
                                Foreground="{DynamicResource AccentOrange}"
                                VerticalAlignment="Center"/>

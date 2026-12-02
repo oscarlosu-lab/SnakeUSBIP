@@ -1228,8 +1228,11 @@ public partial class MainWindow : Window
 
     private void UpdateUITexts()
     {
-        Title = $"{_localization.GetText("title_main", _currentLanguage)} - {_localization.GetText("subtitle_main", _currentLanguage)}";
-        if (txtTitleSubtitle != null) txtTitleSubtitle.Text = _localization.GetText("subtitle_main", _currentLanguage);
+        var appTitle = $"{_localization.GetText("title_main", _currentLanguage)} v{_updates.CurrentVersion}";
+        var subtitle = _localization.GetText("subtitle_main", _currentLanguage);
+        Title = $"{appTitle} - {subtitle}";
+        if (txtAppTitle != null) txtAppTitle.Text = $"🌐 {appTitle}";
+        if (txtTitleSubtitle != null) txtTitleSubtitle.Text = subtitle;
         btnLanguage.Content = _currentLanguage == "es" ? "🌐 ES" : "🌐 EN";
         btnLanguage.ToolTip = _localization.GetText("tooltip_lang", _currentLanguage);
         btnTheme.ToolTip = _localization.GetText("tooltip_theme", _currentLanguage);

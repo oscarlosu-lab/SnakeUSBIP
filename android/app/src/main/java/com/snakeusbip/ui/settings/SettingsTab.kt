@@ -1,5 +1,7 @@
 package com.snakeusbip.ui.settings
 
+import com.snakeusbip.BuildConfig
+
 import com.snakeusbip.ui.components.TvSwitch
 import com.snakeusbip.ui.components.tvFocusRing
 import androidx.compose.foundation.background
@@ -533,7 +535,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "USBAnywhere Android v1.0.0 • Open Source",
+                    text = "USBAnywhere Android v${BuildConfig.VERSION_NAME} • Open Source",
                     color = Color.Gray,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium

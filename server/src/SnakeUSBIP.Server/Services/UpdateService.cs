@@ -17,7 +17,8 @@ public class UpdateService
     private const string GITHUB_REPO = "oscarlosu-lab/SnakeUSBIP-Server";
     private const string GITHUB_MONOREPO = "oscarlosu-lab/SnakeUSBIP";
     private static readonly string APP_VERSION = System.Reflection.Assembly.GetExecutingAssembly()
-        .GetName().Version?.ToString(3) ?? "1.3.0";
+        .GetName().Version?.ToString(3) ?? "1.4.1";
+    public static string CurrentVersion => APP_VERSION;
 
     public async Task<UpdateInfo> CheckForUpdatesAsync()
     {
