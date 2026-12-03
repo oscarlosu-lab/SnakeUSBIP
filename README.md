@@ -2,7 +2,7 @@
 
 🌐 **Language / Idioma:** **English** | [Español](README_ES.md)
 
-**v1.4.2** | [🌍 Official Website](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases & Downloads](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Final Product)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [📖 User Manual](docs/USAGE_EN.md) | [🌐 VPN Connection](docs/VPN_INTERNET_EN.md)
+**v1.4.3** | [🌍 Official Website](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases & Downloads](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Final Product)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [📖 User Manual](docs/USAGE_EN.md) | [🌐 VPN Connection](docs/VPN_INTERNET_EN.md)
 
 > [!IMPORTANT]
 > **Migration Notice — Moving to [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere):** `SnakeUSBIP` is currently being migrated into **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**. `SnakeUSBIP` serves as the staging and testing branch where new improvements are introduced before full validation, while **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)** is the final, recommended production product.
@@ -41,7 +41,7 @@ The project continues to evolve through a mix of usability, interoperability, an
 
 ## ⚔️ Why Switch from VirtualHere to SnakeUSBIP?
 
-| Feature | **SnakeUSBIP v1.4.2** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
+| Feature | **SnakeUSBIP v1.4.3** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
 | :--- | :---: | :---: | :---: | :---: |
 | **Price & License** | **100% Free & Open Source (GPLv3)** | $49.00 USD / Server | ~$15–$30+ / mo SaaS | $159.00+ USD |
 | **Simultaneous Devices (Free)** | **♾️ Unlimited** | ⚠️ 1 Device Only | ❌ 20-min Trial / 1 Conn | ❌ Trial Expired |
@@ -90,6 +90,13 @@ Connect your diode laser (GRBL/Ruida) and overhead alignment camera simultaneous
 ▶️ **[Watch Diode Laser & LightBurn Camera Tutorial on YouTube](https://www.youtube.com/watch?v=lyqBBE8xdFQ)**
 
 ---
+
+## 🆕 What's New in v1.4.3
+
+- ⚡ **Instant `asInvoker` Server Launch & On-Demand Elevation**: Windows Server now opens immediately as a standard user and elevates only on demand for `usbipd`, batched `netsh -f` firewall rules, or MSI driver setup, with a clickable `USER`/`ADMIN` badge.
+- ⌨️ **Automatic Logitech Unifying / K400 Fix (`LogitechUnifyingQuirk`)**: Automatically switches virtualized Logitech Unifying receivers (`046d:c52b`, `046d:c532`) out of Linux `hid-logitech-dj` mode into standard Windows HID mode after attach and reconnect (VHCI-scoped).
+- 🎮 **Game Controller OEM Names & Portable Driver Detection**: Resolves real wheel/pedal/throttle/HOTAS names from Windows Joystick OEM registry, adds SimRacing/Flight-Sim icons, and checks `HKLM\SOFTWARE\usbipd-win\Devices`.
+- 🙏 **Credits**: Thanks to the **[r/UsbAnywhere K400 fix post](https://www.reddit.com/r/UsbAnywhere/comments/1y9ctvj/fix_for_logitech_k400_connecting_but_not_working/)** and **[@drowhunter](https://github.com/drowhunter)**!
 
 ## 🆕 What's New in v1.4.2
 
@@ -142,14 +149,14 @@ Connect your diode laser (GRBL/Ruida) and overhead alignment camera simultaneous
 ## 📦 Installation
 
 ### Option 1: Portable (No installation required)
-1. Download from [SnakeUSBIP Releases (v1.4.2)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.2):
-   - **Windows x64 (Client + Server Portable)**: `SnakeUSBIP_v1.4.2_Portable_win-x64.zip`
+1. Download from [SnakeUSBIP Releases (v1.4.3)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.3):
+   - **Windows x64 (Client + Server Portable)**: `SnakeUSBIP_v1.4.3_Portable_win-x64.zip`
 2. Extract the ZIP to any folder
 3. Run `SnakeUSBIP.exe` as Administrator
 4. Done!
 
 ### Option 2: Installer (x64 Recommended)
-1. Download `SnakeUSBIP_Setup_v1.4.2.exe` (Client) or `SnakeUSBIP-Server_Setup_v1.4.2.exe` (Server) from [SnakeUSBIP Releases (v1.4.2)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.2)
+1. Download `SnakeUSBIP_Setup_v1.4.3.exe` (Client) or `SnakeUSBIP-Server_Setup_v1.4.3.exe` (Server) from [SnakeUSBIP Releases (v1.4.3)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.3)
 2. Run the installer as Administrator
 3. Follow the installation wizard
 
