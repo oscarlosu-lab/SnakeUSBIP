@@ -1,5 +1,20 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.4.3] - 2026-12-03
+
+### Added & Fixed
+- **Instant `asInvoker` Server Launch & On-Demand Elevation (`app.manifest`, `App.xaml.cs`, `UsbipdService`, `FirewallService`, `DriverInstaller`, `SnakeUSBIP-Server.iss`)**:
+  - Switched Windows Server manifest from `requireAdministrator` to `asInvoker` and installer post-install launch to `runascurrentuser`, eliminating hidden UAC startup delays.
+  - Elevates `usbipd` bind/unbind, in-place `msiexec`/`winget` driver setup, and single-UAC batched `netsh -f` firewall rules on demand, plus clickable `USER`/`ADMIN` header badge (`App.TryRestartAsAdmin()`).
+- **Automatic Logitech Unifying DJ-to-HID Fix (`LogitechUnifyingQuirk`, `UsbipService`, `MainWindow`)**:
+  - Automatically switches virtualized Logitech Unifying receivers (`046d:c52b`, `046d:c532`) from Linux `hid-logitech-dj` mode back to standard Windows HID mode right after attach and on kernel-persistent reconnects, filtered via PnP parents (`CM_Get_Parent`) to USB/IP VHCI devices only.
+- **Strict Portable `usbipd-win` Detection, Game Controller OEM Names & Sim-Rig Icons (`DriverInstaller`, `UsbipdService`, `GameControllerNameService`, `DeviceIconHelper`)**:
+  - Requires `HKLM\SOFTWARE\usbipd-win\Devices` + `APPLICATIONFOLDER\usbipd.exe` before polling, resolves real wheel/pedal/throttle/HOTAS names from the Windows Joystick OEM registry, and adds SimRacing/Flight-Sim vendor icons (`CAMMUS`, `Moza`, `Thrustmaster`, `Fanatec`, `VKB`, `VIRPIL`, `WinWing`).
+- **Verification**: `294/294` .NET xUnit tests (`188` Client + `106` Server) + Android `testDebugUnitTest` passing.
+- **Community Credits**:
+  - Thanks to the **[r/UsbAnywhere community post ("Fix for Logitech K400 connecting but not working")](https://www.reddit.com/r/UsbAnywhere/comments/1y9ctvj/fix_for_logitech_k400_connecting_but_not_working/)** for diagnosing the `hid-logitech-dj` state persistence and sharing the HID output report fix.
+  - Thanks to **[@drowhunter](https://github.com/drowhunter)** for the Windows Server Game Controller OEM name, SimRacing/Flight-Sim icon, and portable `usbipd-win` detection improvements.
+
 ## [1.4.2] - 2026-12-02
 
 ### Fixed

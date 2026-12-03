@@ -1,4 +1,4 @@
-# 📖 Manual de Usuario de SnakeUSBIP v1.4.2
+# 📖 Manual de Usuario de SnakeUSBIP v1.4.3
 
 🌐 **Idioma / Language:** [English](USAGE_EN.md) | **Español**
 
