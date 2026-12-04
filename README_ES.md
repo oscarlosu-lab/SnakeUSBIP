@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v1.4.3** | [🌍 Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases y Descargas](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Producto Final)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [📖 Manual de Usuario](docs/USAGE_ES.md) | [🌐 Conexión VPN](docs/VPN_INTERNET_ES.md)
+**v1.4.4** | [🌍 Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases y Descargas](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Producto Final)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [📖 Manual de Usuario](docs/USAGE_ES.md) | [🌐 Conexión VPN](docs/VPN_INTERNET_ES.md)
 
 > [!IMPORTANT]
 > **Aviso de Migración — Transición hacia [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere):** `SnakeUSBIP` se está migrando a **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**. `SnakeUSBIP` es el repositorio donde se prueban e integran primero las mejoras antes de su validación final, mientras que **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)** es el producto final recomendado.
@@ -33,7 +33,7 @@ Transforma cualquier dispositivo Linux (o PC Windows) en un Hub USB Virtual de a
 
 ## ⚔️ ¿Por qué cambiar de VirtualHere a SnakeUSBIP?
 
-| Característica | **SnakeUSBIP v1.4.3** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
+| Característica | **SnakeUSBIP v1.4.4** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
 | :--- | :---: | :---: | :---: | :---: |
 | **Precio y Licencia** | **100% Gratis y Código Abierto (GPLv3)** | 49,00 USD / Servidor | ~15–30+ USD / mes SaaS | +159,00 USD |
 | **Dispositivos Simultáneos (Free)** | **♾️ Ilimitados** | ⚠️ Solo 1 dispositivo | ❌ Trial 20 min / 1 Conex. | ❌ Trial limitado |
@@ -83,7 +83,7 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 
 ---
 
-## 🆕 Novedades en v1.4.3
+## 🆕 Novedades en v1.4.4
 
 - ⚡ **Arranque Instantáneo (`asInvoker`) y Elevación Bajo Demanda en Servidor**: El Servidor Windows abre al instante como usuario estándar y solo eleva permisos cuando hace falta (`usbipd`, lote único `netsh -f` o MSI), con badge interactivo `USUARIO`/`ADMIN`.
 - ⌨️ **Fix Automático Logitech Unifying / K400 (`LogitechUnifyingQuirk`)**: Saca automáticamente a los receptores Logitech Unifying (`046d:c52b`, `046d:c532`) del modo Linux `hid-logitech-dj` al modo HID estándar de Windows tras conectar o reconectar (acotado al bus VHCI).
@@ -141,14 +141,14 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 ## 📦 Instalación
 
 ### Opción 1: Portable (Sin instalación)
-1. Descarga desde [SnakeUSBIP Releases (v1.4.3)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.3):
-   - **Windows x64 (Cliente + Servidor Portable)**: `SnakeUSBIP_v1.4.3_Portable_win-x64.zip`
+1. Descarga desde [SnakeUSBIP Releases (v1.4.4)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.4):
+   - **Windows x64 (Cliente + Servidor Portable)**: `SnakeUSBIP_v1.4.4_Portable_win-x64.zip`
 2. Extrae el ZIP en cualquier carpeta
 3. Ejecuta `SnakeUSBIP.exe` como Administrador
 4. ¡Listo!
 
 ### Opción 2: Instalador (x64 Recomendado)
-1. Descarga `SnakeUSBIP_Setup_v1.4.3.exe` (Cliente) o `SnakeUSBIP-Server_Setup_v1.4.3.exe` (Servidor) desde [SnakeUSBIP Releases (v1.4.3)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.3)
+1. Descarga `SnakeUSBIP_Setup_v1.4.4.exe` (Cliente) o `SnakeUSBIP-Server_Setup_v1.4.4.exe` (Servidor) desde [SnakeUSBIP Releases (v1.4.4)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.4)
 2. Ejecuta el instalador como Administrador
 3. Sigue el asistente de instalación
 
