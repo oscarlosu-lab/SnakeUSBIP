@@ -90,8 +90,21 @@ final class DiscoveryTests: XCTestCase {
         let denied = IOKitDeviceManager.shared.isDeviceExportAllowed(busId: "3-4")
         XCTAssertFalse(denied.allowed)
 
-        // Binding is explicitly unavailable until a real transfer backend exists.
+        // Binding is enabled when IOUSBHost transport is compiled in (macOS),
+        // and explicitly unavailable otherwise.
         IOKitDeviceManager.shared.updatePolicy(denylist: [])
+        #if canImport(IOUSBHost)
+        let bindResp = ControlServer.processCommand("BIND 3-4")
+        XCTAssertTrue(bindResp.contains(#""status":"OK""#) || bindResp.contains(#""status": "OK""#))
+        XCTAssertTrue(IOKitDeviceManager.shared.isBound(busId: "3-4"))
+
+        let statusResp = ControlServer.processCommand("STATUS")
+        XCTAssertTrue(statusResp.contains(#""usb_transfer_supported":true"#) || statusResp.contains(#""usb_transfer_supported": true"#))
+
+        let unbindResp = ControlServer.processCommand("UNBIND 3-4")
+        XCTAssertTrue(unbindResp.contains(#""status":"OK""#) || unbindResp.contains(#""status": "OK""#))
+        XCTAssertFalse(IOKitDeviceManager.shared.isBound(busId: "3-4"))
+        #else
         let bindResp = ControlServer.processCommand("BIND 3-4")
         XCTAssertTrue(bindResp.contains(#""status":"UNSUPPORTED""#) || bindResp.contains(#""status": "UNSUPPORTED""#))
         XCTAssertFalse(IOKitDeviceManager.shared.isBound(busId: "3-4"))
@@ -102,6 +115,7 @@ final class DiscoveryTests: XCTestCase {
         let unbindResp = ControlServer.processCommand("UNBIND 3-4")
         XCTAssertTrue(unbindResp.contains(#""status":"ERROR""#) || unbindResp.contains(#""status": "ERROR""#))
         XCTAssertFalse(IOKitDeviceManager.shared.isBound(busId: "3-4"))
+        #endif
     }
 
     func testAutoBindPersistence() {
