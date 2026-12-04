@@ -94,6 +94,7 @@ final class DiscoveryTests: XCTestCase {
         // and explicitly unavailable otherwise.
         IOKitDeviceManager.shared.updatePolicy(denylist: [])
         #if canImport(IOUSBHost)
+        defer { _ = IOKitDeviceManager.shared.unbindDevice(busId: "3-4") }
         let bindResp = ControlServer.processCommand("BIND 3-4")
         XCTAssertTrue(bindResp.contains(#""status":"OK""#) || bindResp.contains(#""status": "OK""#))
         XCTAssertTrue(IOKitDeviceManager.shared.isBound(busId: "3-4"))
