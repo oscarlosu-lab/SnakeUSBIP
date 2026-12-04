@@ -72,7 +72,11 @@ final class DiscoveryTests: XCTestCase {
     }
 
     func testSharedStateAndExportPolicy() {
+        #if canImport(IOUSBHost)
+        XCTAssertTrue(USBIPServer.usbTransferBackendAvailable)
+        #else
         XCTAssertFalse(USBIPServer.usbTransferBackendAvailable)
+        #endif
 
         // Test cross-process shared state bind / unbind
         XCTAssertTrue(IOKitDeviceManager.shared.bindDevice(busId: "2-1", dynamic: true))
