@@ -9,7 +9,7 @@ public class SecurityHelperTests
     [Theory]
     [InlineData("1-1", true)]
     [InlineData("1-2.3", true)]
-    [InlineData("2-1.4.5", true)]
+    [InlineData("2-1.4.6", true)]
     [InlineData("", false)]
     [InlineData(null, false)]
     [InlineData("1-1; rm -rf", false)]

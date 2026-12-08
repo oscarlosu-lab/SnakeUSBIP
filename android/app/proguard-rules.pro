@@ -51,8 +51,13 @@
 
 # Ensure Foreground Service and Broadcast Receivers remain intact
 -keep class com.snakeusbip.server.UsbIpServerService { *; }
+-keep class com.snakeusbip.server.NativeUsbfsBridge { *; }
 -keep class com.snakeusbip.receiver.BootCompletedReceiver { *; }
 -keep class com.snakeusbip.receiver.UsbAttachedReceiver { *; }
+
+-keepclasseswithmembernames,includedescriptorclasses class * {
+    native <methods>;
+}
 
 # ------------------------------------------------------------------------------
 # Compose & Material 3

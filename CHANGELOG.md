@@ -1,5 +1,17 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.4.6] - 2026-12-08
+
+### Added & Hardened (Android Server)
+- **Rootless Native `usbfs` Isochronous & `CLEAR_HALT` Engine (`usbfs_bridge.c`, `NativeUsbfsBridge`, `UrbSession`)**:
+  - Added a clean-room C JNI bridge compiled across all 4 Android ABIs (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) with 16 KB page alignment (`-Wl,-z,max-page-size=16384`).
+  - Routes all async transfers (Bulk, Interrupt, and Isochronous) through a unified native `usbfs` reaper on `UsbDeviceConnection.fileDescriptor`, enabling real USB Audio / UVC Isochronous streaming and kernel `USBDEVFS_CLEAR_HALT` without root permissions, with automatic Java `UsbRequest` fallback in JVM test environments.
+  - Implements `DisconnectOnDeviceGone` resilience (transient `EIO` returns `EPIPE` per-URB without dropping the session; only `ENODEV` terminates), manual ISO `actual_length` summation across packets, and contiguous ISO IN compaction.
+- **Persistent Remembered USB Devices & Settings UI (`SharedDeviceHistory`, `UsbHostManager`, `SettingsTab`)**:
+  - Persists device share preferences by `VID:PID:serial`, restores share state across reconnects/reboots, auto-requests permission on reconnect when opted in, and adds a **Remembered USB Devices** management card + native `usbfs` engine indicator in Settings.
+- **Protocol, Hub & Lifecycle Hardening (`UrbSession`, `UsbIpServerWorker`, `UsbHostManager`, `AndroidManifest.xml`)**:
+  - Atomic duplicate `seqNum` rejection (`pending.putIfAbsent`), strict `number_of_packets` framing bounds before reading ISO descriptors, `wValue` validation on `SET_CONFIGURATION`/`SET_INTERFACE`, zero-payload guarantee on error `RET_SUBMIT` replies, pure `USB_CLASS_HUB` filtering, and `singleTask` + `configChanges` Activity stability.
+
 ## [1.4.5] - 2026-12-08
 
 ### Added & Improved

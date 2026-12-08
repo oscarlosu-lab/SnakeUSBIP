@@ -12,6 +12,8 @@
 .gradle/
 build/
 app/build/
+.cxx/
+.externalNativeBuild/
 *.apk
 *.aab
 .kotlin/

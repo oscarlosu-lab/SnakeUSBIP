@@ -7,8 +7,11 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.snakeusbip.data.AppPreferences
+import com.snakeusbip.data.RememberedUsbDevice
+import com.snakeusbip.data.SharedDeviceHistory
 import com.snakeusbip.diagnostics.AndroidDiagnosticsExporter
 import com.snakeusbip.diagnostics.DiagnosticSnapshot
+import com.snakeusbip.server.NativeUsbfsBridge
 import com.snakeusbip.update.AndroidUpdateChecker
 import com.snakeusbip.update.UpdateCheckResult
 import kotlinx.coroutines.Dispatchers
@@ -77,6 +80,13 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     private val _diagnosticExportStatus = MutableStateFlow<String?>(null)
     val diagnosticExportStatus: StateFlow<String?> = _diagnosticExportStatus.asStateFlow()
 
+    private val deviceHistory = SharedDeviceHistory(context)
+    private val _rememberedDevices = MutableStateFlow(deviceHistory.listAll())
+    val rememberedDevices: StateFlow<List<RememberedUsbDevice>> = _rememberedDevices.asStateFlow()
+
+    val isNativeUsbfsAvailable: StateFlow<Boolean> =
+        MutableStateFlow(NativeUsbfsBridge.isAvailable).asStateFlow()
+
     private val logList = mutableListOf<String>()
     private val timeFormat = SimpleDateFormat("HH:mm:ss.SSS", Locale.getDefault())
 
@@ -87,6 +97,23 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         addLog("Ports: USB/IP=${_serverPort.value}, Sunshine=${_sunshinePort.value}")
         addLog("Low-Latency WSK / 8000Hz Engine: ${if (_isEsports8000HzEnabled.value) "Active" else "Standard"}")
         addLog("Root VHCI Mode: ${if (_isRootAvailable.value) "Available (Kernel)" else "Userspace (No-Root)"}")
+        addLog("Native usbfs ISO/CLEAR_HALT Engine: ${if (NativeUsbfsBridge.isAvailable) "Active" else "Fallback"}")
+    }
+
+    fun refreshRememberedDevices() {
+        _rememberedDevices.value = deviceHistory.listAll()
+    }
+
+    fun forgetRememberedDevice(vendorId: Int, productId: Int) {
+        deviceHistory.forgetModel(vendorId, productId)
+        _rememberedDevices.value = deviceHistory.listAll()
+        addLog("Forgot remembered USB device %04X:%04X".format(vendorId, productId))
+    }
+
+    fun clearRememberedDevices() {
+        deviceHistory.clear()
+        _rememberedDevices.value = emptyList()
+        addLog("Cleared all remembered USB devices")
     }
 
     private fun checkRootAccess() {

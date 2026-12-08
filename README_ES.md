@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v1.4.5** | [🌍 Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases y Descargas](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Producto Final)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [📖 Manual de Usuario](docs/USAGE_ES.md) | [🌐 Conexión VPN](docs/VPN_INTERNET_ES.md)
+**v1.4.6** | [🌍 Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases y Descargas](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Producto Final)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [📖 Manual de Usuario](docs/USAGE_ES.md) | [🌐 Conexión VPN](docs/VPN_INTERNET_ES.md)
 
 > [!IMPORTANT]
 > **Aviso de Migración — Transición hacia [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere):** `SnakeUSBIP` se está migrando a **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**. `SnakeUSBIP` es el repositorio donde se prueban e integran primero las mejoras antes de su validación final, mientras que **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)** es el producto final recomendado.
@@ -33,7 +33,7 @@ Transforma cualquier dispositivo Linux (o PC Windows) en un Hub USB Virtual de a
 
 ## ⚔️ ¿Por qué cambiar de VirtualHere a SnakeUSBIP?
 
-| Característica | **SnakeUSBIP v1.4.5** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
+| Característica | **SnakeUSBIP v1.4.6** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
 | :--- | :---: | :---: | :---: | :---: |
 | **Precio y Licencia** | **100% Gratis y Código Abierto (GPLv3)** | 49,00 USD / Servidor | ~15–30+ USD / mes SaaS | +159,00 USD |
 | **Dispositivos Simultáneos (Free)** | **♾️ Ilimitados** | ⚠️ Solo 1 dispositivo | ❌ Trial 20 min / 1 Conex. | ❌ Trial limitado |
@@ -83,12 +83,11 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 
 ---
 
-## 🆕 Novedades en v1.4.5
+## 🆕 Novedades en v1.4.6
 
-- 🩺 **Exportación de Logs de Diagnóstico en 1 Clic en Todo el Ecosistema**:
-  - **Cliente y Servidor Windows**: Botón visible **`🩺 Exportar log`** en la barra de Logs (abre el Explorador con el `.zip`, corrige logs en modo portable y lectura con `FileShare.ReadWrite`, redacta secretos y añade `--export-diagnostics`).
-  - **Servidor macOS**: Botón **`Export`** en *Live Server Activity* + `snakeusbip-server-mac export-logs`.
-  - **Android y CLI Linux**: **`Export`** / **`Copy`** en *Settings → Live Diagnostic Log* y `snakeusbip-ctl export-logs` (`[e]` en dashboard).
+- ⚡ **Motor Nativo `usbfs` sin Root para Isochronous y `CLEAR_HALT` (Android)**: Streaming isócrono real (Audio USB / UVC) y `USBDEVFS_CLEAR_HALT` sin root (4 ABIs + alineación 16 KB), resiliencia `DisconnectOnDeviceGone` y *fallback* automático en Java.
+- 🧠 **Dispositivos Recordados, Filtro de Hubs y Endurecimiento de Protocolo (Android)**: Persiste preferencias `VID:PID:serial`, filtra hubs USB puros, rechaza `seqNum` duplicados / framing ISO inválido y evita recrear `MainActivity` (`singleTask` + `configChanges`).
+- 🩺 **Exportación de Logs de Diagnóstico en 1 Clic (v1.4.5+)**: Botón **`🩺 Exportar log`** / `export-logs` unificado en Cliente y Servidor Windows, macOS, Android y CLI Linux.
 
 ## 🆕 Novedades en v1.4.4
 
