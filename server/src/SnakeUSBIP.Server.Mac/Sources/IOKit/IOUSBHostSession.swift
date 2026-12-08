@@ -20,6 +20,13 @@ public struct USBTransferResult {
         self.actualLength = actualLength
     }
 
+    public static let ioReturnUnderrun: UInt32 = 0xE00002E8
+    public static let urbShortNotOkFlag: UInt32 = 0x0001
+
+    public static func isAcceptableShortTransfer(ioStatus: Int32, bytesTransferred: Int, shortNotOk: Bool = false) -> Bool {
+        UInt32(bitPattern: ioStatus) == ioReturnUnderrun && bytesTransferred >= 0 && !shortNotOk
+    }
+
     public static func ok(_ data: Data, actualLength: UInt32? = nil) -> USBTransferResult {
         USBTransferResult(data: data, error: nil, actualLength: actualLength)
     }
@@ -183,7 +190,11 @@ public final class IOUSBHostSession: USBDeviceTransport {
                 try dev.__send(request, data: buffer, bytesTransferred: &bytesTransferred, completionTimeout: 5.0)
                 return .ok(Data(bytes: buffer.bytes, count: max(0, min(bytesTransferred, buffer.length))))
             } catch {
-                return .fail(Self.linuxErrno(Int32(truncatingIfNeeded: (error as NSError).code)))
+                let code = Int32(truncatingIfNeeded: (error as NSError).code)
+                if USBTransferResult.isAcceptableShortTransfer(ioStatus: code, bytesTransferred: bytesTransferred, shortNotOk: false) {
+                    return .ok(Data(bytes: buffer.bytes, count: max(0, min(bytesTransferred, buffer.length))))
+                }
+                return .fail(Self.linuxErrno(code))
             }
         } else {
             let outBuf = data.map { NSMutableData(data: $0) }
@@ -266,7 +277,8 @@ public final class IOUSBHostSession: USBDeviceTransport {
                         return .fail(-104)   // ECONNRESET
                     }
                 }
-                if ioStatus == kIOReturnSuccess {
+                if ioStatus == kIOReturnSuccess ||
+                    USBTransferResult.isAcceptableShortTransfer(ioStatus: ioStatus, bytesTransferred: transferred, shortNotOk: false) {
                     return .ok(Data(bytes: buf.bytes, count: max(0, min(transferred, buf.length))))
                 }
                 return .fail(Self.linuxErrno(ioStatus))
