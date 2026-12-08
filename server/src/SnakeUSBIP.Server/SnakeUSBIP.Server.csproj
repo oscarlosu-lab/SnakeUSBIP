@@ -26,6 +26,7 @@
     <SelfContained>true</SelfContained>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <UseWindowsThreadPool>false</UseWindowsThreadPool>
   </PropertyGroup>
 
   <ItemGroup>

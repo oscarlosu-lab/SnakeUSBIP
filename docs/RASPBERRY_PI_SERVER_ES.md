@@ -205,8 +205,8 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 Restringe el acceso al puerto de control TCP `3241` en hosts Linux mediante `snakeusbip-ctl`:
 
 ```bash
-sudo snakeusbip-ctl policy allow-ip 192.168.1.50
-sudo snakeusbip-ctl policy deny-ip 192.168.1.50
+sudo snakeusbip-ctl policy allow-ip 198.51.100.50
+sudo snakeusbip-ctl policy deny-ip 198.51.100.50
 sudo snakeusbip-ctl policy set-token <token-secreto>
 sudo snakeusbip-ctl policy clear-token
 sudo snakeusbip-ctl policy show

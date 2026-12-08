@@ -1482,7 +1482,7 @@ def export_diagnostics_bundle(output_path=None):
 
 def run_doctor():
     """System health check and diagnostic inspection."""
-    print(f"\n{BOLD}{CYAN}═══ 🩺 USBAnywhere System Doctor ═══{RESET}\n")
+    print(f"\n{BOLD}{CYAN}═══ 🩺 SnakeUSBIP System Doctor ═══{RESET}\n")
 
     # 1. OS & Kernel
     os_name = platform.system()
@@ -2078,8 +2078,8 @@ VHCI_ST_ERROR = 7
 CLIENT_RUN_DIR = "/run/usbanywhere"
 CLIENT_LOCK_FILE = os.path.join(CLIENT_RUN_DIR, "client.lock")
 CLIENT_STATE_FILE = os.path.join(CLIENT_RUN_DIR, "client-restore.json")
-GUARD_UNIT = "usbanywhere-client-guard.service"
-SLEEP_UNIT = "usbanywhere-client-sleep.service"
+GUARD_UNIT = "snakeusbip-client-guard.service"
+SLEEP_UNIT = "snakeusbip-client-sleep.service"
 SYSTEMD_UNIT_DIR = "/etc/systemd/system"
 GUARD_SLEEP_BUDGET = 4.0    # logind's default InhibitDelayMaxSec is 5s
 GUARD_RESTORE_WINDOW = 180.0
