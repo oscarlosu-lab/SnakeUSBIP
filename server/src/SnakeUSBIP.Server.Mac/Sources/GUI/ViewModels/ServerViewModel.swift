@@ -159,6 +159,38 @@ public final class ServerViewModel: ObservableObject {
         #endif
     }
 
+    public func exportDiagnostics() {
+        let devicesSnapshot = devices
+        let logsSnapshot = logs
+        let ipSnapshot = primaryIpAddress
+        let portSnapshot = serverPort
+        let activeSnapshot = isServerActive
+
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            do {
+                let url = try DiagnosticsExporter.exportBundle(
+                    appName: "SnakeUSBIP",
+                    version: "1.4.5",
+                    primaryIp: ipSnapshot,
+                    serverPort: portSnapshot,
+                    isServerActive: activeSnapshot,
+                    devices: devicesSnapshot,
+                    recentLogs: logsSnapshot
+                )
+                DispatchQueue.main.async {
+                    self?.appendLog("🩺 Diagnostics exported: \(url.path)")
+                    #if os(macOS)
+                    NSWorkspace.shared.activateFileViewerSelecting([url])
+                    #endif
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    self?.appendLog("❌ Failed to export diagnostics: \(error.localizedDescription)")
+                }
+            }
+        }
+    }
+
     public func appendLog(_ message: String) {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm:ss"

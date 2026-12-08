@@ -1,5 +1,21 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.4.5] - 2026-12-08
+
+### Added & Improved
+- **1-Click Detailed Diagnostic Log Export Across Every Platform**:
+  - **Windows Client (`KernelDiagnosticsService`, `MainWindow`)**: Added visible **`🩺 Export Log`** button in the Activity Log bar (with `SaveFileDialog`, Explorer `/select`, optional GitHub Issues prompt), fixed portable-mode log inclusion (`_env.LogsPath`) and locked `.log` reads (`FileShare.ReadWrite`), and added `--export-diagnostics [path] [--json]` CLI support.
+  - **Windows Server (`ServerDiagnosticsService`, `MainWindow`)**: Added **`🩺 Export Log`** button + quick export prompt in `🔍 Diagnostics` packaging `summary.txt`, `ui_activity.log`, `usbipd_list.txt`, and recent `.log` files with `PIN`/`ControlToken`/`WebhookUrl` redacted.
+  - **macOS Server (`DiagnosticsExporter`)**: Added **`Export`** button in *Live Server Activity* (revealing the `.zip` in Finder) and `diagnostics` / `export-logs` CLI subcommands.
+  - **Android (`AndroidDiagnosticsExporter`, `SettingsTab`)**: Added **`Export`** (`FileProvider` `.zip` with `summary.txt`, `app_logs.txt`, own-PID `logcat.txt`, USB inventory) and 1-tap **`Copy`** clipboard summary.
+  - **Linux/macOS CLI (`snakeusbip-ctl v1.4.5`)**: Added `export-logs` / `diagnostics [-o path] [--json]` and interactive dashboard `[e] Export Diagnostic ZIP`.
+
+## [1.4.4] - 2026-12-04
+
+### Added & Fixed
+- **Active Stream Detection (`#30`), Dynamic Context Menu (`#31`) & macOS `IOUSBHost` Transport (`#14`)**:
+  - Verified active Sunshine/Vibepollo/Apollo/Vibeshine streams via dual-stack UDP listeners (`47998–48000`), gated context menu items cleanly, added Valve/Pimax low-latency guards, and hardened macOS `IOUSBHost` per-endpoint FIFO queues and abortable IN pipes.
+
 ## [1.4.3] - 2026-12-03
 
 ### Added & Fixed

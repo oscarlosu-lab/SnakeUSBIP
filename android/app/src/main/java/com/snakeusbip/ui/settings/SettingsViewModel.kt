@@ -1,11 +1,14 @@
 package com.snakeusbip.ui.settings
 
+import android.os.Build
 import com.snakeusbip.BuildConfig
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.snakeusbip.data.AppPreferences
+import com.snakeusbip.diagnostics.AndroidDiagnosticsExporter
+import com.snakeusbip.diagnostics.DiagnosticSnapshot
 import com.snakeusbip.update.AndroidUpdateChecker
 import com.snakeusbip.update.UpdateCheckResult
 import kotlinx.coroutines.Dispatchers
@@ -70,6 +73,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     private val _logs = MutableStateFlow<List<String>>(emptyList())
     val logs: StateFlow<List<String>> = _logs.asStateFlow()
+
+    private val _diagnosticExportStatus = MutableStateFlow<String?>(null)
+    val diagnosticExportStatus: StateFlow<String?> = _diagnosticExportStatus.asStateFlow()
 
     private val logList = mutableListOf<String>()
     private val timeFormat = SimpleDateFormat("HH:mm:ss.SSS", Locale.getDefault())
@@ -217,6 +223,56 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         synchronized(logList) {
             logList.clear()
             _logs.value = emptyList()
+        }
+    }
+
+    private fun buildCurrentSnapshot(usbDevices: List<String>, logcatLines: List<String>): DiagnosticSnapshot {
+        return DiagnosticSnapshot(
+            appName = "SnakeUSBIP",
+            appVersion = BuildConfig.VERSION_NAME,
+            versionCode = BuildConfig.VERSION_CODE,
+            deviceModel = "${Build.MANUFACTURER} ${Build.MODEL}",
+            androidVersion = Build.VERSION.RELEASE ?: "unknown",
+            sdkInt = Build.VERSION.SDK_INT,
+            serverPort = _serverPort.value,
+            sunshinePort = _sunshinePort.value,
+            bindAddress = _bindAddress.value,
+            isRootAvailable = _isRootAvailable.value,
+            esports8000Hz = _isEsports8000HzEnabled.value,
+            keepAwake = _isKeepAwakeEnabled.value,
+            autostartOnBoot = _isAutostartOnBootEnabled.value,
+            autostartOnUsb = _isAutostartOnUsbEnabled.value,
+            kioskMode = _isKioskModeEnabled.value,
+            usbDevicesSummary = usbDevices,
+            appLogs = _logs.value,
+            logcatLines = logcatLines
+        )
+    }
+
+    fun buildClipboardDiagnosticText(): String {
+        val usb = AndroidDiagnosticsExporter.collectConnectedUsbSummary(context)
+        return AndroidDiagnosticsExporter.buildSummaryText(buildCurrentSnapshot(usb, emptyList()))
+    }
+
+    fun exportDiagnostics() {
+        _diagnosticExportStatus.value = "Exporting diagnostic bundle..."
+        viewModelScope.launch(Dispatchers.IO) {
+            val usb = AndroidDiagnosticsExporter.collectConnectedUsbSummary(context)
+            val logcat = AndroidDiagnosticsExporter.captureOwnLogcat()
+            val snapshot = buildCurrentSnapshot(usb, logcat)
+            val res = AndroidDiagnosticsExporter.exportAndShare(context, snapshot)
+            res.fold(
+                onSuccess = { zipFile ->
+                    val msg = "Diagnostics ready: ${zipFile.name}"
+                    _diagnosticExportStatus.value = msg
+                    addLog(msg)
+                },
+                onFailure = { err ->
+                    val msg = "Diagnostic export error: ${err.message}"
+                    _diagnosticExportStatus.value = msg
+                    addLog(msg)
+                }
+            )
         }
     }
 }
