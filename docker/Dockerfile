@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 
 LABEL org.opencontainers.image.title="SnakeUSBIP Server"
 LABEL org.opencontainers.image.description="Lightweight Plug & Play USB/IP Server for HomeLab, Unraid, TrueNAS & Proxmox"

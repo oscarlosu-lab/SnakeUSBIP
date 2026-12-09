@@ -154,14 +154,20 @@ namespace SnakeUSBIP.Services
             return (ip, "3240", false);
         }
 
+        private static string SanitizeForLog(string? value) =>
+            string.IsNullOrEmpty(value)
+                ? string.Empty
+                : value.Replace("\r", string.Empty).Replace("\n", string.Empty);
+
         public async Task<List<UsbDevice>> ListRemoteDevicesAsync(string ip, CancellationToken ct = default)
         {
-            _logger.LogInformation("Escaneando dispositivos remotos en {IP}...", ip);
+            var safeIp = SanitizeForLog(ip);
+            _logger.LogInformation("Escaneando dispositivos remotos en {IP}...", safeIp);
             var devices = new List<UsbDevice>();
 
             if (!InputValidator.IsValidHost(ip))
             {
-                _logger.LogWarning("SEGURIDAD: IP/host inválido rechazado: {IP}", ip);
+                _logger.LogWarning("SEGURIDAD: IP/host inválido rechazado: {IP}", safeIp);
                 return devices;
             }
 
@@ -266,11 +272,11 @@ namespace SnakeUSBIP.Services
                     }
                 }
 
-                _logger.LogInformation("Encontrados {Count} dispositivos en {IP}", devices.Count, ip);
+                _logger.LogInformation("Encontrados {Count} dispositivos en {IP}", devices.Count, safeIp);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error crítico al listar dispositivos remotos en {IP}", ip);
+                _logger.LogError(ex, "Error crítico al listar dispositivos remotos en {IP}", safeIp);
             }
 
             return devices;
