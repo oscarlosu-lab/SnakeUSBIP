@@ -169,14 +169,14 @@ final class DiscoveryTests: XCTestCase {
 
         let report = DiagnosticsExporter.buildDiagnosticReport(
             appName: "SnakeUSBIP",
-            version: "1.4.6",
+            version: "1.4.7",
             primaryIp: "198.51.100.10",
             serverPort: 3240,
             isServerActive: true,
             devices: [dev],
             recentLogs: ["[12:00:00] Server started", "control_token=SECRET_SHOULD_REDACT"]
         )
-        XCTAssertTrue(report.contains("1.4.6"))
+        XCTAssertTrue(report.contains("1.4.7"))
         XCTAssertTrue(report.contains("34A4:0001"))
         XCTAssertTrue(report.contains("Server started"))
         XCTAssertFalse(report.contains("SECRET_SHOULD_REDACT"))
@@ -186,7 +186,7 @@ final class DiscoveryTests: XCTestCase {
         let exported = try DiagnosticsExporter.exportBundle(
             to: tmpZip,
             appName: "SnakeUSBIP",
-            version: "1.4.6",
+            version: "1.4.7",
             primaryIp: "198.51.100.10",
             serverPort: 3240,
             isServerActive: true,

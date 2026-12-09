@@ -1,5 +1,13 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.4.7] - 2026-12-08
+
+### Fixed & Hardened (Windows Client, Windows Server, macOS & Android)
+- **macOS `IOUSBHost` Short-Packet Underrun Fix (`IOUSBHostSession.swift`)**: Accept `kIOReturnUnderrun` (`0xE00002E8`) when `actualLength > 0` on IN transfers instead of aborting valid short packets, verified with new `ProtocolTests.swift` unit tests.
+- **Android Native `usbfs` & Device-Gone Hardening (`usbfs_bridge.c`, `UrbSession.kt`, `UsbIpServerLogicTest.kt`)**: Added explicit `EOVERFLOW` (`-75`), `EACCES`, and `EPERM` handling in the native `usbfs` bridge and `isFatalDeviceGoneError` classification so transient errors no longer drop active USB sessions prematurely.
+- **Windows 11 24H2/25H2 & VBoxUSB 7.2.x Driver Advisories (`DriverService.cs`, `DriverInstaller.cs`)**: Added proactive driver/kernel compatibility advisories for Windows 11 24H2/25H2 (`26100+` / `26300+`) and VirtualBox `VBoxUSB.inf 7.2.x` with full unit test coverage.
+- **Portable Thread Pool & Server Hardening**: Consolidated portable thread pool limits, macOS/ACL hardening, OLED Keep-Awake dim mode, and 100% test parity across Client, Server, and Android.
+
 ## [1.4.6] - 2026-12-08
 
 ### Added & Hardened (Android Server)

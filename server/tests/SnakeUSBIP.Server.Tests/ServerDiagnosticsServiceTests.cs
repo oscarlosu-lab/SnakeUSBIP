@@ -54,7 +54,7 @@ public class ServerDiagnosticsServiceTests
                     devices: devices,
                     settings: settings,
                     logsDirectory: tempRoot,
-                    appVersion: "1.4.6",
+                    appVersion: "1.4.7",
                     pathDiagnosticsText: "Mode: Portable",
                     usbipdRawList: "BUSID  VID:PID  DEVICE");
 
@@ -69,7 +69,7 @@ public class ServerDiagnosticsServiceTests
 
             using var sr = new StreamReader(zip.GetEntry("summary.txt")!.Open(), Encoding.UTF8);
             string summary = sr.ReadToEnd();
-            Assert.Contains("1.4.6", summary);
+            Assert.Contains("1.4.7", summary);
             Assert.Contains("HasControlToken: True", summary);
             Assert.Contains("HasWebhook: True", summary);
             Assert.DoesNotContain("9876", summary);

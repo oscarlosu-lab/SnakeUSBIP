@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SnakeUSBIP v1.4.6: USB/IP transport with a native Windows VHCI engine</title>
+  <title>SnakeUSBIP v1.4.7: USB/IP transport with a native Windows VHCI engine</title>
   <meta name="description" content="Open-source USB/IP transport suite for Windows, Linux, macOS and Android. Native Windows VHCI IOCTL engine, WHQL drivers, TCP 3240 data plus a 3241 control API, and no device limits.">
   <meta name="keywords" content="SnakeUSBIP, USB/IP Windows, USB over IP, USB over network, WHQL usbip2_ude, FlexiHub alternative, VirtualHere alternative, CNC laser LightBurn USB/IP, DualSense USB/IP, Raspberry Pi usbip-host, Android USB/IP">
   <meta name="author" content="oscarlosu-lab">
@@ -17,7 +17,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SnakeUSBIP">
-  <meta property="og:title" content="SnakeUSBIP v1.4.6: USB/IP transport with a native VHCI engine">
+  <meta property="og:title" content="SnakeUSBIP v1.4.7: USB/IP transport with a native VHCI engine">
   <meta property="og:description" content="Open-source GPL-3.0 USB/IP suite with a native Windows VHCI IOCTL engine, WHQL drivers, a TCP/UDP 3241 control plane, and dwc2 kernel patches for Linux boards.">
   <meta property="og:url" content="https://oscarlosu-lab.github.io/SnakeUSBIP/">
   <meta property="og:image" content="https://oscarlosu-lab.github.io/SnakeUSBIP/assets/captures/capture_01_mainwindow_dark.png">
@@ -26,7 +26,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SnakeUSBIP v1.4.6: USB/IP transport for Windows, Linux, macOS and Android">
+  <meta name="twitter:title" content="SnakeUSBIP v1.4.7: USB/IP transport for Windows, Linux, macOS and Android">
   <meta name="twitter:description" content="C#/.NET 9 Windows VHCI IOCTL engine, WHQL drivers, a TCP 3241 control plane and single-board computer support. Free under GPL-3.0.">
   <meta name="twitter:image" content="https://oscarlosu-lab.github.io/SnakeUSBIP/assets/captures/capture_01_mainwindow_dark.png">
 
@@ -37,11 +37,11 @@
       {
         "@type": "SoftwareApplication",
         "name": "SnakeUSBIP",
-        "softwareVersion": "1.4.6",
+        "softwareVersion": "1.4.7",
         "operatingSystem": "Windows 10, Windows 11, Linux, macOS, Android, Android TV",
         "applicationCategory": "UtilitiesApplication",
         "url": "https://oscarlosu-lab.github.io/SnakeUSBIP/",
-        "downloadUrl": "https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.6/SnakeUSBIP_Setup_v1.4.6.exe",
+        "downloadUrl": "https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.7/SnakeUSBIP_Setup_v1.4.7.exe",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "description": "Open-source USB/IP transport suite with a direct Windows VHCI IOCTL engine, WHQL-signed drivers, and a TCP/UDP 3241 control plane.",
         "offers": {
@@ -306,7 +306,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
     <div class="wrap head-row">
       <a href="#" class="brand" aria-label="SnakeUSBIP home">
         <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-usb"/></svg></span>
-        <span>SnakeUSBIP <small>v1.4.6</small></span>
+        <span>SnakeUSBIP <small>v1.4.7</small></span>
       </a>
 
       <nav class="nav" aria-label="Sections">
@@ -325,7 +325,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
         <a href="https://github.com/oscarlosu-lab/SnakeUSBIP" target="_blank" rel="noopener" class="btn btn-line btn-small icon-btn" aria-label="GitHub repository">
           <svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>
         </a>
-        <a href="#downloads" class="btn btn-primary btn-small" data-i18n="btn_download_nav">Download v1.4.6</a>
+        <a href="#downloads" class="btn btn-primary btn-small" data-i18n="btn_download_nav">Download v1.4.7</a>
       </div>
     </div>
   </header>
@@ -430,7 +430,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
             <div class="term">
               <div class="term-bar"><span>bash</span><span>server</span></div>
 <pre><span class="c"># Download, extract, register services</span>
-<span class="p">$ </span>curl -fsSL https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.6/SnakeUSBIP-Server-Linux-v1.4.6.tar.gz -o snakeusbip-linux.tar.gz
+<span class="p">$ </span>curl -fsSL https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.7/SnakeUSBIP-Server-Linux-v1.4.7.tar.gz -o snakeusbip-linux.tar.gz
 <span class="p">$ </span>tar -xzf snakeusbip-linux.tar.gz &amp;&amp; cd SnakeUSBIP-Server-Linux-*
 <span class="p">$ </span>sudo ./install.sh</pre>
             </div>
@@ -465,7 +465,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
             <thead>
               <tr>
                 <th scope="col" data-i18n="tbl_feature">Capability</th>
-                <th scope="col" class="ours">SnakeUSBIP v1.4.6</th>
+                <th scope="col" class="ours">SnakeUSBIP v1.4.7</th>
                 <th scope="col">VirtualHere</th>
                 <th scope="col">FlexiHub</th>
                 <th scope="col">USB Network Gate</th>
@@ -508,41 +508,41 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
 
     <section id="downloads" class="block" aria-labelledby="dl-title">
       <div class="wrap">
-        <h2 id="dl-title" data-i18n="sec_dl_title">Download v1.4.6</h2>
+        <h2 id="dl-title" data-i18n="sec_dl_title">Download v1.4.7</h2>
         <p class="intro" data-i18n="sec_dl_intro">Pick the installer for the machine you sit at, and the server for the machine the device is plugged into.</p>
         <ul class="dl-list">
           <li>
             <h3><span class="platform">Windows client</span>Setup installer (x64)</h3>
-            <p>Includes the WHQL usbip2_ude and usbip2_filter drivers and the native IOCTL client.<span class="file">SnakeUSBIP_Setup_v1.4.6.exe</span></p>
-            <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.6/SnakeUSBIP_Setup_v1.4.6.exe" class="btn btn-primary">
+            <p>Includes the WHQL usbip2_ude and usbip2_filter drivers and the native IOCTL client.<span class="file">SnakeUSBIP_Setup_v1.4.7.exe</span></p>
+            <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.7/SnakeUSBIP_Setup_v1.4.7.exe" class="btn btn-primary">
               <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download .exe</span>
             </a>
           </li>
           <li>
             <h3><span class="platform">Windows client</span>Portable package (x64)</h3>
-            <p>No install needed. Good for field technicians and USB maintenance drives.<span class="file">SnakeUSBIP_v1.4.6_Portable_win-x64.zip</span></p>
-            <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.6/SnakeUSBIP_v1.4.6_Portable_win-x64.zip" class="btn btn-line">
+            <p>No install needed. Good for field technicians and USB maintenance drives.<span class="file">SnakeUSBIP_v1.4.7_Portable_win-x64.zip</span></p>
+            <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.7/SnakeUSBIP_v1.4.7_Portable_win-x64.zip" class="btn btn-line">
               <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download .zip</span>
             </a>
           </li>
           <li>
             <h3><span class="platform">Windows server</span>Server setup (x64)</h3>
-            <p>Single-file WPF host GUI, bundled usbipd-win, and the TCP/UDP 3241 responder.<span class="file">SnakeUSBIP-Server_Setup_v1.4.6.exe</span></p>
-            <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.6/SnakeUSBIP-Server_Setup_v1.4.6.exe" class="btn btn-line">
+            <p>Single-file WPF host GUI, bundled usbipd-win, and the TCP/UDP 3241 responder.<span class="file">SnakeUSBIP-Server_Setup_v1.4.7.exe</span></p>
+            <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.7/SnakeUSBIP-Server_Setup_v1.4.7.exe" class="btn btn-line">
               <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download server</span>
             </a>
           </li>
           <li>
             <h3><span class="platform">Linux, macOS and Android</span>Everything else</h3>
-            <p>Linux server and client bundle, macOS server, Android APK and checksums.<span class="file">Release v1.4.6 + SHA256SUMS.txt</span></p>
-            <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.6" target="_blank" rel="noopener" class="btn btn-line">
-              <span>All v1.4.6 assets</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <p>Linux server and client bundle, macOS server, Android APK and checksums.<span class="file">Release v1.4.7 + SHA256SUMS.txt</span></p>
+            <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.7" target="_blank" rel="noopener" class="btn btn-line">
+              <span>All v1.4.7 assets</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
           </li>
         </ul>
 
         <div class="after-dl">
-          <p>Check your download against <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.6/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>, or browse <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases" target="_blank" rel="noopener">all releases</a>.</p>
+          <p>Check your download against <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.7/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>, or browse <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases" target="_blank" rel="noopener">all releases</a>.</p>
           <a href="https://ko-fi.com/oscarlosu" target="_blank" rel="noopener" class="btn btn-kofi">
             <svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg><span data-i18n="kofi_cta">Support the project on Ko-fi</span>
           </a>
@@ -553,7 +553,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
 
   <footer class="site-foot">
     <div class="wrap">
-      <div>SnakeUSBIP v1.4.6, open source under GPL-3.0</div>
+      <div>SnakeUSBIP v1.4.7, open source under GPL-3.0</div>
       <nav aria-label="Project links">
         <a href="https://github.com/oscarlosu-lab/SnakeUSBIP" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases" target="_blank" rel="noopener">Releases</a>
@@ -571,7 +571,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
         nav_deploy: "Deployment",
         nav_matrix: "Comparison",
         nav_downloads: "Binaries",
-        btn_download_nav: "Download v1.4.6",
+        btn_download_nav: "Download v1.4.7",
         hero_title: "Plug a USB device in one room, use it from a computer in another.",
         hero_desc: "SnakeUSBIP exposes remote USB hardware over standard TCP/IP and VPN links as native local bus devices. On Windows it talks straight to WHQL-signed drivers through a C#/.NET 9 VHCI IOCTL engine, with no helper processes, and an on-demand control plane on TCP 3241.",
         hero_cta_primary: "Get Windows and Linux binaries",
@@ -605,7 +605,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
         row_ctrl: "On-demand bind / unbind API",
         cell_ctrl: "UDP/TCP 3241, included",
         row_platforms: "Platforms",
-        sec_dl_title: "Download v1.4.6",
+        sec_dl_title: "Download v1.4.7",
         sec_dl_intro: "Pick the installer for the machine you sit at, and the server for the machine the device is plugged into.",
         kofi_cta: "Support the project on Ko-fi",
         mig_badge: "Heads up:",
@@ -618,7 +618,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
         nav_deploy: "Despliegue",
         nav_matrix: "Comparativa",
         nav_downloads: "Binarios",
-        btn_download_nav: "Descargar v1.4.6",
+        btn_download_nav: "Descargar v1.4.7",
         hero_title: "Conecta un USB en una habitación y úsalo desde un ordenador en otra.",
         hero_desc: "SnakeUSBIP expone hardware USB remoto sobre TCP/IP y VPN como dispositivos de bus local nativos. En Windows habla directamente con drivers firmados WHQL mediante un motor IOCTL VHCI en C#/.NET 9, sin procesos auxiliares, y un plano de control bajo demanda en TCP 3241.",
         hero_cta_primary: "Descargar binarios Windows y Linux",
@@ -652,7 +652,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
         row_ctrl: "API bind / unbind bajo demanda",
         cell_ctrl: "UDP/TCP 3241, incluida",
         row_platforms: "Plataformas",
-        sec_dl_title: "Descargar v1.4.6",
+        sec_dl_title: "Descargar v1.4.7",
         sec_dl_intro: "Elige el instalador para el equipo que usas y el servidor para el equipo donde está enchufado el dispositivo.",
         kofi_cta: "Apoya el proyecto en Ko-fi",
         mig_badge: "Aviso:",
