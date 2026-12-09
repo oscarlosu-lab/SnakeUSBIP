@@ -6,48 +6,72 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://oscarlosu-lab.github.io/SnakeUSBIP/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://oscarlosu-lab.github.io/SnakeUSBIP/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oscarlosu-lab.github.io/SnakeUSBIP/"/>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/LASER_3D_PRINTING_EN.md</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/LASER_3D_PRINTING_ES.md</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/USAGE_EN.md</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/USAGE_ES.md</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/RASPBERRY_PI_SERVER_EN.md</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/RASPBERRY_PI_SERVER_ES.md</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/VPN_INTERNET_EN.md</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/VPN_INTERNET_ES.md</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/VR_FACIAL_TRACKER_GUIDE_EN.md</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/VR_FACIAL_TRACKER_GUIDE_ES.md</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://oscarlosu-lab.github.io/SnakeUSBIP/llms.txt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.5</priority>
   </url>
 </urlset>

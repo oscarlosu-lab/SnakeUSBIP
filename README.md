@@ -7,7 +7,7 @@
 > [!IMPORTANT]
 > **Migration Notice — Moving to [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere):** `SnakeUSBIP` is currently being migrated into **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**. `SnakeUSBIP` serves as the staging and testing branch where new improvements are introduced before full validation, while **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)** is the final, recommended production product.
 
-> **Why pay $49.00 per server and be restricted to a single USB device?**
+> **Why settle for a 1-device free limit or pay $49.00 per server?**
 > **SnakeUSBIP** connects **unlimited** remote USB peripherals over LAN, Wi-Fi, and Internet with **zero licensing fees**, **Microsoft WHQL-certified drivers**, and **tunable ultra-low latency**.
 
 Transform any Linux device (or Windows PC) into a high-performance Virtual USB Hub accessible from Windows 10 and 11. Compatible with **Raspberry Pi, Orange Pi, Banana Pi, Proxmox/HomeLab, Steam Deck, OpenWRT routers, CrealityBox**, and any ARM/x86 Linux server.
@@ -43,8 +43,8 @@ The project continues to evolve through a mix of usability, interoperability, an
 
 | Feature | **SnakeUSBIP v1.4.7** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
 | :--- | :---: | :---: | :---: | :---: |
-| **Price & License** | **100% Free & Open Source (GPLv3)** | $49.00 USD / Server | ~$15–$30+ / mo SaaS | $159.00+ USD |
-| **Simultaneous Devices (Free)** | **♾️ Unlimited** | ⚠️ 1 Device Only | ❌ 20-min Trial / 1 Conn | ❌ Trial Expired |
+| **Price & License** | **100% Free & Open Source (GPLv3)** | Free (1 device) · $49+ / Server | ~$15–$30+ / mo SaaS | $159.00+ USD |
+| **Simultaneous Devices (Free)** | **♾️ Unlimited** | ⚠️ 1 Device (Free tier) | ❌ 20-min Trial / 1 Conn | ❌ Trial Expired |
 | **Account & Cloud Privacy** | **✅ 100% Offline / Zero Account** | ✅ Local License | ❌ Mandatory Cloud Login | ✅ Offline License |
 | **1-Click Linux Server Setup** | ✅ **Built-in SSH & `udev` Hotplug Auto-Installer** | ❌ Manual CLI setup | ⚠️ Closed Binary Daemon | ❌ Proprietary daemon |
 | **Windows Kernel Communication** | ✅ **Direct Native VHCI IOCTL + Push Events** | ✅ Native Client/Driver | ✅ Proprietary Service | ✅ Proprietary Service |
@@ -58,15 +58,17 @@ The project continues to evolve through a mix of usability, interoperability, an
 
 ## 🎯 Built for the Communities Left Behind by Paywalls
 
-1. 🎮 **Cloud Gaming, Moonlight / Sunshine & Steam Deck**
-   Pass Xbox/DualSense controllers (with full rumble, adaptive triggers, and audio), wireless headset dongles, and keyboards from your living room Raspberry Pi or handheld directly to your gaming rig.
-2. 🏎️ **SimRacing & Flight Simulators (HOTAS / VR)**
-   Connect steering wheels, load-cell pedals, shifters, button boxes, and VR trackers simultaneously over Ethernet using **Low-Latency WSK mode** without hitting a 1-device paywall.
-3. 🖨️ **3D Printing (Klipper, Mainsail, OctoPrint, CrealityBox)**
+1. 🔥 **Laser Cutters & Engravers (LightBurn, GRBL, Ruida + Overhead Camera)**
+   Share your diode or CO2 laser (`CH340`, `CP2102`, `FT232R`, xTool, Sculpfun, Ortur, Creality Falcon, OMTech) together with your overhead alignment camera over Wi-Fi or VPN with zero mid-burn disconnects. 👉 **[Read the Laser & 3D Printing Guide](docs/LASER_3D_PRINTING_EN.md)** ([Web Guide](https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html)).
+2. 🖨️ **3D Printing (Klipper, Marlin, Prusa, Creality, OctoPrint, OrcaSlicer / Cura)**
    Bridge multiple USB webcams, ADXL345 resonance accelerometers, and printer mainboards effortlessly.
-4. 🖥️ **HomeLab, Proxmox & Self-Hosted**
+3. 🎮 **Cloud Gaming, Moonlight / Sunshine & Steam Deck**
+   Pass Xbox/DualSense controllers (with full rumble, adaptive triggers, and audio), wireless headset dongles, and keyboards from your living room Raspberry Pi or handheld directly to your gaming rig.
+4. 🏎️ **SimRacing & Flight Simulators (HOTAS / VR)**
+   Connect steering wheels, load-cell pedals, shifters, button boxes, and VR trackers simultaneously over Ethernet using **Low-Latency WSK mode** without hitting a 1-device paywall.
+5. 🖥️ **HomeLab, Proxmox & Self-Hosted**
    Attach Zigbee/Z-Wave coordinators, hardware security keys, and license dongles (AutoCAD, iLok, eToken) over LAN or Tailscale VPN.
-5. 🥽 **Virtual Reality & Facial Tracking (HTC Vive Facial Tracker, VRChat, Quest)**
+6. 🥽 **Virtual Reality & Facial Tracking (HTC Vive Facial Tracker, VRChat, Quest)**
    Stream uncompressed 60 FPS dual IR camera streams into VRCFaceTracking (VRCFT) with **Zero-Copy mode** and **Start Minimized to Tray** automation without the stuttering or disconnects common in VirtualHere. 👉 **[Read the VR Facial Tracker Optimization Guide](docs/VR_FACIAL_TRACKER_GUIDE_EN.md)**.
 
 ---
@@ -155,14 +157,14 @@ Connect your diode laser (GRBL/Ruida) and overhead alignment camera simultaneous
 ## 📦 Installation
 
 ### Option 1: Portable (No installation required)
-1. Download from [SnakeUSBIP Releases (v1.4.4)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.4):
-   - **Windows x64 (Client + Server Portable)**: `SnakeUSBIP_v1.4.4_Portable_win-x64.zip`
+1. Download from [SnakeUSBIP Releases (v1.4.7)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.7):
+   - **Windows x64 (Client + Server Portable)**: `SnakeUSBIP_v1.4.7_Portable_win-x64.zip`
 2. Extract the ZIP to any folder
 3. Run `SnakeUSBIP.exe` as Administrator
 4. Done!
 
 ### Option 2: Installer (x64 Recommended)
-1. Download `SnakeUSBIP_Setup_v1.4.4.exe` (Client) or `SnakeUSBIP-Server_Setup_v1.4.4.exe` (Server) from [SnakeUSBIP Releases (v1.4.4)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.4)
+1. Download `SnakeUSBIP_Setup_v1.4.7.exe` (Client) or `SnakeUSBIP-Server_Setup_v1.4.7.exe` (Server) from [SnakeUSBIP Releases (v1.4.7)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.7)
 2. Run the installer as Administrator
 3. Follow the installation wizard
 
@@ -259,6 +261,7 @@ See [docs/RASPBERRY_PI_SERVER_EN.md](docs/RASPBERRY_PI_SERVER_EN.md) for complet
 | Guide | Description | Language |
 |---|---|---|
 | **[Security Policy](SECURITY.md)** | Zero-Trust defense, WHQL drivers & Authenticode validation | [English](SECURITY.md) · [Español](SECURITY_ES.md) |
+| **[Laser & 3D Printing Guide](docs/LASER_3D_PRINTING_EN.md)** | LightBurn lasers, overhead cameras, GRBL/Ruida & 3D printers | [English](docs/LASER_3D_PRINTING_EN.md) · [Español](docs/LASER_3D_PRINTING_ES.md) |
 | **[Privacy Policy](PRIVACY.md)** | Zero-telemetry, zero-tracking, P2P & local storage governance | [English](PRIVACY.md) · [Español](PRIVACY_ES.md) |
 | **[Windows Client Manual](docs/USAGE_EN.md)** | Comprehensive UI navigation, latency modes & shortcuts | [English](docs/USAGE_EN.md) · [Español](docs/USAGE_ES.md) |
 | **[Desktop Server Guide](server-windows/README.md)** | Unified Windows (.NET 9) & macOS (Swift) server suite | [English](server-windows/README.md) · [Español](server-windows/README_ES.md) |

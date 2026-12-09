@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireless Laser Engravers (LightBurn / GRBL) &amp; 3D Printers Over USB/IP — SnakeUSBIP v1.4.7</title>
+  <meta name="description" content="Connect your diode/CO2 laser engraver (LightBurn, GRBL, Ruida, xTool, Sculpfun, Ortur, Creality Falcon), overhead alignment camera, and 3D printers (Klipper, Marlin, Prusa, Creality) wirelessly over Wi-Fi, LAN or Tailscale VPN without VirtualHere's 1-device free limit.">
+  <meta name="keywords" content="LightBurn wireless laser USB/IP, share laser engraver over WiFi, 3D printer USB over network, GRBL USB/IP Raspberry Pi, Ruida LightBurn USB server, CH340 CP2102 FTDI USB/IP, overhead LightBurn camera USB, SnakeUSBIP">
+  <meta name="author" content="oscarlosu-lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html">
+  <link rel="alternate" hreflang="en" href="https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html">
+  <link rel="alternate" hreflang="es" href="https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html">
+  <link rel="alternate" hreflang="x-default" href="https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SnakeUSBIP">
+  <meta property="og:title" content="Wireless Laser Engravers (LightBurn) &amp; 3D Printers Over USB/IP — SnakeUSBIP">
+  <meta property="og:description" content="Share LightBurn diode/CO2 lasers, overhead UVC cameras, and Marlin/Klipper 3D printers over LAN or VPN with WHQL drivers and unlimited simultaneous USB devices.">
+  <meta property="og:url" content="https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html">
+  <meta property="og:image" content="https://img.youtube.com/vi/lyqBBE8xdFQ/maxresdefault.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wireless LightBurn Laser &amp; 3D Printer Over USB/IP — SnakeUSBIP">
+  <meta name="twitter:description" content="Run LightBurn + overhead camera + 3D printers from another room over Wi-Fi/LAN/VPN. Free GPL-3.0, zero device limits.">
+  <meta name="twitter:image" content="https://img.youtube.com/vi/lyqBBE8xdFQ/maxresdefault.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SnakeUSBIP", "item": "https://oscarlosu-lab.github.io/SnakeUSBIP/" },
+          { "@type": "ListItem", "position": 2, "name": "Laser Engravers & 3D Printers", "item": "https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SnakeUSBIP",
+        "softwareVersion": "1.4.7",
+        "operatingSystem": "Windows 10, Windows 11, Linux, macOS, Android",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html",
+        "downloadUrl": "https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.7/SnakeUSBIP_Setup_v1.4.7.exe",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Share a LightBurn Laser Engraver, Overhead Camera, and 3D Printer Over Wi-Fi/LAN",
+        "step": [
+          { "@type": "HowToStep", "name": "Plug USB peripherals into Raspberry Pi", "text": "Connect your laser controller (CH340/CP2102/FTDI), overhead UVC alignment camera, and 3D printer to your workshop Raspberry Pi." },
+          { "@type": "HowToStep", "name": "Install SnakeUSBIP Linux Server", "text": "Run: curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP/main/scripts/install-server.sh | sudo bash" },
+          { "@type": "HowToStep", "name": "Attach from Windows Client", "text": "Open SnakeUSBIP v1.4.7 on Windows, click Scan, and attach both your laser serial port and overhead camera simultaneously." },
+          { "@type": "HowToStep", "name": "Select COM port and camera in LightBurn", "text": "Select the virtualized COM port and UVC camera directly in LightBurn, PrusaSlicer, or Cura." }
+        ]
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Connect Diode Laser & Camera to LightBurn Wirelessly over Wi-Fi / VPN",
+        "description": "Step-by-step guide to running LightBurn with a diode laser and overhead alignment camera wirelessly using SnakeUSBIP.",
+        "thumbnailUrl": "https://img.youtube.com/vi/lyqBBE8xdFQ/maxresdefault.jpg",
+        "contentUrl": "https://www.youtube.com/watch?v=lyqBBE8xdFQ",
+        "embedUrl": "https://www.youtube.com/embed/lyqBBE8xdFQ",
+        "uploadDate": "2026-11-01"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use LightBurn with both my laser engraver and overhead camera at the same time?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. SnakeUSBIP has no simultaneous device limit under GPL-3.0, so you can attach your CH340/CP2102/FTDI laser controller and UVC overhead camera together on a single Raspberry Pi." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which laser and 3D printer chipsets are supported?",
+            "acceptedAnswer": { "@type": "Answer", "text": "CH340/CH341, CP2102/CP2104, FTDI FT232R/FT245R, STM32 USB CDC-ACM, and standard UVC webcams used by xTool, Sculpfun, Ortur, Atomstack, Creality Falcon, Ruida/OMTech, Prusa, Creality, Anycubic, and Elegoo." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --paper: #f3efe6; --card: #fbf9f4; --ink: #1b1f1d; --soft: #4a524e; --rule: #d5cdbc; --pcb: #1d3b33; --copper: #a4561f; --term: #16201c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { position: sticky; top: 0; background: rgba(243,239,230,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 3.75rem; gap: 1rem; }
+    .brand { font-weight: 700; text-decoration: none; color: var(--pcb); }
+    .links { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; font-size: .9rem; }
+    .links a { color: var(--soft); text-decoration: none; }
+    .links a:hover { color: var(--pcb); }
+    .btn { display: inline-block; padding: .5rem .9rem; border-radius: 6px; font-weight: 600; font-size: .875rem; text-decoration: none; border: 1px solid var(--rule); cursor: pointer; background: var(--card); color: var(--ink); }
+    .btn-primary { background: var(--pcb); color: #fff; border-color: var(--pcb); }
+    .btn-kofi { background: #fff; color: var(--copper); border-color: var(--copper); }
+    section { padding: 3rem 0; border-bottom: 1px solid var(--rule); }
+    h1, h2, h3 { font-family: "Iowan Old Style", Georgia, serif; color: var(--pcb); margin-top: 0; }
+    h1 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.15; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1.2rem; }
+    pre { background: var(--term); color: #d9e3dc; padding: 1rem; border-radius: 6px; overflow-x: auto; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+    .tag { display: inline-block; font-family: ui-monospace, monospace; font-size: .75rem; color: var(--copper); font-weight: 700; margin-bottom: .5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand">SnakeUSBIP <small>v1.4.7</small></a>
+      <nav class="links">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="#hardware" data-i18n="nav_hw">Hardware</a>
+        <a href="#setup" data-i18n="nav_setup">Setup</a>
+        <a href="#tuning" data-i18n="nav_tuning">Anti-Drop</a>
+        <button id="lang-toggle" type="button" class="btn">EN / ES</button>
+        <a href="https://ko-fi.com/oscarlosu" target="_blank" rel="noopener" class="btn btn-kofi">Ko-fi</a>
+        <a href="index.html#downloads" class="btn btn-primary" data-i18n="cta_dl">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <span class="tag" data-i18n="badge">LIGHTBURN • GRBL • RUIDA • KLIPPER • MARLIN</span>
+        <h1 data-i18n="hero_title">Run Your Laser Engraver, Overhead Camera &amp; 3D Printers Wirelessly Over USB/IP.</h1>
+        <p data-i18n="hero_desc">Keep noisy, smoky laser cutters and 3D printers in your garage or workshop attached to a Raspberry Pi, while using LightBurn, LaserGRBL, PrusaSlicer, OrcaSlicer, or Cura from your Windows PC over Wi-Fi, Ethernet, or Tailscale VPN—with zero device limits.</p>
+        <div class="links">
+          <a href="index.html#downloads" class="btn btn-primary" data-i18n="btn_start">Download SnakeUSBIP v1.4.7</a>
+          <a href="https://www.youtube.com/watch?v=lyqBBE8xdFQ" target="_blank" rel="noopener" class="btn" data-i18n="btn_video">Watch LightBurn Video Tutorial</a>
+          <a href="LASER_3D_PRINTING_EN.md" class="btn" data-i18n="btn_md">Markdown Guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="hardware">
+      <div class="wrap">
+        <h2 data-i18n="sec_hw_title">Supported Laser Controllers, Cameras &amp; 3D Printers</h2>
+        <div class="grid">
+          <div class="card">
+            <h3 data-i18n="hw_laser_t">Diode &amp; CO2 Laser Engravers (LightBurn / GRBL)</h3>
+            <p data-i18n="hw_laser_d">Works with xTool, Sculpfun, Ortur, Atomstack, Creality Falcon, TwoTrees, and Ruida/OMTech DSP controllers over CH340, CP2102, FT232R, and USB CDC-ACM serial bridges.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="hw_cam_t">Overhead LightBurn Cameras &amp; Rotary Axes</h3>
+            <p data-i18n="hw_cam_d">Attach your 5MP/8MP/4K UVC alignment camera simultaneously with your laser controller on the same Raspberry Pi—no 1-device free paywall like VirtualHere's free tier.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="hw_3d_t">3D Printers (Marlin, Klipper, Prusa, Creality)</h3>
+            <p data-i18n="hw_3d_d">Expose Prusa, Ender/Creality, Anycubic, Elegoo, Voron mainboards, OctoPrint webcams, and ADXL345 accelerometers directly to Windows for slicing, monitoring, or firmware flashing.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="hw_cmp_t">Fair Comparison vs VirtualHere</h3>
+            <p data-i18n="hw_cmp_d">VirtualHere's free tier caps you at 1 device (requiring a $49+ per-server license for multi-device). A laser + overhead camera already needs 2 devices—SnakeUSBIP is unlimited under GPL-3.0.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="wrap">
+        <h2 data-i18n="sec_setup_title">3-Step Wireless Workshop Setup</h2>
+        <pre># 1. Install on Raspberry Pi / Orange Pi / Debian / Ubuntu / Arch
+curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP/main/scripts/install-server.sh | sudo bash
+
+# 2. Keep an existing Linux server up to date anytime (preserves /etc/snakeusbip)
+sudo snakeusbip-ctl update
+
+# 3. Attach laser serial port + overhead UVC camera on Windows
+SnakeUSBIP.exe --attach 198.51.100.50 1-1.2 &amp;&amp; SnakeUSBIP.exe --attach 198.51.100.50 1-1.4</pre>
+      </div>
+    </section>
+
+    <section id="tuning">
+      <div class="wrap">
+        <h2 data-i18n="sec_tuning_title">Zero Mid-Burn Disconnect Checklist</h2>
+        <ul>
+          <li data-i18n="tip1">Use Low-Latency mode for serial GRBL/Ruida/Marlin COM ports and Zero-Copy mode for 4K UVC overhead cameras (saved per-device in Favorites).</li>
+          <li data-i18n="tip2">snakeusbip-ctl automatically disables Linux USB autosuspend on shared devices so long engraving jobs do not sleep mid-cut.</li>
+          <li data-i18n="tip3">Use Ethernet or 5 GHz Wi-Fi between the workshop Raspberry Pi and router; run snakeusbip-ctl doctor to verify dwc2 host mode on Pi USB 2.0 hubs.</li>
+        </ul>
+        <div class="links">
+          <a href="https://ko-fi.com/oscarlosu" target="_blank" rel="noopener" class="btn btn-kofi" data-i18n="kofi_btn">Support SnakeUSBIP on Ko-fi</a>
+          <a href="index.html" class="btn" data-i18n="back_home">Back to Main Portal</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const i18n = {
+      en: {
+        nav_home: "Home", nav_hw: "Hardware", nav_setup: "Setup", nav_tuning: "Anti-Drop", cta_dl: "Download",
+        badge: "LIGHTBURN • GRBL • RUIDA • KLIPPER • MARLIN",
+        hero_title: "Run Your Laser Engraver, Overhead Camera & 3D Printers Wirelessly Over USB/IP.",
+        hero_desc: "Keep noisy, smoky laser cutters and 3D printers in your garage or workshop attached to a Raspberry Pi, while using LightBurn, LaserGRBL, PrusaSlicer, OrcaSlicer, or Cura from your Windows PC over Wi-Fi, Ethernet, or Tailscale VPN—with zero device limits.",
+        btn_start: "Download SnakeUSBIP v1.4.7", btn_video: "Watch LightBurn Video Tutorial", btn_md: "Markdown Guide",
+        sec_hw_title: "Supported Laser Controllers, Cameras & 3D Printers",
+        hw_laser_t: "Diode & CO2 Laser Engravers (LightBurn / GRBL)",
+        hw_laser_d: "Works with xTool, Sculpfun, Ortur, Atomstack, Creality Falcon, TwoTrees, and Ruida/OMTech DSP controllers over CH340, CP2102, FT232R, and USB CDC-ACM serial bridges.",
+        hw_cam_t: "Overhead LightBurn Cameras & Rotary Axes",
+        hw_cam_d: "Attach your 5MP/8MP/4K UVC alignment camera simultaneously with your laser controller on the same Raspberry Pi—no 1-device free paywall like VirtualHere's free tier.",
+        hw_3d_t: "3D Printers (Marlin, Klipper, Prusa, Creality)",
+        hw_3d_d: "Expose Prusa, Ender/Creality, Anycubic, Elegoo, Voron mainboards, OctoPrint webcams, and ADXL345 accelerometers directly to Windows for slicing, monitoring, or firmware flashing.",
+        hw_cmp_t: "Fair Comparison vs VirtualHere",
+        hw_cmp_d: "VirtualHere's free tier caps you at 1 device (requiring a $49+ per-server license for multi-device). A laser + overhead camera already needs 2 devices—SnakeUSBIP is unlimited under GPL-3.0.",
+        sec_setup_title: "3-Step Wireless Workshop Setup",
+        sec_tuning_title: "Zero Mid-Burn Disconnect Checklist",
+        tip1: "Use Low-Latency mode for serial GRBL/Ruida/Marlin COM ports and Zero-Copy mode for 4K UVC overhead cameras (saved per-device in Favorites).",
+        tip2: "snakeusbip-ctl automatically disables Linux USB autosuspend on shared devices so long engraving jobs do not sleep mid-cut.",
+        tip3: "Use Ethernet or 5 GHz Wi-Fi between the workshop Raspberry Pi and router; run snakeusbip-ctl doctor to verify dwc2 host mode on Pi USB 2.0 hubs.",
+        kofi_btn: "Support SnakeUSBIP on Ko-fi", back_home: "Back to Main Portal"
+      },
+      es: {
+        nav_home: "Inicio", nav_hw: "Hardware", nav_setup: "Instalación", nav_tuning: "Anti-Cortes", cta_dl: "Descargar",
+        badge: "LIGHTBURN • GRBL • RUIDA • KLIPPER • MARLIN",
+        hero_title: "Usa tu Láser, Cámara Cenital e Impresoras 3D sin Cables por USB/IP.",
+        hero_desc: "Deja el cortador láser y las impresoras 3D en un taller o garaje ventilado conectados a una Raspberry Pi, mientras trabajas desde LightBurn, LaserGRBL, PrusaSlicer, OrcaSlicer o Cura en Windows por Wi-Fi, Ethernet o VPN Tailscale, sin límite de dispositivos.",
+        btn_start: "Descargar SnakeUSBIP v1.4.7", btn_video: "Ver Tutorial de LightBurn en YouTube", btn_md: "Guía Markdown",
+        sec_hw_title: "Controladoras Láser, Cámaras e Impresoras 3D Soportadas",
+        hw_laser_t: "Láser de Diodo y CO2 (LightBurn / GRBL)",
+        hw_laser_d: "Compatible con xTool, Sculpfun, Ortur, Atomstack, Creality Falcon, TwoTrees y controladoras Ruida/OMTech mediante puentes serie CH340, CP2102, FT232R y USB CDC-ACM.",
+        hw_cam_t: "Cámaras Cenitales LightBurn y Ejes Rotatorios",
+        hw_cam_d: "Conecta tu cámara cenital UVC 5MP/8MP/4K al mismo tiempo que el láser desde una sola Raspberry Pi, sin el límite de 1 dispositivo de la edición gratuita de VirtualHere.",
+        hw_3d_t: "Impresoras 3D (Marlin, Klipper, Prusa, Creality)",
+        hw_3d_d: "Expón placas Prusa, Creality/Ender, Anycubic, Elegoo, Voron, webcams OctoPrint y acelerómetros ADXL345 directamente en Windows para laminar o flashear firmware.",
+        hw_cmp_t: "Comparativa Justa frente a VirtualHere",
+        hw_cmp_d: "La versión gratuita de VirtualHere limita a 1 dispositivo (para múltiples dispositivos requiere licencia de $49+ por servidor). Láser + cámara ya requieren 2 dispositivos; SnakeUSBIP es ilimitado bajo GPL-3.0.",
+        sec_setup_title: "Instalación del Taller en 3 Pasos",
+        sec_tuning_title: "Checklist Anti-Cortes en Grabados Largos",
+        tip1: "Usa modo Low-Latency para puertos serie GRBL/Ruida/Marlin y Zero-Copy para cámaras UVC 4K (guardado por dispositivo en Favoritos).",
+        tip2: "snakeusbip-ctl desactiva automáticamente el autosuspend USB en Linux para evitar desconexiones en trabajos largos.",
+        tip3: "Prioriza cable Ethernet o Wi-Fi 5 GHz entre la Raspberry Pi del taller y el router; ejecuta snakeusbip-ctl doctor para revisar dwc2.",
+        kofi_btn: "Apoyar SnakeUSBIP en Ko-fi", back_home: "Volver al Portal Principal"
+      }
+    };
+    let lang = navigator.language && navigator.language.startsWith('es') ? 'es' : 'en';
+    function applyLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      const d = i18n[l] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.textContent = d[k];
+      });
+    }
+    document.getElementById('lang-toggle').addEventListener('click', () => applyLang(lang === 'en' ? 'es' : 'en'));
+    if (lang !== 'en') applyLang(lang);
+  </script>
+</body>
+</html>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SnakeUSBIP v1.4.7: USB/IP transport with a native Windows VHCI engine</title>
-  <meta name="description" content="Open-source USB/IP transport suite for Windows, Linux, macOS and Android. Native Windows VHCI IOCTL engine, WHQL drivers, TCP 3240 data plus a 3241 control API, and no device limits.">
-  <meta name="keywords" content="SnakeUSBIP, USB/IP Windows, USB over IP, USB over network, WHQL usbip2_ude, FlexiHub alternative, VirtualHere alternative, CNC laser LightBurn USB/IP, DualSense USB/IP, Raspberry Pi usbip-host, Android USB/IP">
+  <title>SnakeUSBIP v1.4.7: Wireless Laser Engravers (LightBurn), 3D Printers &amp; Native Windows VHCI</title>
+  <meta name="description" content="Open-source USB/IP transport suite for Windows, Linux, macOS and Android. Share LightBurn/GRBL/Ruida laser engravers, overhead cameras, 3D printers (Klipper, Marlin, Prusa, Creality), and any USB device over LAN or VPN with WHQL drivers.">
+  <meta name="keywords" content="SnakeUSBIP, LightBurn wireless laser USB/IP, 3D printer USB over network, GRBL Ruida USB/IP Raspberry Pi, USB/IP Windows, USB over IP, USB over network, WHQL usbip2_ude, VirtualHere alternative, DualSense USB/IP, Android USB/IP">
   <meta name="author" content="oscarlosu-lab">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#f3efe6">
@@ -73,10 +73,19 @@
             "name": "Does SnakeUSBIP support Raspberry Pi and industrial CNC/laser devices?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. SnakeUSBIP ships Linux systemd server bundles and dwc2 kernel patches for Raspberry Pi and Orange Pi, tested with composite devices, CNC/laser controllers, 3D printers, and DualSense HID polling."
+              "text": "Yes. SnakeUSBIP ships Linux systemd server bundles and dwc2 kernel patches for Raspberry Pi and Orange Pi, tested with LightBurn diode/CO2 lasers, overhead UVC cameras, 3D printers (Klipper/Marlin), composite HID devices, and DualSense polling."
             }
           }
         ]
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Connect Diode Laser & Camera to LightBurn Wirelessly over Wi-Fi / VPN",
+        "description": "Step-by-step tutorial on sharing a LightBurn diode laser and overhead alignment camera wirelessly with SnakeUSBIP.",
+        "thumbnailUrl": "https://img.youtube.com/vi/lyqBBE8xdFQ/maxresdefault.jpg",
+        "contentUrl": "https://www.youtube.com/watch?v=lyqBBE8xdFQ",
+        "embedUrl": "https://www.youtube.com/embed/lyqBBE8xdFQ",
+        "uploadDate": "2026-11-01"
       }
     ]
   }
@@ -311,7 +320,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
 
       <nav class="nav" aria-label="Sections">
         <a href="#architecture" data-i18n="nav_arch">Architecture</a>
-        <a href="#specifications" data-i18n="nav_specs">Specifications</a>
+        <a href="laser-3d-printing.html" data-i18n="nav_laser">Laser &amp; 3D Print</a>
         <a href="#deployment" data-i18n="nav_deploy">Deployment</a>
         <a href="#matrix" data-i18n="nav_matrix">Comparison</a>
         <a href="#downloads" data-i18n="nav_downloads">Binaries</a>
@@ -335,7 +344,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
       <p><strong data-i18n="mig_badge">Heads up:</strong> <span data-i18n="mig_text">SnakeUSBIP is migrating to USBAnywhere. SnakeUSBIP receives new improvements for early testing; USBAnywhere is the final production product.</span></p>
       <div class="notice-links">
         <a href="https://github.com/oscarlosu-lab/USBAnywhere" target="_blank" rel="noopener" data-i18n="mig_cta">Go to USBAnywhere</a>
-        <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.3.0" target="_blank" rel="noopener">v1.3.0 (RC)</a>
+        <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.7" target="_blank" rel="noopener">v1.4.7</a>
       </div>
     </div>
   </div>
@@ -351,6 +360,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
               <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
               <span data-i18n="hero_cta_primary">Get Windows and Linux binaries</span>
             </a>
+            <a href="laser-3d-printing.html" class="btn btn-line" data-i18n="hero_cta_laser">Laser &amp; 3D Print Guide</a>
             <a href="#deployment" class="btn btn-line">
               <svg class="icon" aria-hidden="true"><use href="#i-term"/></svg>
               <span data-i18n="hero_cta_secondary">Set up a Linux server</span>
@@ -429,10 +439,10 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
             <h3 data-i18n="dep_install">Install</h3>
             <div class="term">
               <div class="term-bar"><span>bash</span><span>server</span></div>
-<pre><span class="c"># Download, extract, register services</span>
-<span class="p">$ </span>curl -fsSL https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.7/SnakeUSBIP-Server-Linux-v1.4.7.tar.gz -o snakeusbip-linux.tar.gz
-<span class="p">$ </span>tar -xzf snakeusbip-linux.tar.gz &amp;&amp; cd SnakeUSBIP-Server-Linux-*
-<span class="p">$ </span>sudo ./install.sh</pre>
+<pre><span class="c"># 1-line install (Raspberry Pi, Debian, Ubuntu, Arch)</span>
+<span class="p">$ </span>curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP/main/scripts/install-server.sh | sudo bash
+<span class="c"># Update an existing Linux server anytime</span>
+<span class="p">$ </span>sudo snakeusbip-ctl update</pre>
             </div>
           </div>
           <div>
@@ -475,7 +485,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
               <tr>
                 <th scope="row" data-i18n="row_price">License and device limit</th>
                 <td class="ours" data-i18n="cell_price">Free (GPL-3.0), unlimited devices</td>
-                <td>$49+ / server</td>
+                <td data-i18n="vh_price">Free: 1 device · Paid: $49+/server</td>
                 <td>$168+/yr subscription</td>
                 <td>$159+ / license</td>
               </tr>
@@ -567,14 +577,16 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
     const i18n = {
       en: {
         nav_arch: "Architecture",
+        nav_laser: "Laser & 3D Print",
         nav_specs: "Specifications",
         nav_deploy: "Deployment",
         nav_matrix: "Comparison",
         nav_downloads: "Binaries",
         btn_download_nav: "Download v1.4.7",
-        hero_title: "Plug a USB device in one room, use it from a computer in another.",
-        hero_desc: "SnakeUSBIP exposes remote USB hardware over standard TCP/IP and VPN links as native local bus devices. On Windows it talks straight to WHQL-signed drivers through a C#/.NET 9 VHCI IOCTL engine, with no helper processes, and an on-demand control plane on TCP 3241.",
+        hero_title: "Share LightBurn Lasers, 3D Printers, Gamepads & Any USB Device Over Your Network.",
+        hero_desc: "SnakeUSBIP exposes remote laser engravers (LightBurn/GRBL/Ruida), overhead cameras, 3D printers (Klipper/Marlin), and gamepads over TCP/IP and VPN as native local bus devices. On Windows it talks straight to WHQL-signed drivers through a C#/.NET 9 VHCI IOCTL engine and an on-demand TCP 3241 control plane.",
         hero_cta_primary: "Get Windows and Linux binaries",
+        hero_cta_laser: "Laser & 3D Print Guide",
         hero_cta_secondary: "Set up a Linux server",
         stat_engine_lbl: "Windows engine",
         stat_ports_lbl: "Data and control",
@@ -601,6 +613,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
         tbl_feature: "Capability",
         row_price: "License and device limit",
         cell_price: "Free (GPL-3.0), unlimited devices",
+        vh_price: "Free: 1 device · Paid: $49+/server",
         row_vhci: "Windows driver transport",
         row_ctrl: "On-demand bind / unbind API",
         cell_ctrl: "UDP/TCP 3241, included",
@@ -614,14 +627,16 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
       },
       es: {
         nav_arch: "Arquitectura",
+        nav_laser: "Láser e Imp. 3D",
         nav_specs: "Especificaciones",
         nav_deploy: "Despliegue",
         nav_matrix: "Comparativa",
         nav_downloads: "Binarios",
         btn_download_nav: "Descargar v1.4.7",
-        hero_title: "Conecta un USB en una habitación y úsalo desde un ordenador en otra.",
-        hero_desc: "SnakeUSBIP expone hardware USB remoto sobre TCP/IP y VPN como dispositivos de bus local nativos. En Windows habla directamente con drivers firmados WHQL mediante un motor IOCTL VHCI en C#/.NET 9, sin procesos auxiliares, y un plano de control bajo demanda en TCP 3241.",
+        hero_title: "Comparte Grabadores Láser (LightBurn), Impresoras 3D, Mandos y Cualquier USB.",
+        hero_desc: "SnakeUSBIP expone grabadores láser (LightBurn/GRBL/Ruida), cámaras cenitales, impresoras 3D (Klipper/Marlin) y mandos sobre TCP/IP y VPN como dispositivos de bus local nativos. En Windows habla con drivers WHQL mediante un motor IOCTL VHCI en C#/.NET 9 y control bajo demanda en TCP 3241.",
         hero_cta_primary: "Descargar binarios Windows y Linux",
+        hero_cta_laser: "Guía Láser e Impresión 3D",
         hero_cta_secondary: "Montar un servidor Linux",
         stat_engine_lbl: "Motor Windows",
         stat_ports_lbl: "Datos y control",
@@ -648,6 +663,7 @@ button:disabled, input:disabled, select:disabled { opacity: 0.45; cursor: not-al
         tbl_feature: "Capacidad",
         row_price: "Licencia y límite de dispositivos",
         cell_price: "Gratis (GPL-3.0), dispositivos ilimitados",
+        vh_price: "Gratis: 1 disp. · Pago: $49+/serv.",
         row_vhci: "Transporte del driver en Windows",
         row_ctrl: "API bind / unbind bajo demanda",
         cell_ctrl: "UDP/TCP 3241, incluida",
