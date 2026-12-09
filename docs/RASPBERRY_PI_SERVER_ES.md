@@ -16,7 +16,7 @@ Guía paso a paso para configurar un servidor USB/IP en Raspberry Pi OS.
 Ejecuta este único comando en tu Raspberry Pi para instalar `usbip`, configurar el servicio `systemd` y activar la **auto-exportación `udev` hotplug** (cualquier USB que enchufes en la Pi aparecerá automáticamente en Windows igual que en VirtualHere):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP-Server/main/scripts/install-server-linux.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP/main/scripts/install-server-linux.sh | sudo bash
 ```
 
 ---
@@ -230,6 +230,23 @@ snakeusbip-ctl logs          # últimas 100 líneas sin bloqueo; usa -f para seg
 - **`bind_address` Acotado**: Configura `bind_address` en `/etc/snakeusbip/policy.json` para escuchar con `usbipd` (drop-in systemd), `TCP 3241` y `TLS 3243` únicamente en tu interfaz LAN o VPN.
 - **Guardia Loopback en `PAIR_CREATE`**: `PAIR_CREATE` sobre `TCP 3241` queda restringido a loopback salvo que haya un `control_token` configurado.
 - **Servidor MCP (6 herramientas)**: Ejecuta `python3 /usr/local/bin/snakeusbip-mcp.py` para automatización JSON-RPC 2.0 por stdio.
+
+## 🔄 Actualizar el Servidor Linux / Raspberry Pi
+
+Actualiza `snakeusbip-ctl`, los servicios `systemd` y las reglas `udev` conservando tu configuración en `/etc/snakeusbip/policy.json`:
+
+```bash
+# Comprobar si hay una versión más reciente disponible
+snakeusbip-ctl update --check
+
+# Descargar, verificar sintaxis y aplicar la actualización del servidor
+sudo snakeusbip-ctl update
+
+# Forzar reinstalación aunque ya estés en la última versión
+sudo snakeusbip-ctl update --force
+```
+
+También puedes lanzarlo desde la interfaz interactiva (`snakeusbip-ctl`) pulsando `[u]`. Si vienes de una versión anterior sin el subcomando `update`, vuelve a ejecutar el instalador de 1 línea indicado arriba.
 
 ## 📝 Notas
 

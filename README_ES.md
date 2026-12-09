@@ -181,6 +181,13 @@ curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP/main/scrip
 ```
 > 💡 **100% Plug & Play (¡Igual que VirtualHere!):** Instala `usbipd`, crea el servicio `systemd` y añade una **regla `udev` hotplug** que **auto-exporta automáticamente cualquier USB en cuanto lo enchufas a la Raspberry Pi/Linux**, sin necesidad de escribir `usbip bind` a mano.
 
+**Actualizar un Servidor Linux / Raspberry Pi ya instalado:**
+```bash
+snakeusbip-ctl update --check      # Comprueba si hay una versión más reciente disponible
+sudo snakeusbip-ctl update         # Actualiza snakeusbip-ctl, unidades systemd y reglas udev (conserva /etc/snakeusbip)
+sudo snakeusbip-ctl update --force # Fuerza la reinstalación aunque ya estés en la última versión
+```
+
 ### 🐳 Servidor Docker / HomeLab / NAS (`docker-compose.yml`)
 Despliega un servidor USB/IP Plug & Play en **Unraid, TrueNAS, Synology o Proxmox** usando [`docker/docker-compose.yml`](docker/docker-compose.yml):
 ```bash

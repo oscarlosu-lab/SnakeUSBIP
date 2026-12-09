@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
 # SnakeUSBIP Server for Linux & Raspberry Pi - 1-Click Installer
-# Copyright (c) 2025-2026 oscarlosu-lab - https://github.com/oscarlosu-lab/SnakeUSBIP-Server
+# Copyright (c) 2025-2026 oscarlosu-lab - https://github.com/oscarlosu-lab/SnakeUSBIP
 # Licensed under GPL v3
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -90,8 +90,11 @@ systemctl enable usbipd
 systemctl restart usbipd
 
 echo -e "${BLUE}[4/5] Installing unified Control Suite (snakeusbip-ctl)...${NC}"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [ -f "$SCRIPT_DIR/snakeusbip-ctl" ]; then
+SCRIPT_DIR=""
+if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/snakeusbip-ctl" ]; then
     cp "$SCRIPT_DIR/snakeusbip-ctl" /usr/local/bin/snakeusbip-ctl
     chmod +x /usr/local/bin/snakeusbip-ctl
 else

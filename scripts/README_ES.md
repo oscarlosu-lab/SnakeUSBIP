@@ -25,6 +25,7 @@ Panel interactivo con interfaz TUI para terminal y herramienta de gestión CLI s
 - **Modo Cliente Linux (`vhci_hcd`)**: `snakeusbip-ctl scan|remote <ip>`, `sudo snakeusbip-ctl connect|disconnect|ports`
 - **Política de Seguridad (`TCP 3241` y drop-in `bind_address`)**: `sudo snakeusbip-ctl policy show|allow|deny|protect-hid|allow-ip|deny-ip|set-token|clear-token`
 - **Parche DualSense para SBCs**: `sudo snakeusbip-ctl fix-dualsense enable|disable|status`
+- **Actualización del Servidor en 1 Clic**: `snakeusbip-ctl update --check`, `sudo snakeusbip-ctl update [--force] [-y]` (también disponible en la TUI con `[u]`)
 
 ### 2. `snakeusbip-mcp.py` — Servidor MCP JSON-RPC 2.0 por stdio (`v1.4.0`)
 Servidor Model Context Protocol en librería estándar de Python con 6 herramientas (`list_devices`, `status`, `share_device`, `unshare_device`, `connect_device`, `disconnect_port`) y aislamiento estricto de `stdout`.
@@ -46,7 +47,7 @@ Instalador automático para distribuciones Linux y Raspberry Pi OS (Debian/Ubunt
 - Instala `snakeusbip-ctl` en `/usr/local/bin/`.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP-Server/main/scripts/install-server-linux.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP/main/scripts/install-server-linux.sh | sudo bash
 ```
 
 ---
