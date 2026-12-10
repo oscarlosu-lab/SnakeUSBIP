@@ -255,7 +255,7 @@ def get_audio_len(file_path):
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", file_path
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True, timeout=7200)
     return float(res.stdout.strip())
 
 def render_chapter_slide(chapter, lang, out_path):
@@ -362,7 +362,7 @@ async def render_full_tutorial(lang):
             "-shortest",
             clip_file
         ]
-        subprocess.run(cmd_clip, capture_output=True, check=True)
+        subprocess.run(cmd_clip, capture_output=True, check=True, timeout=7200)
         clips.append(clip_file)
 
         # Subtitle entry keeps official English terms for clean on-screen display
@@ -386,7 +386,7 @@ async def render_full_tutorial(lang):
         "-c", "copy",
         output_video
     ]
-    subprocess.run(cmd_concat, capture_output=True, check=True)
+    subprocess.run(cmd_concat, capture_output=True, check=True, timeout=7200)
 
     # Subtitles
     srt_path = os.path.join(OUTPUT_DIR, f"youtube_tutorial_{lang}.srt")

@@ -142,7 +142,7 @@ def get_audio_duration(file_path):
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", file_path
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True, timeout=7200)
     return float(res.stdout.strip())
 
 def create_slide(scene, lang, out_path):
@@ -354,7 +354,7 @@ async def render_video_for_language(lang):
             "-shortest",
             clip_file
         ]
-        subprocess.run(cmd_clip, capture_output=True, check=True)
+        subprocess.run(cmd_clip, capture_output=True, check=True, timeout=7200)
         clips.append(clip_file)
 
         # 4. Subtitle entry
@@ -378,7 +378,7 @@ async def render_video_for_language(lang):
         "-c", "copy",
         output_video
     ]
-    subprocess.run(cmd_concat, capture_output=True, check=True)
+    subprocess.run(cmd_concat, capture_output=True, check=True, timeout=7200)
 
     # Subtitles .srt file
     srt_path = os.path.join(OUTPUT_DIR, f"video_tutorial_{lang}.srt")

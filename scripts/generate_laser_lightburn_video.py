@@ -298,8 +298,8 @@ def fallback_tts(text, out_path):
 '@);
     $synth.Dispose();
     """
-    subprocess.run(["powershell", "-NoProfile", "-Command", ps_script], check=True)
-    subprocess.run(["ffmpeg", "-y", "-i", f"{out_path}.wav", "-codec:a", "libmp3lame", "-qscale:a", "2", out_path], check=True)
+    subprocess.run(["powershell", "-NoProfile", "-Command", ps_script], check=True, timeout=7200)
+    subprocess.run(["ffmpeg", "-y", "-i", f"{out_path}.wav", "-codec:a", "libmp3lame", "-qscale:a", "2", out_path], check=True, timeout=7200)
     if os.path.exists(f"{out_path}.wav"):
         os.remove(f"{out_path}.wav")
     return out_path
@@ -309,7 +309,7 @@ def get_audio_duration(file_path):
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", file_path
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True, timeout=7200)
     return float(res.stdout.strip())
 
 def create_slide_image(scene, lang, out_path):
@@ -721,7 +721,7 @@ def build_laser_video(lang="es"):
             "-shortest",
             clip_path
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=7200)
         if res.returncode != 0:
             print(f"[!] ffmpeg error in {sid}: {res.stderr}")
             sys.exit(1)
@@ -748,7 +748,7 @@ def build_laser_video(lang="es"):
         "-c", "copy",
         final_video
     ]
-    res = subprocess.run(concat_cmd, capture_output=True, text=True)
+    res = subprocess.run(concat_cmd, capture_output=True, text=True, timeout=7200)
     if res.returncode != 0:
         print(f"[!] Error concatenating final video: {res.stderr}")
         sys.exit(1)
