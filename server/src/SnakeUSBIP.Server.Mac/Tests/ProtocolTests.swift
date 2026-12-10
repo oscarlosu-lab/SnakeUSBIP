@@ -157,9 +157,9 @@ final class ProtocolTests: XCTestCase {
         XCTAssertTrue(MacUpdateChecker.isNewerVersion(latest: "v3.5.0", current: "3.4.0"))
         XCTAssertFalse(MacUpdateChecker.isNewerVersion(latest: "3.4.0", current: "3.4.0"))
         let sums = MacUpdateChecker.parseSha256Sums(
-            "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef  SnakeUSBIP-macOS.dmg\n"
+            "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef  USBAnywhere-Server-macOS.dmg\n"
         )
-        XCTAssertEqual(sums["SnakeUSBIP-macOS.dmg"]?.count, 64)
+        XCTAssertEqual(sums["USBAnywhere-Server-macOS.dmg"]?.count, 64)
     }
 
     func testVirtualMacMicDescriptorAndRingBuffer() {
@@ -384,6 +384,7 @@ final class ProtocolTests: XCTestCase {
         let tx = OutLengthTransport()
         let handler = URBHandler(device: sampleDevice(), transport: tx)
 
+        // SET_CONFIGURATION with wLen == 0 and non-zero transferBufferLength must report actualLength == 0
         let setCfgSetup = Data([0x00, 0x09, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00])
         let setCfgCmd = USBIPPackets.CmdSubmit(
             seqnum: 20, devid: 1, direction: USBIPConstants.dirOut, ep: 0,
@@ -394,6 +395,7 @@ final class ProtocolTests: XCTestCase {
         XCTAssertEqual(Int32(bitPattern: retField(setCfgReply, 20)), 0)
         XCTAssertEqual(retField(setCfgReply, 24), 0)
 
+        // SET_CONFIGURATION with non-zero wValue high byte must fail with -32
         let badCfgSetup = Data([0x00, 0x09, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00])
         let badCfgCmd = USBIPPackets.CmdSubmit(
             seqnum: 21, devid: 1, direction: USBIPConstants.dirOut, ep: 0,
@@ -432,5 +434,92 @@ final class ProtocolTests: XCTestCase {
         )
         let hidReply = handler.handleSubmit(cmd: hidCmd)
         XCTAssertEqual(Int32(bitPattern: retField(hidReply, 20)), 0)
+    }
+
+    func testIOReturnMappingAndZeroLengthPacketPredicate() throws {
+        XCTAssertEqual(USBTransferResult.mapIOReturnToLinuxErrno(Int32(bitPattern: 0xE000404F)), -32)
+        XCTAssertEqual(USBTransferResult.mapIOReturnToLinuxErrno(Int32(bitPattern: 0xE0005000)), -32)
+        XCTAssertEqual(USBTransferResult.mapIOReturnToLinuxErrno(Int32(bitPattern: 0xE00002D9)), -19)
+        XCTAssertEqual(USBTransferResult.mapIOReturnToLinuxErrno(Int32(bitPattern: 0xE00002C0)), -19)
+        XCTAssertEqual(USBTransferResult.mapIOReturnToLinuxErrno(Int32(bitPattern: 0xE00002E9)), -75)
+        XCTAssertEqual(USBTransferResult.mapIOReturnToLinuxErrno(Int32(bitPattern: 0xE00002ED)), -71)
+
+        XCTAssertTrue(USBTransferResult.shouldFollowWithZeroLengthPacket(
+            direction: USBIPConstants.dirOut,
+            transferFlags: USBTransferResult.urbZeroPacketFlag,
+            endpointType: 2,
+            maxPacketSize: 64,
+            bytesTransferred: 64
+        ))
+        XCTAssertFalse(USBTransferResult.shouldFollowWithZeroLengthPacket(
+            direction: USBIPConstants.dirIn,
+            transferFlags: USBTransferResult.urbZeroPacketFlag,
+            endpointType: 2,
+            maxPacketSize: 64,
+            bytesTransferred: 64
+        ))
+        XCTAssertFalse(USBTransferResult.shouldFollowWithZeroLengthPacket(
+            direction: USBIPConstants.dirOut,
+            transferFlags: USBTransferResult.urbZeroPacketFlag,
+            endpointType: 3,
+            maxPacketSize: 64,
+            bytesTransferred: 64
+        ))
+        XCTAssertFalse(USBTransferResult.shouldFollowWithZeroLengthPacket(
+            direction: USBIPConstants.dirOut,
+            transferFlags: USBTransferResult.urbZeroPacketFlag,
+            endpointType: 2,
+            maxPacketSize: 64,
+            bytesTransferred: 63
+        ))
+        XCTAssertFalse(USBTransferResult.shouldFollowWithZeroLengthPacket(
+            direction: USBIPConstants.dirOut,
+            transferFlags: 0,
+            endpointType: 2,
+            maxPacketSize: 64,
+            bytesTransferred: 64
+        ))
+    }
+
+    private final class BulkShortNotOkTransport: USBDeviceTransport {
+        func controlTransfer(bmRequestType: UInt8, bRequest: UInt8, wValue: UInt16, wIndex: UInt16, data: Data?, maxLength: Int) -> USBTransferResult {
+            .ok(Data([0x12, 0x01]))
+        }
+        func bulkOrInterruptTransfer(endpoint: UInt8, direction: UInt32, data: Data?, maxLength: Int) -> USBTransferResult {
+            .ok(Data([0xDE, 0xAD]))
+        }
+        func bulkOrInterruptTransfer(endpoint: UInt8, direction: UInt32, data: Data?, maxLength: Int, transferFlags: UInt32, shouldAbort: (() -> Bool)?) -> USBTransferResult {
+            let partial = Data([0xDE, 0xAD])
+            if direction == USBIPConstants.dirIn && (transferFlags & USBTransferResult.urbShortNotOkFlag) != 0 && partial.count < maxLength {
+                return USBTransferResult(data: partial, error: -121, actualLength: UInt32(partial.count))
+            }
+            return .ok(partial)
+        }
+        func close() {}
+    }
+
+    func testBulkShortNotOkPropagatesEREMOTEIOAndCancelRegistryByteBudget() throws {
+        let handler = URBHandler(device: sampleDevice(), transport: BulkShortNotOkTransport())
+        let cmd = USBIPPackets.CmdSubmit(
+            seqnum: 40, devid: 1, direction: USBIPConstants.dirIn, ep: 1,
+            transferFlags: USBTransferResult.urbShortNotOkFlag, transferBufferLength: 64,
+            startFrame: 0, numberOfPackets: 0, interval: 0, setup: Data(), transferBuffer: Data()
+        )
+        let reply = handler.handleSubmit(cmd: cmd)
+        XCTAssertEqual(Int32(bitPattern: retField(reply, 20)), -121)
+        XCTAssertEqual(retField(reply, 24), 2)
+        XCTAssertEqual(reply.suffix(2), Data([0xDE, 0xAD]))
+
+        let registry = CancelRegistry()
+        XCTAssertTrue(registry.register(1, ep: 1, direction: USBIPConstants.dirOut, byteCost: 4096))
+        XCTAssertTrue(registry.register(2, ep: 1, direction: USBIPConstants.dirIn, byteCost: 1024))
+        XCTAssertEqual(registry.inFlightBytes, 5120)
+        _ = registry.cancel(1)
+        XCTAssertTrue(registry.consumeIfCancelled(1))
+        XCTAssertEqual(registry.inFlightBytes, 1024)
+        XCTAssertFalse(registry.complete(2))
+        XCTAssertEqual(registry.inFlightBytes, 0)
+        registry.clear()
+        XCTAssertEqual(registry.inFlightBytes, 0)
     }
 }

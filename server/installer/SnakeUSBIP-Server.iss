@@ -1,13 +1,13 @@
 ; SnakeUSBIP Server Installer Script
 ; Inno Setup 6
-; (c) 2025-2026 oscarlosu-lab - https://github.com/oscarlosu-lab/SnakeUSBIP-Server
+; (c) 2025-2026 oscarlosu-lab - https://github.com/oscarlosu-lab/SnakeUSBIP
 
 #define MyAppName "SnakeUSBIP Server"
 #ifndef MyAppVersion
 #define MyAppVersion "1.4.7"
 #endif
 #define MyAppPublisher "oscarlosu-lab"
-#define MyAppURL "https://github.com/oscarlosu-lab/SnakeUSBIP-Server"
+#define MyAppURL "https://github.com/oscarlosu-lab/SnakeUSBIP"
 #define MyAppExeName "SnakeUSBIP-Server.exe"
 #ifndef SourceDir
 #define SourceDir "Portable"
@@ -72,6 +72,12 @@ Root: HKCU; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 [Run]
 ; Launch after install
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent runascurrentuser
+
+[UninstallRun]
+; Remove scheduled startup task and firewall rules on uninstall
+Filename: "{sys}\schtasks.exe"; Parameters: "/delete /tn ""SnakeUSBIP Server"" /f"; Flags: runhidden; RunOnceId: "DelStartupTask"
+Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""SnakeUSBIP Server (TCP 3240)"""; Flags: runhidden; RunOnceId: "DelFwTcp"
+Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""SnakeUSBIP Discovery (UDP 3241)"""; Flags: runhidden; RunOnceId: "DelFwUdp"
 
 [UninstallDelete]
 ; Clean up settings and logs on uninstall

@@ -196,6 +196,7 @@ class UsbIpClient {
         val socket = Socket()
         try {
             socket.tcpNoDelay = true
+            socket.keepAlive = true
             socket.receiveBufferSize = 65536
             socket.sendBufferSize = 65536
             socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)

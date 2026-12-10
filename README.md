@@ -216,12 +216,14 @@ sudo snakeusbip-ctl disconnect all        # Detach client port(s) & release back
 ```
 
 ### 🎮 Moonlight / Sunshine / Playnite CLI Automation & Global Hotkey
-Automate controller, wheel, or headset attachment & instant emergency teardown:
+Automate controller, wheel, or headset attachment & instant emergency teardown (supports IP, hostname, MAC address, BusID, or `VID:PID`):
 ```powershell
-SnakeUSBIP.exe --minimized --connect 192.168.1.50 1-1.4   # Connect silently in tray
-SnakeUSBIP.exe --disconnect-all                           # Detach all ports cleanly
-SnakeUSBIP.exe --disconnect 1                             # Detach specific VHCI port
-SnakeUSBIP.exe --quit                                     # Graceful detach & exit running instance
+SnakeUSBIP.exe --minimized --connect 192.168.1.50 1-1.4            # Connect silently in tray
+SnakeUSBIP.exe --minimized --connect usbip-host.local 054c:0df2    # Connect by hostname + VID:PID
+SnakeUSBIP.exe --minimized --connect dc:a6:32:aa:bb:cc 1-1.4       # Connect by MAC address (ARP)
+SnakeUSBIP.exe --disconnect-all                                    # Detach all ports cleanly
+SnakeUSBIP.exe --disconnect 1                                      # Detach specific VHCI port
+SnakeUSBIP.exe --quit                                              # Graceful detach & exit running instance
 ```
 > ⌨️ **Global Emergency Hotkey:** Press **`Ctrl+Alt+D`** anytime (configurable via `DisconnectAllHotkey` in `config.json`) or right-click the Tray icon → **Disconnect all** to immediately release every remote device and cancel pending reconnects.
 
@@ -299,6 +301,7 @@ See [LICENSE](LICENSE) for full legal terms and conditions.
 | **[SnakeUSBIP Client](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🖥️ Windows 10/11 (x64 / ARM64) | Connect to remote USB devices with WHQL drivers & WSK engine |
 | **[SnakeUSBIP Server](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🌐 Windows & 🍎 macOS | Windows USB/IP server; macOS currently supports device discovery/listing only, with USB transfers disabled |
 | **[SnakeUSBIP Android](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 📱 Android & Android TV | Rootless USB/IP server, Sunshine handoff & DualSense haptics |
+| **[ha-neat-scanner (Community HACS)](https://github.com/skyu0221/ha-neat-scanner)** | 🏠 Home Assistant | Rootless Neat ADF document scanner integration over USB/IP |
 | **[Official Website](https://oscarlosu-lab.github.io/SnakeUSBIP/)** | 🌍 Web Portal | Interactive guides, documentation & download hub |
 | **[Reddit Community](https://www.reddit.com/r/UsbAnywhere/)** | 💬 r/UsbAnywhere | Support, discussions, community setups & announcements |
 | **[Support on Ko-fi](https://ko-fi.com/oscarlosu)** | ☕ Community | Support hosting, driver testing & open-source engineering |

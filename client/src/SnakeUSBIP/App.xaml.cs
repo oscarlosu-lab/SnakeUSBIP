@@ -172,8 +172,8 @@ public partial class App : System.Windows.Application
             {
                 string candIp = args[i + 1].Trim();
                 string candBusId = args[i + 2].Trim();
-                if (SnakeUSBIP.Utils.InputValidator.IsValidHost(candIp) &&
-                    SnakeUSBIP.Utils.InputValidator.IsValidBusId(candBusId))
+                if (SnakeUSBIP.Utils.InputValidator.IsValidCliServerTarget(candIp) &&
+                    SnakeUSBIP.Utils.InputValidator.IsValidCliDeviceTarget(candBusId))
                 {
                     ip = candIp;
                     busId = candBusId;

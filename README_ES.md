@@ -208,12 +208,14 @@ sudo snakeusbip-ctl disconnect all        # Desconectar y devolver el periféric
 ```
 
 ### 🎮 Automatización CLI y Atajo Global (Moonlight / Sunshine / Playnite)
-Conecta o libera automáticamente tus mandos, volantes o auriculares al abrir o cerrar una partida en streaming:
+Conecta o libera automáticamente tus mandos, volantes o auriculares al abrir o cerrar una partida en streaming (admite IP, hostname, MAC, BusID o `VID:PID`):
 ```powershell
-SnakeUSBIP.exe --minimized --connect 192.168.1.50 1-1.4   # Conectar minimizado en bandeja
-SnakeUSBIP.exe --disconnect-all                           # Desconectar todos los puertos al instante
-SnakeUSBIP.exe --disconnect 1                             # Liberar puerto VHCI específico
-SnakeUSBIP.exe --quit                                     # Liberación limpia y cierre de la instancia activa
+SnakeUSBIP.exe --minimized --connect 192.168.1.50 1-1.4            # Conectar minimizado en bandeja
+SnakeUSBIP.exe --minimized --connect usbip-host.local 054c:0df2    # Conectar por hostname + VID:PID
+SnakeUSBIP.exe --minimized --connect dc:a6:32:aa:bb:cc 1-1.4       # Conectar por dirección MAC (ARP)
+SnakeUSBIP.exe --disconnect-all                                    # Desconectar todos los puertos al instante
+SnakeUSBIP.exe --disconnect 1                                      # Liberar puerto VHCI específico
+SnakeUSBIP.exe --quit                                              # Liberación limpia y cierre de la instancia activa
 ```
 > ⌨️ **Atajo Global de Emergencia:** Pulsa **`Ctrl+Alt+D`** en cualquier momento (configurable vía `DisconnectAllHotkey` en `config.json`) o clic derecho en Bandeja → **Desconectar todo** para soltar al instante todos los USB remotos y cancelar reconexiones pendientes.
 
@@ -288,6 +290,7 @@ Consulta el archivo [LICENSE](LICENSE) para ver el texto completo de la licencia
 | **[SnakeUSBIP Cliente](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🖥️ Windows 10/11 (x64 / ARM64) | Conecta dispositivos USB remotos con drivers WHQL y motor WSK |
 | **[SnakeUSBIP Servidor](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🌐 Windows 10/11 y 🍎 macOS | Servidor USB/IP Windows; macOS solo permite descubrir/listar dispositivos, con transferencias desactivadas |
 | **[SnakeUSBIP Android](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 📱 Android y Android TV | Servidor USB/IP rootless, integración Sunshine y hápticos DualSense |
+| **[ha-neat-scanner (Comunidad HACS)](https://github.com/skyu0221/ha-neat-scanner)** | 🏠 Home Assistant | Integración sin root para escáneres Neat ADF sobre USB/IP |
 | **[Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/)** | 🌍 Portal Web | Guías interactivas, documentación y centro de descargas |
 | **[Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/)** | 💬 r/UsbAnywhere | Soporte, debates, configuraciones de la comunidad y anuncios |
 | **[Apoyar en Ko-fi](https://ko-fi.com/oscarlosu)** | ☕ Comunidad | Apoya el hosting, pruebas de hardware y desarrollo libre |
