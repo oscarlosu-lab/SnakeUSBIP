@@ -207,17 +207,21 @@ sudo snakeusbip-ctl ports                 # Ver puertos USB virtuales conectados
 sudo snakeusbip-ctl disconnect all        # Desconectar y devolver el periférico al host remoto
 ```
 
-### 🎮 Automatización CLI y Atajo Global (Moonlight / Sunshine / Playnite)
-Conecta o libera automáticamente tus mandos, volantes o auriculares al abrir o cerrar una partida en streaming (admite IP, hostname, MAC, BusID o `VID:PID`):
+### 🎮 Automatización CLI y Atajo Global (Moonlight / Sunshine / Apollo / Playnite)
+Automatiza la conexión y liberación de mandos, volantes o dongles en los comandos **Do / Undo** de Sunshine/Apollo (admite IP, hostname/mDNS, MAC, BusID o `VID:PID`):
 ```powershell
-SnakeUSBIP.exe --minimized --connect 192.168.1.50 1-1.4            # Conectar minimizado en bandeja
-SnakeUSBIP.exe --minimized --connect usbip-host.local 054c:0df2    # Conectar por hostname + VID:PID
+# Comando Do (al iniciar stream): conectar por IP, hostname mDNS, MAC, BusID o VID:PID (ej. Xbox Wireless Adapter 045e:02fe)
+SnakeUSBIP.exe --minimized --connect 192.0.2.50 1-1.4              # Conectar minimizado en bandeja
+SnakeUSBIP.exe --minimized --connect usbip-host.local 045e:02fe    # Conectar por hostname mDNS + VID:PID
 SnakeUSBIP.exe --minimized --connect dc:a6:32:aa:bb:cc 1-1.4       # Conectar por dirección MAC (ARP)
+
+# Comando Undo (al cerrar stream) / liberación manual
 SnakeUSBIP.exe --disconnect-all                                    # Desconectar todos los puertos al instante
 SnakeUSBIP.exe --disconnect 1                                      # Liberar puerto VHCI específico
 SnakeUSBIP.exe --quit                                              # Liberación limpia y cierre de la instancia activa
 ```
 > ⌨️ **Atajo Global de Emergencia:** Pulsa **`Ctrl+Alt+D`** en cualquier momento (configurable vía `DisconnectAllHotkey` en `config.json`) o clic derecho en Bandeja → **Desconectar todo** para soltar al instante todos los USB remotos y cancelar reconexiones pendientes.
+> 🎧 **Android TV / Nvidia Shield — Dongles USB Audio (Sin Root):** Acepta el diálogo de permiso USB Host con el mando TV; tras suspensión profunda Android TV puede reiniciar la alimentación OTG (activa **Auto-Share** para dispositivos recordados o despierta/reconecta el dongle). El audio isócrono funciona sobre `usbfs` sin root, por lo que interfaces UAC2 de 24 bits/alto ancho de banda o bloqueos del Audio HAL del sistema pueden sufrir microcortes sin root.
 
 ### 🌐 Conexión por Internet (VPN)
 1. Instala **[Tailscale](https://tailscale.com/download)** en Windows y en tu servidor

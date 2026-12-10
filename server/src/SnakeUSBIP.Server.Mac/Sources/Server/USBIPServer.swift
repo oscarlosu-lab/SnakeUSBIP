@@ -19,6 +19,11 @@ import IOKit
 #endif
 
 public final class USBIPServer {
+    #if canImport(IOUSBHost)
+    public static let usbTransferBackendAvailable = true
+    #else
+    public static let usbTransferBackendAvailable = false
+    #endif
     private let port: UInt16
     private let bindAddress: String
     private var serverSocket: Int32 = -1
@@ -93,7 +98,7 @@ public final class USBIPServer {
         DiscoveryResponder.shared.start()
         BonjourPublisher.shared.start(port: Int(port))
 
-        emitLog("🌐 SnakeUSBIP Server (macOS v3.5.6) listening on 0.0.0.0:\(port)")
+        emitLog("🌐 SnakeUSBIP Server (macOS v1.4.7) listening on 0.0.0.0:\(port)")
         emitLog("⚡ Dynamic Control API & Discovery active on TCP/UDP port 3241")
         
         while isRunning {

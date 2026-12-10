@@ -215,17 +215,21 @@ sudo snakeusbip-ctl ports                 # List currently attached virtual USB 
 sudo snakeusbip-ctl disconnect all        # Detach client port(s) & release back to remote host
 ```
 
-### 🎮 Moonlight / Sunshine / Playnite CLI Automation & Global Hotkey
-Automate controller, wheel, or headset attachment & instant emergency teardown (supports IP, hostname, MAC address, BusID, or `VID:PID`):
+### 🎮 Moonlight / Sunshine / Apollo / Playnite CLI Automation & Global Hotkey
+Automate controller, wheel, or dongle attachment in Sunshine/Apollo **Do / Undo** app commands (supports IP, hostname/mDNS, MAC address, BusID, or `VID:PID`):
 ```powershell
-SnakeUSBIP.exe --minimized --connect 192.168.1.50 1-1.4            # Connect silently in tray
-SnakeUSBIP.exe --minimized --connect usbip-host.local 054c:0df2    # Connect by hostname + VID:PID
+# Do Command (stream start): attach by IP, mDNS hostname, MAC, BusID, or VID:PID (e.g. Xbox Wireless Adapter 045e:02fe)
+SnakeUSBIP.exe --minimized --connect 192.0.2.50 1-1.4              # Connect silently in tray
+SnakeUSBIP.exe --minimized --connect usbip-host.local 045e:02fe    # Connect by mDNS hostname + VID:PID
 SnakeUSBIP.exe --minimized --connect dc:a6:32:aa:bb:cc 1-1.4       # Connect by MAC address (ARP)
+
+# Undo Command (stream end) / manual teardown
 SnakeUSBIP.exe --disconnect-all                                    # Detach all ports cleanly
 SnakeUSBIP.exe --disconnect 1                                      # Detach specific VHCI port
 SnakeUSBIP.exe --quit                                              # Graceful detach & exit running instance
 ```
 > ⌨️ **Global Emergency Hotkey:** Press **`Ctrl+Alt+D`** anytime (configurable via `DisconnectAllHotkey` in `config.json`) or right-click the Tray icon → **Disconnect all** to immediately release every remote device and cancel pending reconnects.
+> 🎧 **Android TV / Nvidia Shield — USB Audio Dongles (No-Root):** Grant the Android USB Host permission prompt with D-pad navigation; after deep sleep/suspend Android TV may reset OTG bus power (enable **Auto-Share** on remembered devices or wake/replug the dongle). Isochronous audio runs over the rootless `usbfs` bridge, so high-bandwidth UAC2 24-bit/multi-channel headsets or OS audio-HAL grabs may still encounter dropouts without root.
 
 ### 🌐 Internet Connection (VPN)
 1. Install **[Tailscale](https://tailscale.com/download)** on Windows and your server
