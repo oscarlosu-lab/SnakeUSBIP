@@ -37,7 +37,7 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-VERSION = "1.4.7"
+VERSION = "1.4.8"
 PORT = 3240
 CONTROL_PORT = 3241
 UPDATE_REPO = "oscarlosu-lab/SnakeUSBIP"
@@ -2989,7 +2989,7 @@ def apply_dualsense_fix():
     return True
 
 def parse_version_tuple(version_str):
-    """Parse a semantic-like version string ('1.4.7' or 'v1.4.7') into a comparable int tuple."""
+    """Parse a semantic-like version string ('1.4.8' or 'v1.4.8') into a comparable int tuple."""
     if not version_str or not isinstance(version_str, str):
         return ()
     cleaned = version_str.strip().lstrip("vV")

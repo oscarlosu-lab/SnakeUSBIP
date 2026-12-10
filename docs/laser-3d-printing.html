@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wireless Laser Engravers (LightBurn / GRBL) &amp; 3D Printers Over USB/IP — SnakeUSBIP v1.4.7</title>
+  <title>Wireless Laser Engravers (LightBurn / GRBL) &amp; 3D Printers Over USB/IP — SnakeUSBIP v1.4.8</title>
   <meta name="description" content="Connect your diode/CO2 laser engraver (LightBurn, GRBL, Ruida, xTool, Sculpfun, Ortur, Creality Falcon), overhead alignment camera, and 3D printers (Klipper, Marlin, Prusa, Creality) wirelessly over Wi-Fi, LAN or Tailscale VPN without VirtualHere's 1-device free limit.">
   <meta name="keywords" content="LightBurn wireless laser USB/IP, share laser engraver over WiFi, 3D printer USB over network, GRBL USB/IP Raspberry Pi, Ruida LightBurn USB server, CH340 CP2102 FTDI USB/IP, overhead LightBurn camera USB, SnakeUSBIP">
   <meta name="author" content="oscarlosu-lab">
@@ -39,11 +39,11 @@
       {
         "@type": "SoftwareApplication",
         "name": "SnakeUSBIP",
-        "softwareVersion": "1.4.7",
+        "softwareVersion": "1.4.8",
         "operatingSystem": "Windows 10, Windows 11, Linux, macOS, Android",
         "applicationCategory": "UtilitiesApplication",
         "url": "https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html",
-        "downloadUrl": "https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.7/SnakeUSBIP_Setup_v1.4.7.exe",
+        "downloadUrl": "https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.8/SnakeUSBIP_Setup_v1.4.8.exe",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       },
@@ -53,7 +53,7 @@
         "step": [
           { "@type": "HowToStep", "name": "Plug USB peripherals into Raspberry Pi", "text": "Connect your laser controller (CH340/CP2102/FTDI), overhead UVC alignment camera, and 3D printer to your workshop Raspberry Pi." },
           { "@type": "HowToStep", "name": "Install SnakeUSBIP Linux Server", "text": "Run: curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP/main/scripts/install-server.sh | sudo bash" },
-          { "@type": "HowToStep", "name": "Attach from Windows Client", "text": "Open SnakeUSBIP v1.4.7 on Windows, click Scan, and attach both your laser serial port and overhead camera simultaneously." },
+          { "@type": "HowToStep", "name": "Attach from Windows Client", "text": "Open SnakeUSBIP v1.4.8 on Windows, click Scan, and attach both your laser serial port and overhead camera simultaneously." },
           { "@type": "HowToStep", "name": "Select COM port and camera in LightBurn", "text": "Select the virtualized COM port and UVC camera directly in LightBurn, PrusaSlicer, or Cura." }
         ]
       },
@@ -111,7 +111,7 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a href="index.html" class="brand">SnakeUSBIP <small>v1.4.7</small></a>
+      <a href="index.html" class="brand">SnakeUSBIP <small>v1.4.8</small></a>
       <nav class="links">
         <a href="index.html" data-i18n="nav_home">Home</a>
         <a href="#hardware" data-i18n="nav_hw">Hardware</a>
@@ -131,7 +131,7 @@
         <h1 data-i18n="hero_title">Run Your Laser Engraver, Overhead Camera &amp; 3D Printers Wirelessly Over USB/IP.</h1>
         <p data-i18n="hero_desc">Keep noisy, smoky laser cutters and 3D printers in your garage or workshop attached to a Raspberry Pi, while using LightBurn, LaserGRBL, PrusaSlicer, OrcaSlicer, or Cura from your Windows PC over Wi-Fi, Ethernet, or Tailscale VPN—with zero device limits.</p>
         <div class="links">
-          <a href="index.html#downloads" class="btn btn-primary" data-i18n="btn_start">Download SnakeUSBIP v1.4.7</a>
+          <a href="index.html#downloads" class="btn btn-primary" data-i18n="btn_start">Download SnakeUSBIP v1.4.8</a>
           <a href="https://www.youtube.com/watch?v=lyqBBE8xdFQ" target="_blank" rel="noopener" class="btn" data-i18n="btn_video">Watch LightBurn Video Tutorial</a>
           <a href="LASER_3D_PRINTING_EN.md" class="btn" data-i18n="btn_md">Markdown Guide</a>
         </div>
@@ -199,7 +199,7 @@ SnakeUSBIP.exe --attach 198.51.100.50 1-1.2 &amp;&amp; SnakeUSBIP.exe --attach 1
         badge: "LIGHTBURN • GRBL • RUIDA • KLIPPER • MARLIN",
         hero_title: "Run Your Laser Engraver, Overhead Camera & 3D Printers Wirelessly Over USB/IP.",
         hero_desc: "Keep noisy, smoky laser cutters and 3D printers in your garage or workshop attached to a Raspberry Pi, while using LightBurn, LaserGRBL, PrusaSlicer, OrcaSlicer, or Cura from your Windows PC over Wi-Fi, Ethernet, or Tailscale VPN—with zero device limits.",
-        btn_start: "Download SnakeUSBIP v1.4.7", btn_video: "Watch LightBurn Video Tutorial", btn_md: "Markdown Guide",
+        btn_start: "Download SnakeUSBIP v1.4.8", btn_video: "Watch LightBurn Video Tutorial", btn_md: "Markdown Guide",
         sec_hw_title: "Supported Laser Controllers, Cameras & 3D Printers",
         hw_laser_t: "Diode & CO2 Laser Engravers (LightBurn / GRBL)",
         hw_laser_d: "Works with xTool, Sculpfun, Ortur, Atomstack, Creality Falcon, TwoTrees, and Ruida/OMTech DSP controllers over CH340, CP2102, FT232R, and USB CDC-ACM serial bridges.",
@@ -221,7 +221,7 @@ SnakeUSBIP.exe --attach 198.51.100.50 1-1.2 &amp;&amp; SnakeUSBIP.exe --attach 1
         badge: "LIGHTBURN • GRBL • RUIDA • KLIPPER • MARLIN",
         hero_title: "Usa tu Láser, Cámara Cenital e Impresoras 3D sin Cables por USB/IP.",
         hero_desc: "Deja el cortador láser y las impresoras 3D en un taller o garaje ventilado conectados a una Raspberry Pi, mientras trabajas desde LightBurn, LaserGRBL, PrusaSlicer, OrcaSlicer o Cura en Windows por Wi-Fi, Ethernet o VPN Tailscale, sin límite de dispositivos.",
-        btn_start: "Descargar SnakeUSBIP v1.4.7", btn_video: "Ver Tutorial de LightBurn en YouTube", btn_md: "Guía Markdown",
+        btn_start: "Descargar SnakeUSBIP v1.4.8", btn_video: "Ver Tutorial de LightBurn en YouTube", btn_md: "Guía Markdown",
         sec_hw_title: "Controladoras Láser, Cámaras e Impresoras 3D Soportadas",
         hw_laser_t: "Láser de Diodo y CO2 (LightBurn / GRBL)",
         hw_laser_d: "Compatible con xTool, Sculpfun, Ortur, Atomstack, Creality Falcon, TwoTrees y controladoras Ruida/OMTech mediante puentes serie CH340, CP2102, FT232R y USB CDC-ACM.",

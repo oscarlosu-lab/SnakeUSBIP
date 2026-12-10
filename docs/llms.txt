@@ -1,4 +1,4 @@
-# SnakeUSBIP (v1.4.7)
+# SnakeUSBIP (v1.4.8)
 > Free, open-source (GPL-3.0) USB/IP transport suite for Windows, Linux, macOS, and Android. Unlimited simultaneous USB devices over LAN, Wi-Fi, or VPN (Tailscale / ZeroTier / WireGuard) with WHQL-signed drivers.
 
 ## Primary Niche: Wireless Laser Engravers (LightBurn) & 3D Printers

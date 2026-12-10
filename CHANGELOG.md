@@ -1,5 +1,17 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.4.8] - 2026-12-10
+
+### Added & Fixed
+- **Smarter CLI targets for Moonlight / Sunshine / Apollo (`CliTargetResolver`)**: `--connect` / `--attach` now accept an IP, **hostname / mDNS** (`usbip-host.local`), saved server name or **MAC address** (resolved via the local ARP table), and a BusID **or `VID:PID`** (`045e:02fe`), resolving the active remote BusID automatically. `--disconnect-all` detaches everything for clean stream *Undo* commands.
+- **Right-click disconnect fix (`ConnectedDeviceMatcher`)**: The main device list now matches attached ports reliably when disconnecting from the context menu.
+- **Linux server maintenance (`snakeusbip-ctl update`)**: New one-command updater; the installer no longer performs Arch/Manjaro partial upgrades (`pacman -Syu`), the systemd unit recovers cleanly on restart, and Steam Controller / Valve dongles (`28de`) are reset from `hid-steam` before binding.
+- **macOS `IOUSBHost` transport hardening**: `TCP_NODELAY` on USB/IP sockets for lower input latency, an Objective-C exception guard (`MacObjCGuard`) so IOKit exceptions no longer take down the daemon, and keepalive-aware idle handling that releases captured hardware when a client really disappears.
+- **Visible HID / UVC diagnostics (`ServerTab`, `UsbDeviceDiagnostics`)**: Each device shows its USB Host permission state, `VID:PID`, interface class breakdown and readable rootless limitations, with a 1-tap **Copy Diagnostic** button for bug reports.
+- **TCP keepAlive on USB/IP sockets**: Dead Wi-Fi peers are detected and their devices released instead of staying captured.
+- **Laser engraver & 3D printer guide**: New LightBurn / GRBL / OctoPrint walkthrough (`docs/laser-3d-printing.html`, EN/ES) plus a Scoop packaging manifest.
+- **Security & CI**: Resolved CodeQL / Scorecard findings, fixed the macOS Swift and Android JDK 21 CI jobs.
+
 ## [1.4.7] - 2026-12-08
 
 ### Fixed & Hardened (Windows Client, Windows Server, macOS & Android)

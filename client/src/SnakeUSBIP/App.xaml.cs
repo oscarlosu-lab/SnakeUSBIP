@@ -381,7 +381,7 @@ public partial class App : System.Windows.Application
                 string drvStatus = drvSvc.GetDriverStatus();
                 var connected = await usbip.GetConnectedDevicesAsync();
                 var persistent = await usbip.GetKernelPersistentDevicesAsync();
-                var ver = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.4.7";
+                var ver = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.4.8";
                 var extraLines = new[]
                 {
                     $"ReceiveMode: {cfg.DefaultReceiveMode}",
@@ -416,7 +416,7 @@ public partial class App : System.Windows.Application
                 };
                 var connected = await usbip.GetConnectedDevicesAsync();
                 var favCount = cfg.Favorites?.Count ?? 0;
-                var ver = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.4.7";
+                var ver = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.4.8";
                 bool portable = false;
                 try
                 {

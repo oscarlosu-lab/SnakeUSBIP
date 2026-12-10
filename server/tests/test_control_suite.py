@@ -562,9 +562,9 @@ class TestClientSleepGuard(unittest.TestCase):
 
     def test_parse_version_tuple_and_extract_script_version(self):
         mod = self.mod
-        self.assertEqual(mod.parse_version_tuple("v1.4.7"), (1, 4, 7))
+        self.assertEqual(mod.parse_version_tuple("v1.4.8"), (1, 4, 8))
         self.assertEqual(mod.parse_version_tuple("1.5.0"), (1, 5, 0))
-        self.assertTrue(mod.parse_version_tuple("1.5.0") > mod.parse_version_tuple("1.4.7"))
+        self.assertTrue(mod.parse_version_tuple("1.5.0") > mod.parse_version_tuple("1.4.8"))
         self.assertEqual(mod.extract_script_version('#!/usr/bin/env python3\nVERSION = "9.8.7"\n'), "9.8.7")
         self.assertEqual(mod.extract_script_version("no version here"), "")
 

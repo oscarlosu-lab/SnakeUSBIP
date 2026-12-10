@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v1.4.7** | [🌍 Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases y Descargas](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Producto Final)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [📖 Manual de Usuario](docs/USAGE_ES.md) | [🌐 Conexión VPN](docs/VPN_INTERNET_ES.md)
+**v1.4.8** | [🌍 Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases y Descargas](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Producto Final)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [📖 Manual de Usuario](docs/USAGE_ES.md) | [🌐 Conexión VPN](docs/VPN_INTERNET_ES.md)
 
 > [!IMPORTANT]
 > **Aviso de Migración — Transición hacia [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere):** `SnakeUSBIP` se está migrando a **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**. `SnakeUSBIP` es el repositorio donde se prueban e integran primero las mejoras antes de su validación final, mientras que **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)** es el producto final recomendado.
@@ -34,7 +34,7 @@ Transforma cualquier dispositivo Linux (o PC Windows) en un Hub USB Virtual de a
 
 ## ⚔️ ¿Por qué cambiar de VirtualHere a SnakeUSBIP?
 
-| Característica | **SnakeUSBIP v1.4.7** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
+| Característica | **SnakeUSBIP v1.4.8** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
 | :--- | :---: | :---: | :---: | :---: |
 | **Precio y Licencia** | **100% Gratis y Código Abierto (GPLv3)** | Gratis (1 disp.) · 49+ USD / Serv. | ~15–30+ USD / mes SaaS | +159,00 USD |
 | **Dispositivos Simultáneos (Free)** | **♾️ Ilimitados** | ⚠️ Solo 1 (Edición gratuita) | ❌ Trial 20 min / 1 Conex. | ❌ Trial limitado |
@@ -85,6 +85,17 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 ▶️ **[Ver Tutorial de Láser y Cámara LightBurn en YouTube](https://www.youtube.com/watch?v=xz9jhgLx3pc)**
 
 ---
+
+## 🆕 Novedades en v1.4.8
+
+- 🔌 **Destinos CLI más inteligentes para Moonlight / Sunshine / Apollo (`CliTargetResolver`)**: `--connect` / `--attach` aceptan ahora IP, **hostname / mDNS** (`usbip-host.local`), nombre de servidor guardado o **dirección MAC** (resuelta por la tabla ARP local), y BusID **o `VID:PID`** (`045e:02fe`), resolviendo automáticamente el BusID remoto activo. `--disconnect-all` desconecta todo para comandos *Undo* limpios al cerrar el stream.
+- 🖱️ **Corrección de desconexión con clic derecho (`ConnectedDeviceMatcher`)**: La lista principal empareja correctamente los puertos conectados al desconectar desde el menú contextual.
+- 🐧 **Mantenimiento del servidor Linux (`snakeusbip-ctl update`)**: Nuevo actualizador en un comando; el instalador ya no hace actualizaciones parciales en Arch/Manjaro (`pacman -Syu`), la unidad systemd se recupera limpiamente al reiniciar y los Steam Controller / dongles Valve (`28de`) se liberan de `hid-steam` antes del bind.
+- 🍎 **Robustez del transporte `IOUSBHost` en macOS**: `TCP_NODELAY` en los sockets USB/IP para menor latencia de entrada, guarda de excepciones Objective-C (`MacObjCGuard`) para que una excepción de IOKit no tumbe el daemon, y gestión de inactividad basada en keepalive que libera el hardware capturado cuando el cliente desaparece de verdad.
+- 🩺 **Diagnóstico HID / UVC visible (`ServerTab`, `UsbDeviceDiagnostics`)**: Cada dispositivo muestra el estado del permiso USB Host, `VID:PID`, el desglose de clases de interfaz y las limitaciones sin root en lenguaje claro, con un botón **Copiar diagnóstico** para reportar fallos.
+- 📶 **TCP keepAlive en los sockets USB/IP**: Los clientes Wi-Fi caídos se detectan y sus dispositivos se liberan en lugar de quedarse capturados.
+- 🔥 **Guía para grabadoras láser e impresoras 3D**: Nuevo tutorial LightBurn / GRBL / OctoPrint (`docs/laser-3d-printing.html`, EN/ES) y manifiesto de empaquetado para Scoop.
+- 🔒 **Seguridad y CI**: Resueltos avisos de CodeQL / Scorecard y corregidos los jobs de CI de Swift macOS y Android JDK 21.
 
 ## 🆕 Novedades en v1.4.7
 
@@ -150,14 +161,14 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 ## 📦 Instalación
 
 ### Opción 1: Portable (Sin instalación)
-1. Descarga desde [SnakeUSBIP Releases (v1.4.7)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.7):
-   - **Windows x64 (Cliente + Servidor Portable)**: `SnakeUSBIP_v1.4.7_Portable_win-x64.zip`
+1. Descarga desde [SnakeUSBIP Releases (v1.4.8)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.8):
+   - **Windows x64 (Cliente + Servidor Portable)**: `SnakeUSBIP_v1.4.8_Portable_win-x64.zip`
 2. Extrae el ZIP en cualquier carpeta
 3. Ejecuta `SnakeUSBIP.exe` como Administrador
 4. ¡Listo!
 
 ### Opción 2: Instalador (x64 Recomendado)
-1. Descarga `SnakeUSBIP_Setup_v1.4.7.exe` (Cliente) o `SnakeUSBIP-Server_Setup_v1.4.7.exe` (Servidor) desde [SnakeUSBIP Releases (v1.4.7)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.7)
+1. Descarga `SnakeUSBIP_Setup_v1.4.8.exe` (Cliente) o `SnakeUSBIP-Server_Setup_v1.4.8.exe` (Servidor) desde [SnakeUSBIP Releases (v1.4.8)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.8)
 2. Ejecuta el instalador como Administrador
 3. Sigue el asistente de instalación
 

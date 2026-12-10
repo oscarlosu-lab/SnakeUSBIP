@@ -13,7 +13,7 @@ class AndroidDiagnosticsExporterTest {
     fun buildSummaryAndCreateZip_producesValidUtf8Archive() {
         val snapshot = DiagnosticSnapshot(
             appName = "SnakeUSBIP",
-            appVersion = "1.4.7",
+            appVersion = "1.4.8",
             versionCode = 14,
             deviceModel = "TestDevice",
             androidVersion = "14",
@@ -34,7 +34,7 @@ class AndroidDiagnosticsExporterTest {
 
         val summary = AndroidDiagnosticsExporter.buildSummaryText(snapshot)
         assertTrue(summary.contains("SnakeUSBIP Android Diagnostic Report"))
-        assertTrue(summary.contains("1.4.7"))
+        assertTrue(summary.contains("1.4.8"))
         assertTrue(summary.contains("34A4:0001"))
 
         val tempZip = File.createTempFile("snakeusbip_android_diag_", ".zip")

@@ -381,7 +381,7 @@ public class DiscoveryResponderService : IDisposable
                 else if (cmd == "STATUS")
                 {
                     var devs = _usbipdService != null ? await _usbipdService.GetDevicesAsync() : new();
-                    var version = typeof(DiscoveryResponderService).Assembly.GetName().Version?.ToString(3) ?? "1.4.7";
+                    var version = typeof(DiscoveryResponderService).Assembly.GetName().Version?.ToString(3) ?? "1.4.8";
                     await WriteJsonAsync(stream, new
                     {
                         status = "OK",
