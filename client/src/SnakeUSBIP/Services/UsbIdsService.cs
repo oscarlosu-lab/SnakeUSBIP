@@ -334,7 +334,7 @@ public class UsbIdsService : IUsbIdsService
     public bool IsLoaded => _loaded;
     public int VendorCount => _vendors.Count;
     public int ProductCount => _products.Count;
-    public int ExtraVendorCount  => _extraVendors.Count;
+    public int ExtraVendorCount => _extraVendors.Count;
     public int ExtraProductCount => _extraProducts.Count;
 
     // IUsbIdsService alias methods
