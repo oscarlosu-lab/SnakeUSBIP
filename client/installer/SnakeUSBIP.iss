@@ -69,6 +69,7 @@ Name: "installdrivers"; Description: "{cm:InstallDriversTask}"; GroupDescription
 [Files]
 Source: "{#SourceDir}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\usb.ids"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\usb.ids.extra"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#SourceDir}\usbipw.exe"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#SourceDir}\devnode.exe"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#SourceDir}\libusbip.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
