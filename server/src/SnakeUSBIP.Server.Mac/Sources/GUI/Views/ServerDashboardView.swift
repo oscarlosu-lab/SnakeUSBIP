@@ -175,7 +175,7 @@ public struct ServerDashboardView: View {
                     Text("SnakeUSBIP Server")
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(.white)
-                    Text("macOS v1.4.8")
+                    Text("macOS v1.4.9")
                         .font(.system(size: 10, weight: .bold))
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)

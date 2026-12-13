@@ -1,5 +1,14 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.4.9-rc.1] - 2026-12-13
+
+### Added & Fixed
+- **Interface in 15 languages**: English, Spanish, Simplified Chinese, Japanese, Korean, German, French, Portuguese, Hindi, Arabic (right-to-left), Russian, Italian, Indonesian, Turkish and Polish, detected from the system language, with a one-click English ↔ System toggle.
+- **Better device names**: an extra USB ID database plus a fallback to the device's own descriptor strings when a VID:PID is unknown.
+- **Right-to-left fixes**: bus IDs, device names and IPs keep their bracket order in Arabic; the scan log shows the number of servers found.
+- **Hardening**: test and video tooling subprocess calls have timeouts.
+- **Docs**: redesigned landing and laser / 3D printer guide pages.
+
 ## [1.4.8] - 2026-12-10
 
 ### Added & Fixed

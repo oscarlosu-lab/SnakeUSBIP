@@ -170,7 +170,7 @@ public final class ServerViewModel: ObservableObject {
             do {
                 let url = try DiagnosticsExporter.exportBundle(
                     appName: "SnakeUSBIP",
-                    version: "1.4.8",
+                    version: "1.4.9",
                     primaryIp: ipSnapshot,
                     serverPort: portSnapshot,
                     isServerActive: activeSnapshot,
