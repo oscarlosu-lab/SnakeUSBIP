@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wireless Laser Engravers (LightBurn / GRBL) &amp; 3D Printers Over USB/IP: SnakeUSBIP v1.4.8</title>
+  <title>Wireless Laser Engravers (LightBurn / GRBL) &amp; 3D Printers Over USB/IP: SnakeUSBIP v1.4.9</title>
   <meta name="description" content="Connect your diode/CO2 laser engraver (LightBurn, GRBL, Ruida, xTool, Sculpfun, Ortur, Creality Falcon), overhead alignment camera, and 3D printers (Klipper, Marlin, Prusa, Creality) wirelessly over Wi-Fi, LAN or Tailscale VPN without VirtualHere's 1-device free limit.">
   <meta name="keywords" content="LightBurn wireless laser USB/IP, share laser engraver over WiFi, 3D printer USB over network, GRBL USB/IP Raspberry Pi, Ruida LightBurn USB server, CH340 CP2102 FTDI USB/IP, overhead LightBurn camera USB, SnakeUSBIP">
   <meta name="author" content="oscarlosu-lab">
@@ -39,11 +39,11 @@
       {
         "@type": "SoftwareApplication",
         "name": "SnakeUSBIP",
-        "softwareVersion": "1.4.8",
+        "softwareVersion": "1.4.9",
         "operatingSystem": "Windows 10, Windows 11, Linux, macOS, Android",
         "applicationCategory": "UtilitiesApplication",
         "url": "https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html",
-        "downloadUrl": "https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.8/SnakeUSBIP_Setup_v1.4.8.exe",
+        "downloadUrl": "https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.4.9/SnakeUSBIP_Setup_v1.4.9.exe",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       },
@@ -53,7 +53,7 @@
         "step": [
           { "@type": "HowToStep", "name": "Plug USB peripherals into Raspberry Pi", "text": "Connect your laser controller (CH340/CP2102/FTDI), overhead UVC alignment camera, and 3D printer to your workshop Raspberry Pi." },
           { "@type": "HowToStep", "name": "Install SnakeUSBIP Linux Server", "text": "Run: curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP/main/scripts/install-server.sh | sudo bash" },
-          { "@type": "HowToStep", "name": "Attach from Windows Client", "text": "Open SnakeUSBIP v1.4.8 on Windows, click Scan, and attach both your laser serial port and overhead camera simultaneously." },
+          { "@type": "HowToStep", "name": "Attach from Windows Client", "text": "Open SnakeUSBIP v1.4.9 on Windows, click Scan, and attach both your laser serial port and overhead camera simultaneously." },
           { "@type": "HowToStep", "name": "Select COM port and camera in LightBurn", "text": "Select the virtualized COM port and UVC camera directly in LightBurn, PrusaSlicer, or Cura." }
         ]
       },
@@ -187,7 +187,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap head-row">
-      <a href="index.html" class="brand">SnakeUSBIP <small>v1.4.8</small></a>
+      <a href="index.html" class="brand">SnakeUSBIP <small>v1.4.9</small></a>
       <nav class="nav" aria-label="Sections">
         <a href="index.html" data-i18n="nav_home">Home</a>
         <a href="#hardware" data-i18n="nav_hw">Hardware</a>
@@ -209,7 +209,7 @@
         <p class="lede" data-i18n="hero_desc">Keep the machines in the workshop and drive them from your PC.</p>
         <p class="tools" data-i18n="hero_tools">LightBurn, LaserGRBL, PrusaSlicer, OrcaSlicer and Cura, over Wi-Fi, Ethernet or Tailscale, with no device limit.</p>
         <div class="actions">
-          <a href="index.html#downloads" class="btn btn-primary" data-i18n="btn_start">Download SnakeUSBIP v1.4.8</a>
+          <a href="index.html#downloads" class="btn btn-primary" data-i18n="btn_start">Download SnakeUSBIP v1.4.9</a>
           <a href="https://www.youtube.com/watch?v=lyqBBE8xdFQ" target="_blank" rel="noopener" class="btn btn-line" data-i18n="btn_video">Watch the LightBurn tutorial</a>
           <a href="LASER_3D_PRINTING_EN.md" class="btn btn-line" data-i18n="btn_md">Markdown guide</a>
         </div>
@@ -262,7 +262,7 @@ SnakeUSBIP.exe --attach 198.51.100.50 1-1.2 &amp;&amp; SnakeUSBIP.exe --attach 1
 
   <footer class="site-foot">
     <div class="wrap">
-      <div>SnakeUSBIP v1.4.8, GPL-3.0</div>
+      <div>SnakeUSBIP v1.4.9, GPL-3.0</div>
       <nav aria-label="Project links">
         <a href="https://github.com/oscarlosu-lab/SnakeUSBIP" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/oscarlosu-lab/SnakeUSBIP/releases" target="_blank" rel="noopener">Releases</a>
@@ -282,7 +282,7 @@ SnakeUSBIP.exe --attach 198.51.100.50 1-1.2 &amp;&amp; SnakeUSBIP.exe --attach 1
         hero_title: "Run your laser and printers over Wi-Fi.",
         hero_desc: "Keep the machines in the workshop and drive them from your PC.",
         hero_tools: "LightBurn, LaserGRBL, PrusaSlicer, OrcaSlicer and Cura, over Wi-Fi, Ethernet or Tailscale, with no device limit.",
-        btn_start: "Download SnakeUSBIP v1.4.8",
+        btn_start: "Download SnakeUSBIP v1.4.9",
         btn_video: "Watch the LightBurn tutorial",
         btn_md: "Markdown guide",
         sec_hw_title: "Supported lasers, cameras and 3D printers",
@@ -311,7 +311,7 @@ SnakeUSBIP.exe --attach 198.51.100.50 1-1.2 &amp;&amp; SnakeUSBIP.exe --attach 1
         hero_title: "Tu láser e impresoras 3D, por Wi-Fi.",
         hero_desc: "Deja las máquinas en el taller y contrólalas desde tu PC.",
         hero_tools: "LightBurn, LaserGRBL, PrusaSlicer, OrcaSlicer y Cura, por Wi-Fi, Ethernet o Tailscale, sin límite de dispositivos.",
-        btn_start: "Descargar SnakeUSBIP v1.4.8",
+        btn_start: "Descargar SnakeUSBIP v1.4.9",
         btn_video: "Ver el tutorial de LightBurn",
         btn_md: "Guía en Markdown",
         sec_hw_title: "Láseres, cámaras e impresoras 3D compatibles",

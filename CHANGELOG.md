@@ -1,13 +1,14 @@
 # CHANGELOG - SnakeUSBIP
 
-## [1.4.9-rc.1] - 2026-12-13
+## [1.4.9] - 2026-12-15
 
 ### Added & Fixed
 - **Interface in 15 languages**: English, Spanish, Simplified Chinese, Japanese, Korean, German, French, Portuguese, Hindi, Arabic (right-to-left), Russian, Italian, Indonesian, Turkish and Polish, detected from the system language, with a one-click English ↔ System toggle.
-- **Better device names**: an extra USB ID database plus a fallback to the device's own descriptor strings when a VID:PID is unknown.
+- **VID:PID favorites & automatic reconnect**: `FavoriteDevice.MatchByHardwareId` (enabled by default) automatically remaps changing remote BusIDs (e.g., Android `usbfs` re-enumeration or USB hub port shifts) by `VID:PID` in `ConnectionMonitorService` and manual favorite connects, with a per-favorite **Match by VID:PID** context-menu toggle across all 15 languages (`326/326` client tests, `202/202` server tests).
+- **Better device names**: an extra USB ID database (`usb.ids.extra`) plus a fallback to the device's own descriptor strings when a `VID:PID` is unknown.
 - **Right-to-left fixes**: bus IDs, device names and IPs keep their bracket order in Arabic; the scan log shows the number of servers found.
-- **Hardening**: test and video tooling subprocess calls have timeouts.
-- **Docs**: redesigned landing and laser / 3D printer guide pages.
+- **.NET 9 runtime compatibility & Android lint hardening**: aligned `Microsoft.Extensions.*` (`10.0.5`) and `System.Management` (`9.0.0`) with `net9.0`, fixed `ContextCompat.registerReceiver` (`RECEIVER_NOT_EXPORTED`) and 15-language resource lint (`88/88` Android unit tests, 0 lint errors), normalized `SHA256SUMS.txt` to LF, and bounded test/tooling subprocess calls with timeouts.
+- **Docs**: redesigned Hallmark landing and laser / 3D printer guide pages.
 
 ## [1.4.8] - 2026-12-10
 
