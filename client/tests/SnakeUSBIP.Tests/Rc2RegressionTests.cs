@@ -64,17 +64,10 @@ public class Rc2RegressionTests
         using var api = new LocalControlApiService(cfg, usbip, new StubDriver(), favs, null, port);
         api.Start();
 
-        using var tcp = new TcpClient();
-        await tcp.ConnectAsync(IPAddress.Loopback, port);
-        using var stream = tcp.GetStream();
-        var body = "{invalid-json";
-        var req = $"POST /api/v1/attach HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\nContent-Length: {Encoding.UTF8.GetByteCount(body)}\r\nConnection: close\r\n\r\n{body}";
-        await stream.WriteAsync(Encoding.ASCII.GetBytes(req));
-        await stream.FlushAsync();
-        using var reader = new StreamReader(stream, Encoding.UTF8);
-        var statusLine = await reader.ReadLineAsync();
-        Assert.NotNull(statusLine);
-        Assert.Contains("400", statusLine);
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+        var resp = await http.PostAsync($"http://127.0.0.1:{port}/api/v1/attach",
+            new StringContent("{invalid-json", Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.BadRequest, resp.StatusCode);
     }
 
     [Fact]

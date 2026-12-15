@@ -645,33 +645,21 @@ public class UsbIdsAndServicesTests
         using var api = new LocalControlApiService(cfg, new DualDongleUsbipStub(), new StubDriverService(), new StubFavoritesService(), monitor, 0);
         api.Start();
 
-        static async Task<string> SendRawHttpAsync(int port, string req)
-        {
-            using var tcp = new System.Net.Sockets.TcpClient();
-            await tcp.ConnectAsync("127.0.0.1", port);
-            using var ns = tcp.GetStream();
-            var bytes = System.Text.Encoding.UTF8.GetBytes(req);
-            await ns.WriteAsync(bytes);
-            await ns.FlushAsync();
-            using var ms = new System.IO.MemoryStream();
-            var buf = new byte[4096];
-            int n;
-            while ((n = await ns.ReadAsync(buf)) > 0) ms.Write(buf, 0, n);
-            return System.Text.Encoding.UTF8.GetString(ms.ToArray());
-        }
+        using var http = new System.Net.Http.HttpClient { BaseAddress = new Uri($"http://127.0.0.1:{api.Port}") };
 
-        var unauth = await SendRawHttpAsync(api.Port, "GET /api/v1/status HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n");
-        Assert.Contains("401", unauth);
+        var unauth = await http.GetAsync("/api/v1/status");
+        Assert.Equal(System.Net.HttpStatusCode.Unauthorized, unauth.StatusCode);
 
-        var status = await SendRawHttpAsync(api.Port, "GET /api/v1/status HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer test-secret-token\r\nConnection: close\r\n\r\n");
+        http.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", "test-secret-token");
+        var status = await http.GetStringAsync("/api/v1/status");
         Assert.Contains("\"connectedCount\"", status);
 
-        var doctor = await SendRawHttpAsync(api.Port, "GET /api/v1/doctor HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer test-secret-token\r\nConnection: close\r\n\r\n");
+        var doctor = await http.GetStringAsync("/api/v1/doctor");
         Assert.Contains("\"healthy\":true", doctor);
 
-        var body = "{\"active\":true,\"provider\":\"apollo\"}";
-        var streamResp = await SendRawHttpAsync(api.Port, $"POST /api/v1/stream HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer test-secret-token\r\nContent-Type: application/json\r\nContent-Length: {body.Length}\r\nConnection: close\r\n\r\n{body}");
-        Assert.Contains("200 OK", streamResp);
+        var streamBody = new System.Net.Http.StringContent("{\"active\":true,\"provider\":\"apollo\"}", System.Text.Encoding.UTF8, "application/json");
+        var streamResp = await http.PostAsync("/api/v1/stream", streamBody);
+        Assert.Equal(System.Net.HttpStatusCode.OK, streamResp.StatusCode);
         Assert.True(monitor.IsStreamActive);
         Assert.Equal("apollo", monitor.ActiveProvider);
     }
