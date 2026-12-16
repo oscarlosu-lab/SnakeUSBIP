@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// SnakeUSBIP Server for macOS - Protocol & URB Descriptors Unit Tests
+// USBAnywhere Server for macOS - Protocol & URB Descriptors Unit Tests
 // Copyright (c) 2025-2026 oscarlosu-lab - https://github.com/oscarlosu-lab/SnakeUSBIP
 // Licensed under GPL v3
 // ─────────────────────────────────────────────────────────────────────────────
@@ -169,9 +169,9 @@ final class ProtocolTests: XCTestCase {
         XCTAssertTrue(MacUpdateChecker.isNewerVersion(latest: "v3.5.0", current: "3.4.0"))
         XCTAssertFalse(MacUpdateChecker.isNewerVersion(latest: "3.4.0", current: "3.4.0"))
         let sums = MacUpdateChecker.parseSha256Sums(
-            "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef  USBAnywhere-Server-macOS.dmg\n"
+            "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef  SnakeUSBIP-macOS.dmg\n"
         )
-        XCTAssertEqual(sums["USBAnywhere-Server-macOS.dmg"]?.count, 64)
+        XCTAssertEqual(sums["SnakeUSBIP-macOS.dmg"]?.count, 64)
     }
 
     func testVirtualMacMicDescriptorAndRingBuffer() {
@@ -312,7 +312,7 @@ final class ProtocolTests: XCTestCase {
             EndpointQueuePool.pipeKey(ep: 1, direction: USBIPConstants.dirOut)
         )
 
-        let pool = EndpointQueuePool(labelPrefix: "com.snakeusbip.test")
+        let pool = EndpointQueuePool(labelPrefix: "com.usbanywhere.test")
         let queue = pool.queue(ep: 2, direction: USBIPConstants.dirOut)
         let group = DispatchGroup()
         let orderLock = NSLock()
@@ -533,5 +533,32 @@ final class ProtocolTests: XCTestCase {
         XCTAssertEqual(registry.inFlightBytes, 0)
         registry.clear()
         XCTAssertEqual(registry.inFlightBytes, 0)
+    }
+
+    func testDataPlaneHardeningHelpersAndSessionTakeover() {
+        XCTAssertTrue(USBTransferResult.shouldSkipClearHalt(endpointAddress: 0x00))
+        XCTAssertTrue(USBTransferResult.shouldSkipClearHalt(endpointAddress: 0x80))
+        XCTAssertFalse(USBTransferResult.shouldSkipClearHalt(endpointAddress: 0x01))
+        XCTAssertFalse(USBTransferResult.shouldSkipClearHalt(endpointAddress: 0x82))
+        XCTAssertEqual(USBTransferResult.slowOutDrainTimeoutSeconds, 30.0)
+        XCTAssertEqual(USBTransferResult.mapIOReturnToLinuxErrno(Int32(bitPattern: 0xE00002EB)), -104)
+
+        XCTAssertEqual(USBTransferResult.effectivePollIntervalMs(endpointType: 3, bInterval: 1, highSpeed: true), 0.125)
+        XCTAssertEqual(USBTransferResult.effectivePollIntervalMs(endpointType: 3, bInterval: 4, highSpeed: true), 1.0)
+        XCTAssertEqual(USBTransferResult.effectivePollIntervalMs(endpointType: 3, bInterval: 8, highSpeed: false), 8.0)
+        XCTAssertEqual(USBTransferResult.effectivePollIntervalMs(endpointType: 2, bInterval: 8, highSpeed: true), 0.0)
+
+        let sessionReg = ActiveSessionRegistry()
+        let g1 = SocketLifecycleGuard(fd: -1)
+        let g2 = SocketLifecycleGuard(fd: -1)
+        XCTAssertFalse(sessionReg.registerOrTakeover(busId: "1-1", guardObj: g1))
+        XCTAssertFalse(g1.interrupted)
+        XCTAssertTrue(sessionReg.registerOrTakeover(busId: "1-1", guardObj: g2))
+        XCTAssertTrue(g1.interrupted)
+        XCTAssertFalse(g2.interrupted)
+        sessionReg.release(busId: "1-1", guardObj: g1)
+        let g3 = SocketLifecycleGuard(fd: -1)
+        XCTAssertTrue(sessionReg.registerOrTakeover(busId: "1-1", guardObj: g3))
+        XCTAssertTrue(g2.interrupted)
     }
 }
