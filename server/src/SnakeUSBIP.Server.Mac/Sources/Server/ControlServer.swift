@@ -288,6 +288,7 @@ public final class ControlServer {
                 "running": true,
                 "port_active": true,
                 "service_manager": "launchd",
+                "usb_transfer_supported": USBIPServer.usbTransferBackendAvailable,
                 "devices": devList
             ]
             return encodeJSON(payload)
