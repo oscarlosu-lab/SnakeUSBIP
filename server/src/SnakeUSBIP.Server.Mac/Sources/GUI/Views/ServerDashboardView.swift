@@ -46,20 +46,6 @@ public struct ServerDashboardView: View {
             HSplitView {
                 // Device List Panel
                 VStack(spacing: 12) {
-                    if !vm.canShareUSBDevices {
-                        Label(
-                            "USB/IP transfers are disabled: this macOS server has no real USB transfer backend yet.",
-                            systemImage: "exclamationmark.triangle.fill"
-                        )
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.orange)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(12)
-                        .background(Color.orange.opacity(0.10))
-                        .cornerRadius(8)
-                        .padding(.horizontal, 16)
-                    }
-
                     toolbarSection
                         .padding(.horizontal, 16)
                         .padding(.top, 12)
@@ -85,18 +71,18 @@ public struct ServerDashboardView: View {
                 if showingLogs {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Label("Live Server Activity", systemImage: "terminal.fill")
+                            Label(vm.t("live_activity"), systemImage: "terminal.fill")
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundColor(neonCyan)
                             Spacer()
                             Button(action: { vm.exportDiagnostics() }) {
-                                Label("Export", systemImage: "square.and.arrow.up")
+                                Label(vm.t("export"), systemImage: "square.and.arrow.up")
                             }
                             .buttonStyle(.plain)
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundColor(neonCyan)
                             .help("Export detailed diagnostic bundle and reveal in Finder")
-                            Button("Clear") {
+                            Button(vm.t("clear")) {
                                 vm.logs.removeAll()
                             }
                             .buttonStyle(.plain)
@@ -135,14 +121,15 @@ public struct ServerDashboardView: View {
                 .background(Color(red: 0.086, green: 0.090, blue: 0.106))
         }
         .background(bgDark)
+        .environment(\.layoutDirection, vm.isRightToLeft ? .rightToLeft : .leftToRight)
         .sheet(isPresented: $vm.showingSettings) {
             VStack(spacing: 0) {
                 HStack {
-                    Text("SnakeUSBIP Server Settings")
+                    Text(vm.t("settings"))
                         .font(.system(size: 15, weight: .bold))
                         .foregroundColor(.white)
                     Spacer()
-                    Button("Done") {
+                    Button(vm.t("done")) {
                         vm.showingSettings = false
                     }
                     .buttonStyle(.plain)
@@ -172,10 +159,10 @@ public struct ServerDashboardView: View {
                     Image(systemName: "cable.connector.horizontal")
                         .font(.system(size: 20, weight: .bold))
                         .foregroundColor(neonGreen)
-                    Text("SnakeUSBIP Server")
+                    Text(vm.t("app_title"))
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(.white)
-                    Text("macOS v1.4.9")
+                    Text("macOS v3.6.0")
                         .font(.system(size: 10, weight: .bold))
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
@@ -183,7 +170,7 @@ public struct ServerDashboardView: View {
                         .foregroundColor(neonCyan)
                         .cornerRadius(4)
                 }
-                Text("USB device inventory and discovery; USB/IP transfers are unavailable")
+                Text(vm.t("subtitle"))
                     .font(.system(size: 11))
                     .foregroundColor(textMuted)
             }
@@ -226,7 +213,7 @@ public struct ServerDashboardView: View {
                                 .fill(vm.isServerActive ? neonGreen : Color.red)
                                 .frame(width: 8, height: 8)
                         )
-                    Text(vm.isServerActive ? "SERVER ACTIVE" : "START SERVER")
+                    Text(vm.isServerActive ? vm.t("server_active") : vm.t("start_server"))
                         .font(.system(size: 11, weight: .bold))
                         .foregroundColor(vm.isServerActive ? neonGreen : .black)
                 }
@@ -241,6 +228,19 @@ public struct ServerDashboardView: View {
             }
             .buttonStyle(.plain)
 
+            // Language Toggle Button
+            Button(action: { vm.toggleLanguage() }) {
+                Text(vm.languageBadge)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundColor(neonCyan)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 5)
+                    .background(cardDark)
+                    .cornerRadius(6)
+            }
+            .buttonStyle(.plain)
+            .help(vm.t("lang_toggle_button"))
+
             // Settings Button
             Button(action: { vm.showingSettings = true }) {
                 Image(systemName: "gearshape.fill")
@@ -249,7 +249,7 @@ public struct ServerDashboardView: View {
                     .padding(6)
             }
             .buttonStyle(.plain)
-            .help("Preferences & Security")
+            .help(vm.t("settings"))
         }
     }
 
@@ -261,7 +261,7 @@ public struct ServerDashboardView: View {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 12))
                     .foregroundColor(textMuted)
-                TextField("Search devices...", text: $vm.searchText)
+                TextField(vm.t("search_placeholder"), text: $vm.searchText)
                     .textFieldStyle(.plain)
                     .font(.system(size: 12))
                     .foregroundColor(.white)
@@ -285,7 +285,6 @@ public struct ServerDashboardView: View {
                     .cornerRadius(6)
             }
             .buttonStyle(.plain)
-            .disabled(!vm.canShareUSBDevices)
 
             // Stop All
             Button(action: { vm.stopAll() }) {
@@ -333,7 +332,7 @@ public struct ServerDashboardView: View {
     // MARK: - Footer
     private var footerSection: some View {
         HStack {
-            Text("\(vm.devices.count) USB Peripherals (\(vm.devices.filter { $0.isBound }.count) \(vm.canShareUSBDevices ? "Shared" : "Inactive config"), \(vm.activeClientsCount) Attached)")
+            Text("\(vm.devices.count) USB Peripherals (\(vm.devices.filter { $0.isBound }.count) Shared, \(vm.activeClientsCount) Attached)")
                 .font(.system(size: 11, weight: .medium))
                 .foregroundColor(textMuted)
 
@@ -406,10 +405,7 @@ struct DeviceCardRow: View {
                     BadgePill(text: "VID:\(device.vidPidString)", color: textMuted)
 
                     if device.isBound {
-                        BadgePill(
-                            text: vm.canShareUSBDevices ? (device.isClaimed ? "ATTACHED" : "SHARED") : "INACTIVE CONFIG",
-                            color: vm.canShareUSBDevices ? neonGreen : .orange
-                        )
+                        BadgePill(text: device.isClaimed ? "ATTACHED" : "SHARED", color: neonGreen)
                     }
                 }
             }
@@ -427,10 +423,7 @@ struct DeviceCardRow: View {
                         .cornerRadius(6)
                 }
                 .buttonStyle(.plain)
-                .disabled(!vm.canShareUSBDevices)
-                .help(vm.canShareUSBDevices
-                    ? "Auto-Bind: Remember and automatically share when plugged in"
-                    : "Unavailable until a real macOS USB transfer backend is implemented")
+                .help("Auto-Bind: Remember and automatically share when plugged in")
 
                 Button(action: { vm.toggleShare(device: device) }) {
                     Text(device.isBound ? "Stop" : "Share")
@@ -442,7 +435,6 @@ struct DeviceCardRow: View {
                         .overlay(RoundedRectangle(cornerRadius: 6).stroke(device.isBound ? Color.red.opacity(0.6) : Color.clear, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
-                .disabled(!vm.canShareUSBDevices && !device.isBound)
             }
         }
         .padding(12)

@@ -38,7 +38,7 @@ Write-Host "Starting SnakeUSBIP v$version Release Build..." -ForegroundColor Cya
 
 # Clean release folder
 
-if (Test-Path $releasePath) { Remove-Item "$releasePath\*.zip", "$releasePath\*.exe", "$releasePath\SHA256SUMS.txt" -Force -ErrorAction SilentlyContinue }
+if (Test-Path $releasePath) { Remove-Item "$releasePath\*.zip", "$releasePath\*.exe", "$releasePath\*.tar.gz", "$releasePath\SHA256SUMS.txt" -Force -ErrorAction SilentlyContinue }
 
 New-Item -ItemType Directory -Path "$releasePath\temp_x64\Portable" | Out-Null
 

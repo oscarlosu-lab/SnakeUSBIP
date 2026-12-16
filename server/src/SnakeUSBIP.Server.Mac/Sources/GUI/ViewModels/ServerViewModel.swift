@@ -23,19 +23,38 @@ public final class ServerViewModel: ObservableObject {
     @Published public var autoBindCount: Int = 0
     @Published public var serverPort: UInt16 = 3240
     @Published public var showingSettings: Bool = false
-
-    public var canShareUSBDevices: Bool {
-        USBIPServer.usbTransferBackendAvailable
+    @Published public var currentLanguage: String {
+        didSet {
+            UserDefaults.standard.set(currentLanguage, forKey: "AppLanguage")
+        }
     }
 
     private var server: USBIPServer?
     private var timer: Timer?
 
     public init() {
+        let savedLang = UserDefaults.standard.string(forKey: "AppLanguage")
+        self.currentLanguage = MacAppLocalization.resolveLanguage(saved: savedLang)
         detectPrimaryIP()
         refreshDevices()
         startDiscoveryServices()
         startBackgroundMonitoring()
+    }
+
+    public var isRightToLeft: Bool {
+        MacAppLocalization.isRightToLeft(currentLanguage)
+    }
+
+    public var languageBadge: String {
+        MacAppLocalization.languageBadge(for: currentLanguage)
+    }
+
+    public func t(_ key: String) -> String {
+        MacAppLocalization.text(key, language: currentLanguage)
+    }
+
+    public func toggleLanguage() {
+        currentLanguage = MacAppLocalization.toggleLanguage(current: currentLanguage)
     }
 
     public func startServer(port: UInt16 = 3240) {
@@ -82,7 +101,7 @@ public final class ServerViewModel: ObservableObject {
         
         // Auto-export remembered pinned devices
         for dev in rawDevices {
-            if canShareUSBDevices && autoBound.contains(dev.vidPidString.uppercased()) && !dev.isBound {
+            if autoBound.contains(dev.vidPidString.uppercased()) && !dev.isBound {
                 _ = IOKitDeviceManager.shared.bindDevice(busId: dev.busId)
                 dev.isBound = true
             }
@@ -100,12 +119,8 @@ public final class ServerViewModel: ObservableObject {
         if device.isBound {
             _ = IOKitDeviceManager.shared.unbindDevice(busId: device.busId)
             device.isBound = false
-            appendLog("⚪ Device configuration cleared: \(device.displayName)")
+            appendLog("⚪ Device unshared: \(device.displayName)")
         } else {
-            guard canShareUSBDevices else {
-                appendLog("❌ USB/IP sharing is unavailable until a real macOS USB transfer backend is implemented")
-                return
-            }
             let check = IOKitDeviceManager.shared.isDeviceExportAllowed(busId: device.busId, device: device)
             if !check.allowed {
                 appendLog("🛡️ Blocked by policy: \(check.reason)")
@@ -119,10 +134,6 @@ public final class ServerViewModel: ObservableObject {
     }
 
     public func shareAll() {
-        guard canShareUSBDevices else {
-            appendLog("❌ USB/IP sharing is unavailable until a real macOS USB transfer backend is implemented")
-            return
-        }
         let count = IOKitDeviceManager.shared.bindAllDevices()
         appendLog("⚡ Shared all non-hub USB peripherals (\(count) exported)")
         refreshDevices()
@@ -137,10 +148,6 @@ public final class ServerViewModel: ObservableObject {
     }
 
     public func toggleAutoBind(device: USBDeviceInfo) {
-        guard canShareUSBDevices else {
-            appendLog("❌ Auto-bind is unavailable until a real macOS USB transfer backend is implemented")
-            return
-        }
         let isNowAutoBound = AutoBindManager.shared.toggleAutoBind(vidPid: device.vidPidString)
         if isNowAutoBound && !device.isBound {
             _ = IOKitDeviceManager.shared.bindDevice(busId: device.busId)
@@ -170,7 +177,7 @@ public final class ServerViewModel: ObservableObject {
             do {
                 let url = try DiagnosticsExporter.exportBundle(
                     appName: "SnakeUSBIP",
-                    version: "1.4.9",
+                    version: "3.5.8",
                     primaryIp: ipSnapshot,
                     serverPort: portSnapshot,
                     isServerActive: activeSnapshot,

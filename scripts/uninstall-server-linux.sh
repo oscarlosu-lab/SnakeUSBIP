@@ -21,6 +21,7 @@ echo -e "${BLUE}[1/5] Stopping and disabling usbipd service...${NC}"
 systemctl stop usbipd 2>/dev/null || true
 systemctl disable usbipd 2>/dev/null || true
 rm -f /etc/systemd/system/usbipd.service
+rm -rf /etc/systemd/system/usbipd.service.d
 
 echo -e "${BLUE}[2/5] Stopping and disabling Dynamic Auto-Unbind & legacy autobind daemons...${NC}"
 systemctl stop snakeusbip-autounbind 2>/dev/null || true
@@ -39,8 +40,20 @@ rm -rf /etc/snakeusbip
 systemctl restart avahi-daemon 2>/dev/null || true
 udevadm control --reload-rules 2>/dev/null || true
 
-echo -e "${BLUE}[4/5] Removing kernel modules configuration...${NC}"
+echo -e "${BLUE}[4/5] Removing kernel modules configuration & firewall/desktop rules...${NC}"
 rm -f /etc/modules-load.d/usbip.conf /etc/modules-load.d/snakeusbip.conf
+if command -v ufw >/dev/null 2>&1; then
+    for rule in 3240/tcp 3241/tcp 3241/udp 3243/tcp; do
+        ufw --force delete allow "$rule" 2>/dev/null || true
+    done
+fi
+if command -v firewall-cmd >/dev/null 2>&1 && firewall-cmd --state >/dev/null 2>&1; then
+    for port in 3240/tcp 3241/tcp 3241/udp 3243/tcp; do
+        firewall-cmd --permanent --remove-port="$port" 2>/dev/null || true
+    done
+    firewall-cmd --reload 2>/dev/null || true
+fi
+rm -f /usr/share/applications/snakeusbip.desktop /usr/share/polkit-1/actions/com.oscarlosu.snakeusbip.policy
 
 echo -e "${BLUE}[5/5] Removing Control Suite executable...${NC}"
 rm -f /usr/local/bin/snakeusbip-ctl
