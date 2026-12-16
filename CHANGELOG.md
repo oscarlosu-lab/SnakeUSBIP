@@ -1,5 +1,12 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.5.0] - 2026-12-16
+
+### Added & Updated
+- **Anonymous hardware fingerprints on Android & macOS**: `AndroidDiagnosticsExporter` (`hardware_fingerprint.json` in diagnostic ZIPs) and macOS `DiagnosticsExporter` (`hardware_fingerprint.json` in diagnostic bundles) export anonymized USB capability metadata (`vid_pid`, USB class, interface/serial presence) without IPs, hostnames, paths, or raw serials, verified by unit tests.
+- **Linux client release packaging**: `.github/workflows/release.yml` (`build-linux-server`) now sets up `.NET 9.0` and builds `SnakeUSBIP.Linux` packages via `client/packaging/linux/build-linux-packages.sh --rid linux-x64 --version "$VERSION"`, publishing `.tar.gz` and `.deb` artifacts into `dist-linux/`.
+- **Dependencies & CI toolchain**: Updated `Microsoft.Extensions.*` (`10.0.16`), `System.Management` (`10.0.16`), Gradle Wrapper (`9.9.4`), and `gradle/actions/setup-gradle` v6 across CI, CodeQL, and Release workflows.
+
 ## [1.4.9] - 2026-12-15
 
 ### Added & Fixed

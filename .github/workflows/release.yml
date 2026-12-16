@@ -148,6 +148,11 @@ jobs:
           echo "is_prerelease=$IS_PRERELEASE" >> $GITHUB_OUTPUT
           echo "release_title=$RELEASE_TITLE" >> $GITHUB_OUTPUT
 
+      - name: Setup .NET 9.0 SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: "9.0.x"
+
       - name: Package Linux Server Suite
         run: |
           VERSION="${{ steps.vars.outputs.version }}"
@@ -164,6 +169,16 @@ jobs:
           tar -czvf "SnakeUSBIP-Server-Linux-v${VERSION}.tar.gz" "$PKG_DIR"
           mkdir -p dist-linux
           mv "SnakeUSBIP-Server-Linux-v${VERSION}.tar.gz" dist-linux/
+
+      - name: Package Linux Client Packages
+        run: |
+          VERSION="${{ steps.vars.outputs.version }}"
+          bash client/packaging/linux/build-linux-packages.sh --rid linux-x64 --version "$VERSION"
+          mkdir -p dist-linux
+          cp dist/linux/linux-x64/*.tar.gz dist-linux/
+          if compgen -G "dist/linux/linux-x64/*.deb" > /dev/null; then
+            cp dist/linux/linux-x64/*.deb dist-linux/
+          fi
 
       - name: Upload Linux Artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -209,7 +224,7 @@ jobs:
           distribution: "temurin"
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
 
       - name: Restore Android signing keystore
         env:

@@ -197,4 +197,55 @@ final class DiscoveryTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: exported) }
         XCTAssertTrue(FileManager.default.fileExists(atPath: exported.path))
     }
+
+    func testHardwareFingerprintJsonExcludesPiiAndSerials() {
+        let dev = USBDeviceInfo(
+            busId: "1-2",
+            path: "/usb/1-2",
+            busNum: 1,
+            devNum: 2,
+            speed: USBIPConstants.speedSuper,
+            idVendor: 0x34A4,
+            idProduct: 0x0001,
+            bcdDevice: 0x0100,
+            bDeviceClass: 0x00,
+            bDeviceSubClass: 0,
+            bDeviceProtocol: 0,
+            bConfigurationValue: 1,
+            bNumConfigurations: 1,
+            bNumInterfaces: 2,
+            manufacturer: "Pimax",
+            productName: "Dream Air",
+            serialNumber: "SN123",
+            interfaces: [],
+            isBound: true
+        )
+        let hub = USBDeviceInfo(
+            busId: "1-0",
+            path: "/usb/1-0",
+            busNum: 1,
+            devNum: 0,
+            speed: USBIPConstants.speedHigh,
+            idVendor: 0x1D6B,
+            idProduct: 0x0002,
+            bcdDevice: 0x0500,
+            bDeviceClass: 0x09,
+            bDeviceSubClass: 0,
+            bDeviceProtocol: 0,
+            bConfigurationValue: 1,
+            bNumConfigurations: 1,
+            bNumInterfaces: 1
+        )
+
+        let json = DiagnosticsExporter.buildHardwareFingerprintJson(version: "1.5.0", devices: [dev, hub])
+        XCTAssertTrue(json.contains(#""schema_version" : 1"#) || json.contains(#""schema_version":1"#))
+        XCTAssertTrue(json.contains(#""os_platform" : "darwin""#) || json.contains(#""os_platform":"darwin""#))
+        XCTAssertTrue(json.contains(#""vid_pid" : "34a4:0001""#) || json.contains(#""vid_pid":"34a4:0001""#))
+        XCTAssertTrue(json.contains(#""has_serial" : true"#) || json.contains(#""has_serial":true"#))
+        XCTAssertFalse(json.contains("1d6b:0002"))
+        XCTAssertFalse(json.contains("SN123"))
+        XCTAssertFalse(json.contains("/usb/1-2"))
+        XCTAssertFalse(json.contains("Dream Air"))
+        XCTAssertFalse(json.contains("Pimax"))
+    }
 }

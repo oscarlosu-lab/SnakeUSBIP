@@ -64,6 +64,51 @@ public enum DiagnosticsExporter {
         return lines.joined(separator: "\n")
     }
 
+    private struct HardwareFingerprintDevice: Encodable {
+        let vid_pid: String
+        let bcd_device: String
+        let usb_class: String
+        let has_serial: Bool
+        let is_steam: Bool
+    }
+
+    private struct HardwareFingerprintPayload: Encodable {
+        let schema_version: Int
+        let app_version: String
+        let os_platform: String
+        let devices: [HardwareFingerprintDevice]
+    }
+
+    /// Build an anonymous hardware compatibility fingerprint (no IPs, hostnames, paths, or raw serials).
+    public static func buildHardwareFingerprintJson(version: String, devices: [USBDeviceInfo]) -> String {
+        let trimmedVersion = version.trimmingCharacters(in: .whitespacesAndNewlines)
+        let fpDevices = devices
+            .filter { $0.bDeviceClass != 0x09 }
+            .map { dev in
+                HardwareFingerprintDevice(
+                    vid_pid: String(format: "%04x:%04x", dev.idVendor, dev.idProduct),
+                    bcd_device: String(format: "%04x", dev.bcdDevice),
+                    usb_class: String(format: "%02x", dev.bDeviceClass),
+                    has_serial: !(dev.serialNumber?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true),
+                    is_steam: dev.isSteamController
+                )
+            }
+
+        let payload = HardwareFingerprintPayload(
+            schema_version: 1,
+            app_version: trimmedVersion.isEmpty ? "unknown" : trimmedVersion,
+            os_platform: "darwin",
+            devices: fpDevices
+        )
+
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        if let data = try? encoder.encode(payload), let json = String(data: data, encoding: .utf8) {
+            return json
+        }
+        return "{}"
+    }
+
     @discardableResult
     public static func exportBundle(
         to outputURL: URL? = nil,
@@ -107,6 +152,8 @@ public enum DiagnosticsExporter {
         try report.write(to: staging.appendingPathComponent("summary.txt"), atomically: true, encoding: .utf8)
         let uiText = recentLogs.map(redactLine).joined(separator: "\n")
         try uiText.write(to: staging.appendingPathComponent("ui_activity.log"), atomically: true, encoding: .utf8)
+        let fingerprintJson = buildHardwareFingerprintJson(version: version, devices: devices)
+        try fingerprintJson.write(to: staging.appendingPathComponent("hardware_fingerprint.json"), atomically: true, encoding: .utf8)
 
         let dittoPath = "/usr/bin/ditto"
         if fm.isExecutableFile(atPath: dittoPath) {

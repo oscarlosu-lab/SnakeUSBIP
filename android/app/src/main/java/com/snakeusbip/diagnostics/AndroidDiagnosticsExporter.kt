@@ -66,6 +66,75 @@ object AndroidDiagnosticsExporter {
         return sb.toString()
     }
 
+    private val vidPidRegex = Regex("""\b([0-9a-fA-F]{4}:[0-9a-fA-F]{4})\b""")
+    private val classRegex = Regex("""\bclass=(\d+)\b""")
+    private val ifacesRegex = Regex("""\bifaces=(\d+)\b""")
+
+    private fun escapeJsonString(value: String): String {
+        val sb = StringBuilder(value.length + 8)
+        for (ch in value) {
+            when (ch) {
+                '\\' -> sb.append("\\\\")
+                '"' -> sb.append("\\\"")
+                '\b' -> sb.append("\\b")
+                '\u000C' -> sb.append("\\f")
+                '\n' -> sb.append("\\n")
+                '\r' -> sb.append("\\r")
+                '\t' -> sb.append("\\t")
+                else -> {
+                    if (ch.code < 0x20) {
+                        sb.append(String.format(Locale.US, "\\u%04x", ch.code))
+                    } else {
+                        sb.append(ch)
+                    }
+                }
+            }
+        }
+        return sb.toString()
+    }
+
+    fun buildHardwareFingerprintJson(snapshot: DiagnosticSnapshot): String {
+        val appVersion = snapshot.appVersion.trim().ifEmpty { "unknown" }
+        val devices = snapshot.usbDevicesSummary.mapNotNull { line ->
+            val vidPidMatch = vidPidRegex.find(line) ?: return@mapNotNull null
+            val vidPid = vidPidMatch.groupValues[1].lowercase(Locale.US)
+            val usbClass = classRegex.find(line)?.groupValues?.get(1)?.toIntOrNull()
+            val interfaces = ifacesRegex.find(line)?.groupValues?.get(1)?.toIntOrNull()
+            val isSteam = vidPid.startsWith("28de:")
+            Triple(vidPid, usbClass, interfaces) to isSteam
+        }
+
+        val sb = StringBuilder()
+        sb.appendLine("{")
+        sb.appendLine("  \"schema_version\": 1,")
+        sb.appendLine("  \"app_version\": \"${escapeJsonString(appVersion)}\",")
+        sb.appendLine("  \"os_platform\": \"android\",")
+        sb.appendLine("  \"sdk_int\": ${snapshot.sdkInt},")
+        sb.appendLine("  \"root_available\": ${snapshot.isRootAvailable},")
+        if (devices.isEmpty()) {
+            sb.appendLine("  \"devices\": []")
+        } else {
+            sb.appendLine("  \"devices\": [")
+            devices.forEachIndexed { idx, (info, isSteam) ->
+                val (vidPid, usbClass, interfaces) = info
+                val comma = if (idx < devices.lastIndex) "," else ""
+                sb.appendLine("    {")
+                sb.appendLine("      \"vid_pid\": \"$vidPid\",")
+                if (usbClass != null) {
+                    sb.appendLine("      \"usb_class\": $usbClass,")
+                }
+                if (interfaces != null) {
+                    sb.appendLine("      \"interfaces\": $interfaces,")
+                }
+                sb.appendLine("      \"is_steam\": $isSteam")
+                sb.appendLine("    }$comma")
+            }
+            sb.appendLine("  ]")
+        }
+        sb.append("}")
+        return sb.toString()
+    }
+
     fun createDiagnosticZip(outputZip: File, snapshot: DiagnosticSnapshot): File {
         outputZip.parentFile?.mkdirs()
         if (outputZip.exists()) {
@@ -75,6 +144,7 @@ object AndroidDiagnosticsExporter {
         val summaryBytes = buildSummaryText(snapshot).toByteArray(Charsets.UTF_8)
         val appLogsBytes = snapshot.appLogs.joinToString("\n").toByteArray(Charsets.UTF_8)
         val logcatBytes = snapshot.logcatLines.joinToString("\n").toByteArray(Charsets.UTF_8)
+        val fingerprintBytes = buildHardwareFingerprintJson(snapshot).toByteArray(Charsets.UTF_8)
 
         ZipOutputStream(BufferedOutputStream(FileOutputStream(outputZip))).use { zos ->
             zos.putNextEntry(ZipEntry("summary.txt"))
@@ -87,6 +157,10 @@ object AndroidDiagnosticsExporter {
 
             zos.putNextEntry(ZipEntry("logcat.txt"))
             zos.write(logcatBytes)
+            zos.closeEntry()
+
+            zos.putNextEntry(ZipEntry("hardware_fingerprint.json"))
+            zos.write(fingerprintBytes)
             zos.closeEntry()
         }
 
