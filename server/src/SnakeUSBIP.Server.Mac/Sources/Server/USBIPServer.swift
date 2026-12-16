@@ -19,6 +19,7 @@ import IOKit
 #endif
 
 public final class USBIPServer {
+    public static let usbTransferBackendAvailable: Bool = true
     private let port: UInt16
     private let bindAddress: String
     private var serverSocket: Int32 = -1
