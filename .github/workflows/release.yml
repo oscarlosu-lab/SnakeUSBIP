@@ -149,7 +149,7 @@ jobs:
           echo "release_title=$RELEASE_TITLE" >> $GITHUB_OUTPUT
 
       - name: Setup .NET 9.0 SDK
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           dotnet-version: "9.0.x"
 
@@ -324,7 +324,7 @@ jobs:
           subject-path: "final-dist/*"
 
       - name: Publish Official GitHub Release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           tag_name: ${{ steps.vars.outputs.tag }}
           files: |
@@ -346,6 +346,7 @@ jobs:
             * **Windows Portable**: `SnakeUSBIP_v${{ steps.vars.outputs.version }}_Portable_win-x64.zip` (Cliente + Servidor ReadyToRun sin instalación)
             * **macOS Server**: `SnakeUSBIP-Server-macOS-v${{ steps.vars.outputs.version }}.tar.gz` (Servidor Swift para Apple Silicon / Intel)
             * **Linux Client & Server**: `SnakeUSBIP-Server-Linux-v${{ steps.vars.outputs.version }}.tar.gz` (Cliente `vhci_hcd` + Servidor `usbip_host` universal y servicio systemd)
+            * **Linux Desktop GUI**: `SnakeUSBIP-Linux-linux-x64-v${{ steps.vars.outputs.version }}.tar.gz` & `snakeusbip_${{ steps.vars.outputs.version }}_amd64.deb` (App nativa .NET 9 + Avalonia con soporte Polkit, TrayIcon, temas y 15 idiomas)
             * **Android App**: `SnakeUSBIP-Android-v${{ steps.vars.outputs.version }}.apk` (App servidor rootless para dispositivos Android)
             
             ### 🔒 Verificación Criptográfica de Integridad (SHA-256)

@@ -3,7 +3,7 @@
 
 #define MyAppName "SnakeUSBIP"
 #ifndef MyAppVersion
-#define MyAppVersion "1.4.9"
+#define MyAppVersion "1.5.0"
 #endif
 #define MyAppPublisher "SnakeFoxu (OscarLosu)"
 #define MyAppURL "https://github.com/oscarlosu-lab/SnakeUSBIP"
