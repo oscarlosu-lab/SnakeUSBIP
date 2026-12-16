@@ -92,9 +92,31 @@ jobs:
       - name: Run ShellCheck on Shell Scripts
         run: |
           echo "Scanning Linux & macOS shell scripts..."
-          shellcheck --severity=error scripts/*.sh server/scripts/*.sh
+          shellcheck --severity=error scripts/*.sh server/scripts/*.sh client/packaging/linux/*.sh
 
       - name: Verify Python CLI Syntax (snakeusbip-ctl)
         run: |
           echo "Verifying Python syntax of control daemons..."
           python3 -m py_compile scripts/snakeusbip-ctl server/scripts/snakeusbip-ctl
+
+  build-linux-gui:
+    name: Build & Test Linux Desktop GUI (.NET 9 Avalonia)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup .NET 9.0
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd5d5b67886e73 # v6
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore Linux GUI
+        run: dotnet restore linux/tests/SnakeUSBIP.Linux.Tests/SnakeUSBIP.Linux.Tests.csproj
+
+      - name: Build Linux GUI (Release)
+        run: dotnet build linux/src/SnakeUSBIP.Linux/SnakeUSBIP.Linux.csproj -c Release
+
+      - name: Run Linux GUI Tests
+        run: dotnet test linux/tests/SnakeUSBIP.Linux.Tests/SnakeUSBIP.Linux.Tests.csproj -c Release
