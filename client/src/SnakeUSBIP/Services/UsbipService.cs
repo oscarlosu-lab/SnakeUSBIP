@@ -85,42 +85,7 @@ namespace SnakeUSBIP.Services
         }
 
         public static bool IsInteractiveOrIsochronousDevice(string? description, string? hardwareId)
-        {
-            if (!string.IsNullOrWhiteSpace(hardwareId))
-            {
-                var vid = hardwareId.Split(':')[0].Trim().ToLowerInvariant();
-                // Sony, Microsoft, Nintendo, GameSir, Logitech, Razer, 8BitDo, Thrustmaster, Fanatec, SteelSeries, Corsair, Elgato,
-                // MOZA Racing, Cammus, VKB, Virpil, Winwing, Saitek/Logitech Flight, Honeycomb, Valve, Pimax
-                if (vid is "054c" or "045e" or "057e" or "3537" or "046d" or "1532" or "2dc8" or "044f" or "0eb7" or "1038" or "1b1c" or "0fd9"
-                    or "346e" or "3416" or "231d" or "3344" or "4098" or "06a3" or "294b" or "28de" or "34a4")
-                {
-                    return true;
-                }
-            }
-
-            if (!string.IsNullOrWhiteSpace(description))
-            {
-                var d = description.ToLowerInvariant();
-                string[] interactiveKeywords =
-                {
-                    "hid", "controller", "gamepad", "dualsense", "dualshock", "wireless controller",
-                    "xbox", "gamesir", "8bitdo", "joystick", "wheel", "pedal", "throttle", "rudder",
-                    "hotas", "yoke", "flight", "racing", "moza", "cammus", "virpil", "winwing", "vkb",
-                    "steam controller", "pimax",
-                    "mouse", "keyboard", "receiver", "lightspeed", "dongle", "audio", "headset",
-                    "microphone", "dac", "sound", "speaker", "webcam", "camera", "input"
-                };
-                foreach (var kw in interactiveKeywords)
-                {
-                    if (d.Contains(kw, StringComparison.Ordinal))
-                    {
-                        return true;
-                    }
-                }
-            }
-
-            return false;
-        }
+            => UsbQuirkDatabase.Resolve(hardwareId, description).ForceLowLatency;
 
         public UsbipService(
             ILogger<UsbipService> logger,
@@ -464,9 +429,13 @@ namespace SnakeUSBIP.Services
                 ? explicitHardwareId
                 : GetCachedHardwareId(ip, busId);
 
-            if (!string.IsNullOrWhiteSpace(knownHwId) && !LogitechUnifyingQuirk.IsSupportedHardwareId(knownHwId))
+            if (!string.IsNullOrWhiteSpace(knownHwId))
             {
-                return;
+                var quirk = UsbQuirkDatabase.Resolve(knownHwId);
+                if (!string.Equals(quirk.PostAttachHook, "logitech-unifying-hid", StringComparison.Ordinal))
+                {
+                    return;
+                }
             }
 
             _ = Task.Run(async () =>
@@ -1294,13 +1263,16 @@ namespace SnakeUSBIP.Services
         {
             if (root.ValueKind != JsonValueKind.Object || devices.Count == 0) return 0;
 
-            var names = new Dictionary<string, (string? Manufacturer, string? Product)>(StringComparer.OrdinalIgnoreCase);
+            var names = new Dictionary<string, (string? Manufacturer, string? Product, string? Serial)>(StringComparer.OrdinalIgnoreCase);
             if (root.TryGetProperty("descriptor_names", out var map) && map.ValueKind == JsonValueKind.Object)
             {
                 foreach (var entry in map.EnumerateObject())
                 {
                     if (entry.Value.ValueKind != JsonValueKind.Object) continue;
-                    names[entry.Name.Trim()] = (ReadJsonString(entry.Value, "manufacturer"), ReadJsonString(entry.Value, "product"));
+                    names[entry.Name.Trim()] = (
+                        ReadJsonString(entry.Value, "manufacturer"),
+                        ReadJsonString(entry.Value, "product"),
+                        ReadJsonString(entry.Value, "serial"));
                 }
             }
             if (root.TryGetProperty("devices", out var list) && list.ValueKind == JsonValueKind.Array)
@@ -1311,8 +1283,9 @@ namespace SnakeUSBIP.Services
                     var busId = ReadJsonString(item, "busid").Trim();
                     var mfg = ReadJsonString(item, "manufacturer");
                     var prod = ReadJsonString(item, "product");
-                    if (busId.Length == 0 || (mfg.Length == 0 && prod.Length == 0) || names.ContainsKey(busId)) continue;
-                    names[busId] = (mfg, prod);
+                    var serial = ReadJsonString(item, "serial");
+                    if (busId.Length == 0 || (mfg.Length == 0 && prod.Length == 0 && serial.Length == 0) || names.ContainsKey(busId)) continue;
+                    names[busId] = (mfg, prod, serial);
                 }
             }
 
@@ -1320,6 +1293,11 @@ namespace SnakeUSBIP.Services
             foreach (var device in devices)
             {
                 if (!names.TryGetValue(device.BusId, out var n)) continue;
+                var serial = UsbIdsService.SanitizeDescriptor(n.Serial);
+                if (serial != null && string.IsNullOrWhiteSpace(device.Serial))
+                {
+                    device.Serial = serial;
+                }
                 var mfg = UsbIdsService.SanitizeDescriptor(n.Manufacturer);
                 var prod = UsbIdsService.SanitizeDescriptor(n.Product);
                 if (mfg == null && prod == null) continue;
@@ -1338,6 +1316,7 @@ namespace SnakeUSBIP.Services
             string hardwareId;
 
             string revision = string.Empty;
+            string serial = string.Empty;
             if (item.ValueKind == JsonValueKind.String)
             {
                 var line = item.GetString();
@@ -1364,6 +1343,7 @@ namespace SnakeUSBIP.Services
                 busId = ReadJsonString(item, "busid");
                 description = ReadJsonString(item, "description");
                 revision = ReadJsonString(item, "revision");
+                serial = UsbIdsService.SanitizeDescriptor(ReadJsonString(item, "serial")) ?? string.Empty;
                 var vidPid = ReadJsonString(item, "vid_pid");
                 if (!Regex.IsMatch(vidPid, @"^[0-9a-fA-F]{4}:[0-9a-fA-F]{4}$"))
                 {
@@ -1392,6 +1372,7 @@ namespace SnakeUSBIP.Services
                 RemoteIp = ip,
                 ServerIP = ip,
                 Revision = revision,
+                Serial = serial,
                 IsConnected = false
             };
             return true;
