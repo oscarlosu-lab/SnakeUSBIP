@@ -11,6 +11,7 @@ public struct SettingsView: View {
     @EnvironmentObject var vm: ServerViewModel
     @State private var portString: String = "3240"
     @State private var isLaunchdInstalled: Bool = false
+    @State private var isLoginItemInstalled: Bool = false
     @State private var protectLocalHid: Bool = false
     @State private var autoBoundList: [String] = []
 
@@ -146,6 +147,47 @@ public struct SettingsView: View {
                         .foregroundColor(neonCyan)
 
                     VStack(alignment: .leading, spacing: 10) {
+                        Toggle(isOn: $vm.showNotifications) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Desktop Notifications")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundColor(.white)
+                                Text("Show macOS notifications when the server starts or stops.")
+                                    .font(.system(size: 11))
+                                    .foregroundColor(textMuted)
+                            }
+                        }
+                        .toggleStyle(.switch)
+                        .tint(neonGreen)
+
+                        Divider().background(Color.white.opacity(0.1))
+
+                        Toggle(isOn: Binding(
+                            get: { isLoginItemInstalled },
+                            set: { enabled in
+                                if enabled {
+                                    isLoginItemInstalled = LaunchdService.installLoginItem()
+                                } else {
+                                    if LaunchdService.uninstallLoginItem() {
+                                        isLoginItemInstalled = false
+                                    }
+                                }
+                            }
+                        )) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Start at Login (LaunchAgent)")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundColor(.white)
+                                Text("Launches the menu bar app automatically without requiring root privileges.")
+                                    .font(.system(size: 11))
+                                    .foregroundColor(textMuted)
+                            }
+                        }
+                        .toggleStyle(.switch)
+                        .tint(neonGreen)
+
+                        Divider().background(Color.white.opacity(0.1))
+
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("com.snakeusbip.server.plist")
@@ -238,7 +280,7 @@ public struct SettingsView: View {
 
                 // About & Hardware Parity
                 VStack(alignment: .leading, spacing: 8) {
-                    Label("About SnakeUSBIP Server for macOS v3.5.8", systemImage: "info.circle")
+                    Label("About SnakeUSBIP Server for macOS v1.5.0", systemImage: "info.circle")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(neonCyan)
 
@@ -266,6 +308,7 @@ public struct SettingsView: View {
         protectLocalHid = IOKitDeviceManager.shared.getState().protectLocalHid
         let plistPath = "/Library/LaunchDaemons/com.snakeusbip.server.plist"
         isLaunchdInstalled = FileManager.default.fileExists(atPath: plistPath)
+        isLoginItemInstalled = LaunchdService.isLoginItemInstalled()
     }
 
     private func toggleLaunchd() {

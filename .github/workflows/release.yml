@@ -96,11 +96,18 @@ jobs:
           cd server/src/SnakeUSBIP.Server.Mac
           swift build -c release
 
-      - name: Package macOS Server Tarball
+      - name: Package macOS Server Tarball & App Bundle
+        env:
+          APPLE_SIGNING_CERT_P12: ${{ secrets.APPLE_SIGNING_CERT_P12 }}
+          APPLE_SIGNING_CERT_PASSWORD: ${{ secrets.APPLE_SIGNING_CERT_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_NOTARY_APPLE_ID: ${{ secrets.APPLE_NOTARY_APPLE_ID }}
+          APPLE_NOTARY_TEAM_ID: ${{ secrets.APPLE_NOTARY_TEAM_ID }}
+          APPLE_NOTARY_PASSWORD: ${{ secrets.APPLE_NOTARY_PASSWORD }}
         run: |
           VERSION="${{ steps.vars.outputs.version }}"
           PKG_DIR="SnakeUSBIP-Server-macOS-v${VERSION}"
-          mkdir -p "$PKG_DIR"
+          mkdir -p "$PKG_DIR" dist-mac
           cp server/src/SnakeUSBIP.Server.Mac/.build/release/snakeusbip-server-mac "$PKG_DIR/"
           cp server/scripts/install-server-mac.sh "$PKG_DIR/install.sh"
           cp server/scripts/uninstall-server-mac.sh "$PKG_DIR/uninstall.sh"
@@ -108,8 +115,59 @@ jobs:
           cp README.md "$PKG_DIR/"
           chmod +x "$PKG_DIR/snakeusbip-server-mac" "$PKG_DIR/install.sh" "$PKG_DIR/uninstall.sh"
           tar -czvf "SnakeUSBIP-Server-macOS-v${VERSION}.tar.gz" "$PKG_DIR"
-          mkdir -p dist-mac
           mv "SnakeUSBIP-Server-macOS-v${VERSION}.tar.gz" dist-mac/
+
+          APP_NAME="SnakeUSBIP Server.app"
+          APP_ZIP="dist-mac/SnakeUSBIP-Server-macOS-App-v${VERSION}.zip"
+          rm -rf "$APP_NAME" "$APP_ZIP"
+          mkdir -p "$APP_NAME/Contents/MacOS" "$APP_NAME/Contents/Resources"
+          cp server/src/SnakeUSBIP.Server.Mac/.build/release/snakeusbip-server-mac "$APP_NAME/Contents/MacOS/snakeusbip-server-mac"
+          chmod +x "$APP_NAME/Contents/MacOS/snakeusbip-server-mac"
+          cat > "$APP_NAME/Contents/Info.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>CFBundleIdentifier</key><string>com.snakeusbip.server</string>
+              <key>CFBundleName</key><string>SnakeUSBIP Server</string>
+              <key>CFBundleExecutable</key><string>snakeusbip-server-mac</string>
+              <key>CFBundlePackageType</key><string>APPL</string>
+              <key>CFBundleShortVersionString</key><string>${VERSION}</string>
+              <key>CFBundleVersion</key><string>${VERSION}</string>
+              <key>LSMinimumSystemVersion</key><string>13.0</string>
+              <key>LSUIElement</key><true/>
+              <key>NSHighResolutionCapable</key><true/>
+              <key>NSUserNotificationAlertStyle</key><string>alert</string>
+          </dict>
+          </plist>
+          EOF
+
+          if [ -n "${APPLE_SIGNING_CERT_P12}" ] && [ -n "${APPLE_SIGNING_IDENTITY}" ]; then
+            echo "Developer ID signing secrets detected; signing macOS app bundle..."
+            KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
+            KEYCHAIN_PW="$(openssl rand -base64 24)"
+            echo "${APPLE_SIGNING_CERT_P12}" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+            security create-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN_PATH"
+            security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+            security unlock-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN_PATH"
+            security import "$RUNNER_TEMP/cert.p12" -P "${APPLE_SIGNING_CERT_PASSWORD}" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+            security list-keychain -d user -s "$KEYCHAIN_PATH"
+            codesign --force --deep --options runtime --timestamp --sign "${APPLE_SIGNING_IDENTITY}" "$APP_NAME"
+            ditto -c -k --keepParent "$APP_NAME" "$APP_ZIP"
+            if [ -n "${APPLE_NOTARY_APPLE_ID}" ] && [ -n "${APPLE_NOTARY_TEAM_ID}" ] && [ -n "${APPLE_NOTARY_PASSWORD}" ]; then
+              echo "Submitting app bundle for Apple notarization..."
+              xcrun notarytool submit "$APP_ZIP" --apple-id "${APPLE_NOTARY_APPLE_ID}" --team-id "${APPLE_NOTARY_TEAM_ID}" --password "${APPLE_NOTARY_PASSWORD}" --wait
+              xcrun stapler staple "$APP_NAME"
+              rm -f "$APP_ZIP"
+              ditto -c -k --keepParent "$APP_NAME" "$APP_ZIP"
+            fi
+            rm -f "$RUNNER_TEMP/cert.p12" "$KEYCHAIN_PATH"
+          else
+            echo "No Developer ID secrets configured; applying ad-hoc codesign."
+            codesign --force --deep --sign - "$APP_NAME"
+            ditto -c -k --keepParent "$APP_NAME" "$APP_ZIP"
+          fi
+          rm -rf "$APP_NAME"
 
       - name: Upload macOS Artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

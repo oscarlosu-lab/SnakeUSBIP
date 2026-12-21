@@ -248,4 +248,13 @@ final class DiscoveryTests: XCTestCase {
         XCTAssertFalse(json.contains("Dream Air"))
         XCTAssertFalse(json.contains("Pimax"))
     }
+
+    func testLoginAgentPlistAndNotificationGuard() {
+        let plist = LaunchdService.generateLoginAgentPlistContent(executablePath: "/Applications/SnakeUSBIP Server.app/Contents/MacOS/snakeusbip-server-mac")
+        XCTAssertTrue(plist.contains(LaunchdService.loginAgentLabel))
+        XCTAssertTrue(plist.contains("<key>LimitLoadToSessionType</key>"))
+        XCTAssertTrue(plist.contains("<string>Aqua</string>"))
+        XCTAssertFalse(MacNotificationService.canDeliverInCurrentProcess)
+        MacNotificationService.notify(title: "Test", body: "Safe no-op", enabled: true)
+    }
 }

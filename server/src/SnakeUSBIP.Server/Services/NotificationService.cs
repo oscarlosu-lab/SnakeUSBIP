@@ -19,6 +19,9 @@ public enum NotificationType
 /// </summary>
 public static class NotificationService
 {
+    private static readonly string AppVersion =
+        typeof(NotificationService).Assembly.GetName().Version?.ToString(3) ?? "1.5.0";
+
     public static void ShowToast(string title, string message, NotificationType type = NotificationType.Info, WinForms.NotifyIcon? fallbackIcon = null)
     {
         if (!SettingsService.Current.ShowNotifications)
@@ -37,7 +40,7 @@ public static class NotificationService
             new ToastContentBuilder()
                 .AddText($"{iconPrefix}{title}")
                 .AddText(message)
-                .AddAttributionText("SnakeUSBIP Server v3.0")
+                .AddAttributionText($"SnakeUSBIP Server v{AppVersion}")
                 .Show();
         }
         catch (Exception ex)

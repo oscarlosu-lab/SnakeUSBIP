@@ -95,7 +95,7 @@ public final class USBIPServer {
         DiscoveryResponder.shared.start()
         BonjourPublisher.shared.start(port: Int(port))
 
-        emitLog("🌐 SnakeUSBIP Server (macOS v1.4.9) listening on 0.0.0.0:\(port)")
+        emitLog("🌐 SnakeUSBIP Server (macOS v1.5.0) listening on 0.0.0.0:\(port)")
         emitLog("⚡ Dynamic Control API & Discovery active on TCP/UDP port 3241")
         
         while isRunning {
@@ -351,8 +351,11 @@ public final class USBIPServer {
             
             if cmdType == USBIPConstants.cmdSubmit {
                 guard let cmd = USBIPPackets.CmdSubmit.decode(from: buf) else { break }
-                guard cmd.transferBufferLength <= 1_048_576 else { break }
-                guard Self.isValidIsoPacketCount(cmd.numberOfPackets) else { break }
+                guard USBIPPackets.CmdSubmit.isValidBounds(
+                    transferBufferLength: cmd.transferBufferLength,
+                    direction: cmd.direction,
+                    numberOfPackets: cmd.numberOfPackets
+                ) else { break }
                 
                 // If OUT transfer, read payload buffer
                 var fullCmd = cmd
@@ -490,6 +493,8 @@ public final class USBIPServer {
     }
 
     private func readExact(fd: Int32, count: Int, retryOnTimeout: Bool = true) -> Data? {
+        guard count >= 0 else { return nil }
+        if count == 0 { return Data() }
         var data = Data(count: count)
         var totalRead = 0
         
@@ -497,6 +502,10 @@ public final class USBIPServer {
             let bytesRead = data.withUnsafeMutableBytes { ptr -> Int in
                 guard let base = ptr.baseAddress else { return -1 }
                 return recv(fd, base.advanced(by: totalRead), count - totalRead, 0)
+            }
+            if bytesRead < 0 && errno == EINTR {
+                if !isRunning { return nil }
+                continue
             }
             if bytesRead < 0 && (errno == EAGAIN || errno == EWOULDBLOCK) {
                 if !retryOnTimeout || !isRunning { return nil }
