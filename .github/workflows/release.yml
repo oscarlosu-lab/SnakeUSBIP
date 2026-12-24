@@ -402,7 +402,7 @@ jobs:
             * **Windows Client**: `SnakeUSBIP_Setup_v${{ steps.vars.outputs.version }}.exe` (Instalador completo con drivers y filtros UDE)
             * **Windows Server**: `SnakeUSBIP-Server_Setup_v${{ steps.vars.outputs.version }}.exe` (Instalador dedicado para servidor Windows)
             * **Windows Portable**: `SnakeUSBIP_v${{ steps.vars.outputs.version }}_Portable_win-x64.zip` (Cliente + Servidor ReadyToRun sin instalación)
-            * **macOS Server**: `SnakeUSBIP-Server-macOS-v${{ steps.vars.outputs.version }}.tar.gz` (Servidor Swift para Apple Silicon / Intel)
+            * **macOS Server**: `SnakeUSBIP-Server-macOS-v${{ steps.vars.outputs.version }}.tar.gz` & `SnakeUSBIP-Server-macOS-App-v${{ steps.vars.outputs.version }}.zip` (Servidor Swift y app bundle para Apple Silicon / Intel)
             * **Linux Client & Server**: `SnakeUSBIP-Server-Linux-v${{ steps.vars.outputs.version }}.tar.gz` (Cliente `vhci_hcd` + Servidor `usbip_host` universal y servicio systemd)
             * **Linux Desktop GUI**: `SnakeUSBIP-Linux-linux-x64-v${{ steps.vars.outputs.version }}.tar.gz` & `snakeusbip_${{ steps.vars.outputs.version }}_amd64.deb` (App nativa .NET 9 + Avalonia con soporte Polkit, TrayIcon, temas y 15 idiomas)
             * **Android App**: `SnakeUSBIP-Android-v${{ steps.vars.outputs.version }}.apk` (App servidor rootless para dispositivos Android)

@@ -1,5 +1,12 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.5.1] - 2026-12-24
+
+### Added & Fixed
+- **Protocol Framing & High-Speed `bInterval` Safety**: Added zero-allocation URB/payload bounds checks (`UsbipWireGuard`), fragmented TCP stream buffering (`FragmentedStreamBuffer` on macOS and `readFully` on Android), strict `OP_REP_DEVLIST` bounds validation, and High-Speed `bInterval` microframe clamping across Windows, macOS, and Android.
+- **macOS Server `.app` Bundle, LaunchAgent & `EP0` Protection**: Added `SnakeUSBIP Server.app` bundle packaging with conditional Developer ID signing/notarization in `release.yml`, user LaunchAgent support, `EINTR` retry, `EndpointPauseCoordinator` protecting `EP0` control transfers, and HS HID `bInterval` handling.
+- **Windows Tray Autostart & Notification Controls**: Added **Start with Windows** and **Desktop notifications** system-tray toggles localized across all 15 languages, plus dynamic notification version reporting.
+
 ## [1.5.0] - 2026-12-16
 
 ### Added & Updated
