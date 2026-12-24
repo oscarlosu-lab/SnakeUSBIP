@@ -38,7 +38,7 @@ jobs:
 
   test-server-macos:
     name: Swift Server (macOS Apple Silicon)
-    runs-on: macos-latest
+    runs-on: macos-15
 
     steps:
       - name: Checkout repository
