@@ -17,7 +17,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="55"/>   <!-- Title Bar -->
             <RowDefinition Height="50"/>   <!-- Server Panel -->
-            <RowDefinition Height="340"/>  <!-- TreeView -->
+            <RowDefinition Height="320"/>  <!-- TreeView -->
             <RowDefinition Height="160"/>  <!-- Log Panel -->
             <RowDefinition Height="5"/>    <!-- Progress Bar -->
             <RowDefinition Height="*"/>    <!-- Status Panel -->
@@ -35,16 +35,22 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Logo and Title -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
-                    <TextBlock x:Name="txtAppTitle" Text="🌐 SnakeUSBIP"
-                               FontSize="18" FontWeight="Bold" 
+                <Grid Grid.Column="0" VerticalAlignment="Center" Margin="15,0,10,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" x:Name="txtAppTitle" Text="🌐 SnakeUSBIP"
+                               FontSize="18" FontWeight="Bold"
                                Foreground="{DynamicResource AccentOrange}"
                                VerticalAlignment="Center"/>
-                    <TextBlock x:Name="txtTitleSubtitle" Text="Virtual USB over IP" 
-                               FontSize="12" 
+                    <TextBlock Grid.Column="1" x:Name="txtTitleSubtitle" Text="Virtual USB over IP"
+                               FontSize="12"
                                Foreground="{DynamicResource ForegroundSecondary}"
-                               VerticalAlignment="Center" Margin="15,0,0,0"/>
-                </StackPanel>
+                               VerticalAlignment="Center" Margin="15,0,0,0"
+                               TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                </Grid>
                 
                 <!-- Control Buttons -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
@@ -57,8 +63,8 @@
                             Width="48" Height="34" FontSize="16" Margin="0,0,10,0"
                             Click="BtnTheme_Click"/>
                     <!-- Update Button -->
-                    <Button x:Name="btnUpdate" Content="⬆️ Actualizar" Style="{StaticResource FlatButton}" 
-                            Width="120" Height="34"
+                    <Button x:Name="btnUpdate" Content="⬆️ Buscar actualizaciones" Style="{StaticResource FlatButton}" 
+                            MinWidth="120" Height="34"
                             Click="BtnUpdate_Click"/>
                 </StackPanel>
                 
@@ -230,7 +236,7 @@
                            Margin="10,8,0,0"/>
                 
                 <!-- Driver Status -->
-                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,12,0,0">
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,6,0,0">
                     <TextBlock x:Name="lblDriverStatus" Text="Drivers: " FontSize="13" Foreground="{DynamicResource ForegroundPrimary}"/>
                     <TextBlock x:Name="lblDriverValue" Text="Instalado ✓" FontSize="13" Foreground="{DynamicResource StatusSuccess}"/>
                 </StackPanel>
@@ -248,6 +254,10 @@
                         <CheckBox x:Name="chkAutoDetachOnSleep" Content="Desconectar al suspender"
                                   FontSize="12" Foreground="{DynamicResource ForegroundSecondary}"
                                   Margin="0,2,0,0" Cursor="Hand" Click="ChkAutoDetachOnSleep_Click"/>
+                        <CheckBox x:Name="chkTempDriver" Content="Driver temporal"
+                                  ToolTip="Instala los drivers al abrir SnakeUSBIP y los desinstala al cerrarlo (solo si los instaló esta sesión)"
+                                  FontSize="12" Foreground="{DynamicResource ForegroundSecondary}"
+                                  Margin="0,2,0,0" Cursor="Hand" Click="ChkTempDriver_Click"/>
                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
                             <CheckBox x:Name="chkLocalApi" Content="API Local :13241"
                                       FontSize="11.5" Foreground="{DynamicResource ForegroundSecondary}"
