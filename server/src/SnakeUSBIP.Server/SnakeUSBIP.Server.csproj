@@ -44,6 +44,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="..\..\..\client\src\SnakeUSBIP\usb.ids">
+      <Link>usb.ids</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\..\client\src\SnakeUSBIP\usb.ids.extra">
+      <Link>usb.ids.extra</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="..\..\portable\drivers\**\*">
       <Link>drivers\%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
