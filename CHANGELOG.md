@@ -1,5 +1,12 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.6.1] - 2026-12-26
+
+### Added & Fixed
+- **Universal 6-Layer USB Device Name, Revision & Class Detection (Windows Server)**: Resolves real hardware product names independently of the Windows OS language via a single-pass SetupAPI scan (`FriendlyName` → `oem*.inf` `DeviceDesc` → bus-reported `iProduct` with `&MI_xx` composite fallback → DirectInput/Joystick OEM registry → offline `usb.ids` + `usb.ids.extra` → cleaned `usbipd` / non-generic WMI / USB-IF `CompatibleIds` class fallback).
+- **Offline `usb.ids` + `usb.ids.extra` Bundled in Windows Server (`ServerUsbIdsService`)**: Links `usb.ids` and `usb.ids.extra` into the server output and Inno Setup installer, filtering out generic placeholder entries.
+- **Hardware Revision (`Rev`) & Icon/Type Accuracy**: Extracts `REV_xxxx` from `HardwareIds`, keeps `Revision` and `UsbClassCategory` synced on refresh, prevents RGB/LED controllers from classifying as Game Controllers, and adds USB-IF `CompatibleIds` fallback (`275/275` server tests).
+
 ## [1.6.0] - 2026-12-26
 
 ### Added & Fixed

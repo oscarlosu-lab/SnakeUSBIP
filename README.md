@@ -2,10 +2,13 @@
 
 🌐 **Language / Idioma:** **English** | [Español](README_ES.md)
 
-**v1.6.0** | [🌍 Official Website](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases & Downloads](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Final Product)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [📖 User Manual](docs/USAGE_EN.md) | [🌐 VPN Connection](docs/VPN_INTERNET_EN.md)
+**v1.6.1** | [🌍 Official Website](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases & Downloads](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Final Product)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [📖 User Manual](docs/USAGE_EN.md) | [🌐 VPN Connection](docs/VPN_INTERNET_EN.md)
 
 > [!IMPORTANT]
 > **Migration Notice — Moving to [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere):** `SnakeUSBIP` is currently being migrated into **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**. `SnakeUSBIP` serves as the staging and testing branch where new improvements are introduced before full validation, while **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)** is the final, recommended production product.
+
+> [!CAUTION]
+> **Security Warning — Official Downloads Only:** Official releases are distributed **exclusively** via [oscarlosu-lab/USBAnywhere/releases](https://github.com/oscarlosu-lab/USBAnywhere/releases), [oscarlosu-lab/USBAnywhere-Downloads](https://github.com/oscarlosu-lab/USBAnywhere-Downloads), and [oscarlosu-lab/SnakeUSBIP/releases](https://github.com/oscarlosu-lab/SnakeUSBIP/releases). Do **not** download files from third-party GitHub Pages mirrors or impersonation clones (such as `kingakov2908/USBAnywhere` or `kingakov2908.github.io`). Always verify SHA-256 checksums.
 
 > **Why settle for a 1-device free limit or pay $49.00 per server?**
 > **SnakeUSBIP** connects **unlimited** remote USB peripherals over LAN, Wi-Fi, and Internet with **zero licensing fees**, **Microsoft WHQL-certified drivers**, and **tunable ultra-low latency**.
@@ -42,7 +45,7 @@ The project continues to evolve through a mix of usability, interoperability, an
 
 ## ⚔️ Why Switch from VirtualHere to SnakeUSBIP?
 
-| Feature | **SnakeUSBIP v1.6.0** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
+| Feature | **SnakeUSBIP v1.6.1** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
 | :--- | :---: | :---: | :---: | :---: |
 | **Price & License** | **100% Free & Open Source (GPLv3)** | Free (1 device) · $49+ / Server | ~$15–$30+ / mo SaaS | $159.00+ USD |
 | **Simultaneous Devices (Free)** | **♾️ Unlimited** | ⚠️ 1 Device (Free tier) | ❌ 20-min Trial / 1 Conn | ❌ Trial Expired |
@@ -93,6 +96,11 @@ Connect your diode laser (GRBL/Ruida) and overhead alignment camera simultaneous
 ▶️ **[Watch Diode Laser & LightBurn Camera Tutorial on YouTube](https://www.youtube.com/watch?v=lyqBBE8xdFQ)**
 
 ---
+
+## 🆕 What's New in v1.6.1
+
+- 🔍 **Universal 6-Layer USB Name, `Rev` & Class Detection (Windows Server)**: Language-independent resolution using SetupAPI `FriendlyName`, third-party `oem*.inf` `DeviceDesc`, firmware `iProduct` (`&MI_xx` fallback), Joystick OEM registry, bundled offline `usb.ids` + `usb.ids.extra`, and USB-IF `CompatibleIds` class codes (`275/275` server tests).
+- 💡 **Accurate Icons & Hardware `Rev`**: Fixed `Rev` column population from `HardwareIds`, prevented RGB/LED controllers from classifying as Game Controllers, and added word-boundary detection for keyboards, mics, cameras, and displays.
 
 ## 🆕 What's New in v1.6.0
 
@@ -195,14 +203,14 @@ Connect your diode laser (GRBL/Ruida) and overhead alignment camera simultaneous
 ## 📦 Installation
 
 ### Option 1: Portable (No installation required)
-1. Download from [SnakeUSBIP Releases (v1.6.0)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.6.0):
-   - **Windows x64 (Client + Server Portable)**: `SnakeUSBIP_v1.6.0_Portable_win-x64.zip`
+1. Download from [SnakeUSBIP Releases (v1.6.1)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.6.1):
+   - **Windows x64 (Client + Server Portable)**: `SnakeUSBIP_v1.6.1_Portable_win-x64.zip`
 2. Extract the ZIP to any folder
 3. Run `SnakeUSBIP.exe` as Administrator
 4. Done!
 
 ### Option 2: Installer (x64 Recommended)
-1. Download `SnakeUSBIP_Setup_v1.6.0.exe` (Client) or `SnakeUSBIP-Server_Setup_v1.6.0.exe` (Server) from [SnakeUSBIP Releases (v1.6.0)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.6.0)
+1. Download `SnakeUSBIP_Setup_v1.6.1.exe` (Client) or `SnakeUSBIP-Server_Setup_v1.6.1.exe` (Server) from [SnakeUSBIP Releases (v1.6.1)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.6.1)
 2. Run the installer as Administrator
 3. Follow the installation wizard
 
