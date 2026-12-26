@@ -12,7 +12,7 @@ namespace SnakeUSBIP.Services;
 public class NotificationService : INotificationService
 {
     private static readonly string AppVersion =
-        typeof(NotificationService).Assembly.GetName().Version?.ToString(3) ?? "1.5.1";
+        typeof(NotificationService).Assembly.GetName().Version?.ToString(3) ?? "1.6.0";
 
     private readonly IConfigService? _configService;
     private Forms.NotifyIcon? _fallbackIcon;

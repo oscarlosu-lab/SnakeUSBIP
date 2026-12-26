@@ -20,7 +20,7 @@ public enum NotificationType
 public static class NotificationService
 {
     private static readonly string AppVersion =
-        typeof(NotificationService).Assembly.GetName().Version?.ToString(3) ?? "1.5.1";
+        typeof(NotificationService).Assembly.GetName().Version?.ToString(3) ?? "1.6.0";
 
     public static void ShowToast(string title, string message, NotificationType type = NotificationType.Info, WinForms.NotifyIcon? fallbackIcon = null)
     {

@@ -100,7 +100,7 @@ public final class USBIPServer {
             }
         )
 
-        emitLog("🌐 SnakeUSBIP Server (macOS v1.5.1) listening on 0.0.0.0:\(port)")
+        emitLog("🌐 SnakeUSBIP Server (macOS v1.6.0) listening on 0.0.0.0:\(port)")
         emitLog("⚡ Dynamic Control API & Discovery active on TCP/UDP port 3241")
         
         while isRunning {

@@ -63,7 +63,7 @@ jobs:
 
   build-macos-server:
     name: Build macOS Server (Swift)
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -94,7 +94,9 @@ jobs:
       - name: Build Swift Server (Release)
         run: |
           cd server/src/SnakeUSBIP.Server.Mac
-          swift build -c release
+          swift build -c release --arch arm64 --arch x86_64
+          BIN_DIR="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
+          lipo -info "$BIN_DIR/snakeusbip-server-mac"
 
       - name: Package macOS Server Tarball & App Bundle
         env:
@@ -108,7 +110,8 @@ jobs:
           VERSION="${{ steps.vars.outputs.version }}"
           PKG_DIR="SnakeUSBIP-Server-macOS-v${VERSION}"
           mkdir -p "$PKG_DIR" dist-mac
-          cp server/src/SnakeUSBIP.Server.Mac/.build/release/snakeusbip-server-mac "$PKG_DIR/"
+          BIN_DIR="$(cd server/src/SnakeUSBIP.Server.Mac && swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
+          cp "$BIN_DIR/snakeusbip-server-mac" "$PKG_DIR/"
           cp server/scripts/install-server-mac.sh "$PKG_DIR/install.sh"
           cp server/scripts/uninstall-server-mac.sh "$PKG_DIR/uninstall.sh"
           cp LICENSE "$PKG_DIR/"
@@ -121,7 +124,7 @@ jobs:
           APP_ZIP="dist-mac/SnakeUSBIP-Server-macOS-App-v${VERSION}.zip"
           rm -rf "$APP_NAME" "$APP_ZIP"
           mkdir -p "$APP_NAME/Contents/MacOS" "$APP_NAME/Contents/Resources"
-          cp server/src/SnakeUSBIP.Server.Mac/.build/release/snakeusbip-server-mac "$APP_NAME/Contents/MacOS/snakeusbip-server-mac"
+          cp "$BIN_DIR/snakeusbip-server-mac" "$APP_NAME/Contents/MacOS/snakeusbip-server-mac"
           chmod +x "$APP_NAME/Contents/MacOS/snakeusbip-server-mac"
           cat > "$APP_NAME/Contents/Info.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>

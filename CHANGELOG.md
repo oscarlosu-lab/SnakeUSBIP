@@ -1,5 +1,14 @@
 # CHANGELOG - SnakeUSBIP
 
+## [1.6.0] - 2026-12-26
+
+### Added & Fixed
+- **Multi-User & Shared Teams Parity**: Server-side device nicknames, strict Shared-Only mode, occupant tracking with 15 s explicit `CLAIM` grace window, and interactive `REQUEST_RELEASE` / `POLL_REQUESTS` / `RESPOND_RELEASE` / `RELEASE_STATUS` workflow localized across all 15 languages.
+- **Custom USB/IP TCP Port**: Fixed `VhciNativeClient` port propagation on attach/detach and added configurable listening port across Windows Server, Windows Client, and Linux CLI (`snakeusbip-ctl policy port <port>`).
+- **Stale Server, Linux & TLS Hardening**: Prevents stale online server entries, hardens Linux USB port discovery, adds Avahi `platform=linux` TXT metadata, surfaces `NO_INSTANCIADO` as a clear warning, and adds TCP `NoDelay`, keep-alive (`20/5/3`), `AllowRenegotiation = false`, and 10 s handshake timeout in `TlsTunnelService`.
+- **macOS Swift Universal Binary & Backpressure Hardening**: Per-endpoint URB quotas (`32`), decoupled bounded TCP reply writer (`256`, `5 s`), hardened `selectAlternateInterface`, interface-pause retry, benign HID stall handling, `HidIdleRateTracker`, Bonjour `audio=1` TXT metadata, and split path-filtered `ci-macos.yml`.
+- **Android Hardening (`versionCode 21`)**: `EAGAIN` handling, `EndpointBackpressureTracker`, `ReplyWriteQueue` (`256`, `5 s`), 30 s async OUT timeout, `tcpNoDelay`/`keepAlive`, `ACTION_DISCONNECT_CLIENTS`, NSD TXT metadata (`proto`/`platform`/`audio=1`), and compact `ServerTab` status + Disconnect button across all 15 locales.
+
 ## [1.5.1] - 2026-12-24
 
 ### Added & Fixed

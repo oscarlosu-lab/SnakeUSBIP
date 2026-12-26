@@ -47,7 +47,7 @@ public final class BonjourPublisher: NSObject, NetServiceDelegate {
         let serviceName = "SnakeUSBIP (\(hostName))"
         netService = NetService(domain: "local.", type: "_snakeusbip._tcp.", name: serviceName, port: Int32(port))
 
-        let txtDict = Self.buildTXTRecord(version: "1.5.1", hasAudioDevice: hasAudioDevice)
+        let txtDict = Self.buildTXTRecord(version: "1.6.0", hasAudioDevice: hasAudioDevice)
         let txtData = NetService.data(fromTXTRecord: txtDict)
         netService?.setTXTRecord(txtData)
         netService?.delegate = self

@@ -22,8 +22,8 @@ concurrency:
 
 jobs:
   test-server-macos:
-    name: Swift Server (macOS Apple Silicon)
-    runs-on: macos-15
+    name: Swift Server (macOS 15)
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout repository
