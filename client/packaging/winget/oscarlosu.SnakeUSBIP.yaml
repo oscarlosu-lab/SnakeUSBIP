@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.singleton.1.6.0.schema.json
 PackageIdentifier: SnakeUSBIP.SnakeUSBIP
-PackageVersion: 1.6.0
+PackageVersion: 1.6.1
 PackageLocale: en-US
 Publisher: SnakeFoxu (OscarLosu)
 PublisherUrl: https://github.com/oscarlosu-lab/SnakeUSBIP
@@ -21,7 +21,7 @@ Tags:
 Installers:
   - Architecture: x64
     InstallerType: inno
-    InstallerUrl: https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.6.0/SnakeUSBIP_Setup_v1.6.0.exe
-    InstallerSha256: 8BD9B5AD4BEAA8DF1A235830E46E28F3D619EF516855463CA2C11E4713C9201A
+    InstallerUrl: https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.6.1/SnakeUSBIP_Setup_v1.6.1.exe
+    InstallerSha256: 3AC09021F42E2825CD4DAEBF4610CAFC3B43B493F00F2E2FCF12122D3B579187
 ManifestType: singleton
 ManifestVersion: 1.6.0
