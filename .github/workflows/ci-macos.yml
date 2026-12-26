@@ -1,0 +1,41 @@
+name: CI macOS (Swift)
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'server/src/SnakeUSBIP.Server.Mac/**'
+      - '.github/workflows/ci-macos.yml'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'server/src/SnakeUSBIP.Server.Mac/**'
+      - '.github/workflows/ci-macos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-server-macos:
+    name: Swift Server (macOS Apple Silicon)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build & Test Swift Server
+        run: |
+          cd server/src/SnakeUSBIP.Server.Mac
+          swift build -c release
+          swift test
+
+      - name: Verify CLI Execution
+        run: |
+          cd server/src/SnakeUSBIP.Server.Mac
+          .build/release/snakeusbip-server-mac help

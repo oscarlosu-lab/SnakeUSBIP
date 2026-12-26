@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test-dotnet-windows:
     name: .NET 9 Client & Server (Windows x64)
@@ -35,25 +39,6 @@ jobs:
 
       - name: Run Unit Tests (xUnit Suite)
         run: dotnet test SnakeUSBIP.sln -c Release --no-build --verbosity normal
-
-  test-server-macos:
-    name: Swift Server (macOS Apple Silicon)
-    runs-on: macos-15
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Build & Test Swift Server
-        run: |
-          cd server/src/SnakeUSBIP.Server.Mac
-          swift build -c release
-          swift test
-
-      - name: Verify CLI Execution
-        run: |
-          cd server/src/SnakeUSBIP.Server.Mac
-          .build/release/snakeusbip-server-mac help
 
   build-android:
     name: Android Server & Sunshine Handoff (Android APK)
