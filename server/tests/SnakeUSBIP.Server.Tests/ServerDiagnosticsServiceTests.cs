@@ -112,4 +112,49 @@ public class ServerDiagnosticsServiceTests
         Assert.NotEqual(key, val);
         Assert.False(string.IsNullOrWhiteSpace(val));
     }
+
+    [Fact]
+    public void BuildRedactedMarkdownReport_RedactsSerialsPathsLanIpsAndSecrets()
+    {
+        var devices = new List<LocalUsbDevice>
+        {
+            new()
+            {
+                BusId = "1-3",
+                VendorId = 0x046D,
+                ProductId = 0xC52B,
+                Serial = "DEV123456789",
+                Description = @"Mouse at C:\Users\alice\file",
+                Status = "Shared"
+            }
+        };
+
+        string md = ServerDiagnosticsService.BuildRedactedMarkdownReport(
+            appName: "SnakeUSBIP Server",
+            appVersion: "1.6.1",
+            isPortableMode: true,
+            driverStatusText: "Installed",
+            devices: devices,
+            settings: new AppSettings { PIN = "4321", ControlToken = "TOK999", WebhookUrl = "https://hooks.example.com/x" },
+            recentUiLogs: new[] { "Connected 192.168.1.99 token=ABC123" });
+
+        Assert.Contains("# SnakeUSBIP Server Diagnostic Report", md);
+        Assert.Contains("DEV1****6789", md);
+        Assert.DoesNotContain("DEV123456789", md);
+        Assert.DoesNotContain("192.168.1.99", md);
+        Assert.DoesNotContain("alice", md);
+        Assert.DoesNotContain("4321", md);
+        Assert.DoesNotContain("TOK999", md);
+        Assert.DoesNotContain("ABC123", md);
+        Assert.DoesNotContain("https://hooks.example.com/x", md);
+    }
+
+    [Fact]
+    public void BuildGitHubIssueUrl_IsValidAndBounded()
+    {
+        string url = ServerDiagnosticsService.BuildGitHubIssueUrl(
+            "oscarlosu-lab/SnakeUSBIP", "SnakeUSBIP Server", "1.6.1", new string('a', 4000));
+        Assert.StartsWith("https://github.com/oscarlosu-lab/SnakeUSBIP/issues/new?", url);
+        Assert.True(url.Length < 1900);
+    }
 }
