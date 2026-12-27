@@ -602,7 +602,7 @@ public partial class MainWindow : Window
                     nodeHubs.Items.Add(serverNode);
                 }
                 nodeHubs.Header = $"{_localization.GetText("node_hubs", _currentLanguage)} ({servers.Count})";
-            UpdateEmptyHintVisibility();
+                UpdateEmptyHintVisibility();
 
                 txtServerIP.Text = servers[0];
 
