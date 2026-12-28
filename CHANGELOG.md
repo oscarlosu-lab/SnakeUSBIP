@@ -1,5 +1,14 @@
 # CHANGELOG - SnakeUSBIP
 
+## [Unreleased]
+
+### Added & Changed
+- **100% Native Windows Client & Server Engines**: Removed all third-party user-space CLI/MSI dependencies (`usbipd-win` and legacy helpers), using only untouched Microsoft WHQL-signed UDE client drivers (`usbip2_ude` / `usbip2_filter`) and untouched Oracle-signed **`VBoxUSB 7.2.24`** server drivers.
+- **Legacy `usbipd-win` Anti-Hang Migration Fix & Packaging Cleanup**: Added `PrepareLegacyServicesForUninstall(5000)`, `IsLegacyUsbipdMonitorPresent()`, regression tests, and updated `client/Publish-Release.ps1` (`417/417` client + `331/331` server unit tests).
+- **Linux Gadget BusID Support**: Added `usbip-vudc.<n>` support to `InputValidator.BusIdRegex` with 5 regression unit tests.
+- **Obsidian UX, 15-Language Quick Switcher & Diagnostics**: Modernized UI styling, instant `English ↔ System` language toggle across 15 locales, and 1-click Zero-Leak diagnostic export.
+- **Linux Uninstaller & Cross-Platform Portability**: Added DualSense udev rule and `snakeusbip-mcp.py` cleanup to `scripts/uninstall-server-linux.sh` and `server/scripts/uninstall-server-linux.sh`, converted `docker/Dockerfile` and `docker/entrypoint.sh` to LF, and added explicit `encoding="utf-8"` in `server/tests/test_control_suite.py`.
+
 ## [1.6.1] - 2026-12-26
 
 ### Added & Fixed

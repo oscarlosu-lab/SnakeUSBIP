@@ -348,7 +348,7 @@ See [LICENSE](LICENSE) for full legal terms and conditions.
 | Component | Platform / Role | Description |
 |---|---|---|
 | **[SnakeUSBIP Client](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🖥️ Windows 10/11 (x64 / ARM64) | Connect to remote USB devices with WHQL drivers & WSK engine |
-| **[SnakeUSBIP Server](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🌐 Windows & 🍎 macOS | Windows USB/IP server; macOS currently supports device discovery/listing only, with USB transfers disabled |
+| **[SnakeUSBIP Server](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🌐 Windows & 🍎 macOS | 100% native Windows USB/IP server (signed VBoxUSB drivers) & macOS Swift IOUSBHost server |
 | **[SnakeUSBIP Android](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 📱 Android & Android TV | Rootless USB/IP server, Sunshine handoff & DualSense haptics |
 | **[ha-neat-scanner (Community HACS)](https://github.com/skyu0221/ha-neat-scanner)** | 🏠 Home Assistant | Rootless Neat ADF document scanner integration over USB/IP |
 | **[Official Website](https://oscarlosu-lab.github.io/SnakeUSBIP/)** | 🌍 Web Portal | Interactive guides, documentation & download hub |
@@ -367,7 +367,7 @@ If SnakeUSBIP helped your sim rig, cloud gaming, or 3D printing setup, consider 
 
 | Project | Author | Contribution |
 |---------|--------|--------------|
-| [usbip-win2](https://github.com/vadimgrn/usbip-win2) | **Vadim Grn** | Microsoft-signed USB/IP drivers (WHQL certified). Core of the Windows client. |
+| [usbip-win2](https://github.com/vadimgrn/usbip-win2) | **Vadim Grn** | Untouched Microsoft WHQL-signed USB/IP UDE kernel drivers (`usbip2_ude` / `usbip2_filter`). |
 | [OctoWrt](https://github.com/ihrapsa/OctoWrt) | **ihrapsa** | Original OpenWrt guide for CrealityBox. Inspiration for embedded device support. |
 | [OctoWrt Fork](https://github.com/shivajiva101/OctoWrt) | **ShivaJiva** | Active OctoWrt maintenance. Updated releases for CrealityBox. |
 | [USB/IP](https://www.kernel.org/doc/html/latest/usb/usbip_protocol.html) | **Linux Kernel** | Original USB/IP protocol |

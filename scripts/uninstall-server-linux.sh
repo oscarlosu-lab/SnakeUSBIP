@@ -36,6 +36,7 @@ echo -e "${BLUE}[3/5] Removing Avahi discovery service, udev rules & export poli
 rm -f /etc/avahi/services/snakeusbip.service
 rm -f /etc/udev/rules.d/99-usbip-autobind.rules
 rm -f /etc/udev/rules.d/99-snakeusbip-autobind.rules
+rm -f /etc/udev/rules.d/99-snakeusbip-dualsense-fix.rules
 rm -rf /etc/snakeusbip
 systemctl restart avahi-daemon 2>/dev/null || true
 udevadm control --reload-rules 2>/dev/null || true
@@ -57,6 +58,7 @@ rm -f /usr/share/applications/snakeusbip.desktop /usr/share/polkit-1/actions/com
 
 echo -e "${BLUE}[5/5] Removing Control Suite executable...${NC}"
 rm -f /usr/local/bin/snakeusbip-ctl
+rm -f /usr/local/bin/snakeusbip-mcp.py
 
 systemctl daemon-reload 2>/dev/null || true
 

@@ -337,7 +337,7 @@ Consulta el archivo [LICENSE](LICENSE) para ver el texto completo de la licencia
 | Componente | Plataforma / Rol | Descripción |
 |---|---|---|
 | **[SnakeUSBIP Cliente](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🖥️ Windows 10/11 (x64 / ARM64) | Conecta dispositivos USB remotos con drivers WHQL y motor WSK |
-| **[SnakeUSBIP Servidor](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🌐 Windows 10/11 y 🍎 macOS | Servidor USB/IP Windows; macOS solo permite descubrir/listar dispositivos, con transferencias desactivadas |
+| **[SnakeUSBIP Servidor](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🌐 Windows 10/11 y 🍎 macOS | Servidor USB/IP 100% nativo en Windows (drivers VBoxUSB firmados) y servidor Swift IOUSBHost en macOS |
 | **[SnakeUSBIP Android](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 📱 Android y Android TV | Servidor USB/IP rootless, integración Sunshine y hápticos DualSense |
 | **[ha-neat-scanner (Comunidad HACS)](https://github.com/skyu0221/ha-neat-scanner)** | 🏠 Home Assistant | Integración sin root para escáneres Neat ADF sobre USB/IP |
 | **[Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/)** | 🌍 Portal Web | Guías interactivas, documentación y centro de descargas |
@@ -356,7 +356,7 @@ Si SnakeUSBIP te ha servido para tu simulador, streaming o taller maker sin cabl
 
 | Proyecto | Autor | Contribución |
 |----------|-------|--------------|
-| [usbip-win2](https://github.com/vadimgrn/usbip-win2) | **Vadim Grn** | Drivers USB/IP firmados por Microsoft (WHQL certified). Core del cliente Windows. |
+| [usbip-win2](https://github.com/vadimgrn/usbip-win2) | **Vadim Grn** | Drivers de kernel USB/IP UDE firmados por Microsoft (WHQL) sin modificar (`usbip2_ude` / `usbip2_filter`). |
 | [OctoWrt](https://github.com/ihrapsa/OctoWrt) | **ihrapsa** | Guía original para OpenWrt en CrealityBox. Inspiración para soporte de dispositivos embebidos. |
 | [OctoWrt Fork](https://github.com/shivajiva101/OctoWrt) | **ShivaJiva** | Mantenimiento activo de OctoWrt. Releases actualizados para CrealityBox. |
 | [USB/IP](https://www.kernel.org/doc/html/latest/usb/usbip_protocol.html) | **Linux Kernel** | Protocolo original USB/IP |
