@@ -89,6 +89,8 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 Filename: "pnputil.exe"; Parameters: "/add-driver ""{app}\drivers\usbip2_filter.inf"" /install"; StatusMsg: "{cm:InstallingFilterMsg}"; Tasks: installdrivers; Check: IsNotPortableOS; Flags: runhidden waituntilterminated
 Filename: "{app}\{#MyAppExeName}"; Parameters: "--remove-ude-node"; StatusMsg: "{cm:CleaningNodesMsg}"; Tasks: installdrivers; Flags: runhidden waituntilterminated
 Filename: "{app}\{#MyAppExeName}"; Parameters: "--install-ude-driver ""{app}\drivers\usbip2_ude.inf"""; StatusMsg: "{cm:InstallingUdeMsg}"; Tasks: installdrivers; Flags: runhidden waituntilterminated
+; Automatically upgrade installed USB/IP drivers when bundled hashes change (no-op on app-only updates or fresh installs without the task)
+Filename: "{app}\{#MyAppExeName}"; Parameters: "--ensure-ude-driver --upgrade-only"; Check: ShouldAutoUpdateDrivers; Flags: runhidden waituntilterminated
 ; Launch application
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent runascurrentuser
 
@@ -113,4 +115,9 @@ begin
     if PortableVal <> 0 then
       Result := False;
   end;
+end;
+
+function ShouldAutoUpdateDrivers: Boolean;
+begin
+  Result := not WizardIsTaskSelected('installdrivers');
 end;
