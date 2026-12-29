@@ -1,11 +1,11 @@
 {
-    "version": "1.6.1",
+    "version": "2.0.0",
     "description": "The Free, Open-Source VirtualHere Alternative for Windows - Connect unlimited remote USB devices over LAN, Wi-Fi & Internet",
     "homepage": "https://github.com/oscarlosu-lab/SnakeUSBIP",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v1.6.1/SnakeUSBIP_v1.6.1_Portable_win-x64.zip",
+            "url": "https://github.com/oscarlosu-lab/SnakeUSBIP/releases/download/v2.0.0/SnakeUSBIP_v2.0.0_Portable_win-x64.zip",
             "hash": "d63329d76d629daf6ec909647398621ef28213c7f85d378ff5eae61121140b57"
         }
     },

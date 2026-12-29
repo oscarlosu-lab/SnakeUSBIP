@@ -2,7 +2,7 @@
 set -euo pipefail
 
 RID="linux-x64"
-VERSION="1.6.1"
+VERSION="2.0.0"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in

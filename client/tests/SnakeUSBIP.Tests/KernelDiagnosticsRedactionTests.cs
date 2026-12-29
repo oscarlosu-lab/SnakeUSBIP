@@ -65,7 +65,7 @@ public class KernelDiagnosticsRedactionTests
 
         string md = KernelDiagnosticsService.BuildRedactedMarkdownReport(
             appName: "SnakeUSBIP",
-            appVersion: "1.6.1",
+            appVersion: "2.0.0",
             isPortableMode: true,
             driverStatusText: "INSTALADO",
             connectedDevices: connected,
@@ -123,7 +123,7 @@ public class KernelDiagnosticsRedactionTests
     public void BuildGitHubIssueUrl_IsValidAndBounded()
     {
         string hugeMd = new string('x', 5000);
-        string url = KernelDiagnosticsService.BuildGitHubIssueUrl("oscarlosu-lab/SnakeUSBIP", "SnakeUSBIP", "1.6.1", hugeMd);
+        string url = KernelDiagnosticsService.BuildGitHubIssueUrl("oscarlosu-lab/SnakeUSBIP", "SnakeUSBIP", "2.0.0", hugeMd);
         Assert.StartsWith("https://github.com/oscarlosu-lab/SnakeUSBIP/issues/new?", url);
         Assert.True(url.Length < 1900);
     }

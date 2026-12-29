@@ -159,9 +159,11 @@ class UsbIpServerService : Service() {
             ACTION_DISCONNECT_PIN -> {
                 val pin = intent.getStringExtra(EXTRA_PIN)
                 if (!pin.isNullOrBlank()) {
-                    secureTlsServer?.disconnectPin(pin)
+                    serviceScope.launch(Dispatchers.IO) {
+                        secureTlsServer?.disconnectPin(pin)
+                        updateClientCount()
+                    }
                 }
-                updateClientCount()
                 return START_STICKY
             }
             ACTION_START, null -> {

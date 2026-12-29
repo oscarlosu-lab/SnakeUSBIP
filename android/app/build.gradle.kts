@@ -11,8 +11,8 @@ android {
         applicationId = "com.snakeusbip"
         minSdk = 26
         targetSdk = 36
-        versionCode = 22
-        versionName = "1.6.1"
+        versionCode = 23
+        versionName = "2.0.0"
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
         }

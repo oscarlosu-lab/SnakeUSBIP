@@ -140,7 +140,7 @@ public class ServerDiagnosticsServiceTests
 
         string md = ServerDiagnosticsService.BuildRedactedMarkdownReport(
             appName: "SnakeUSBIP Server",
-            appVersion: "1.6.1",
+            appVersion: "2.0.0",
             isPortableMode: true,
             driverStatusText: "Installed",
             devices: devices,
@@ -162,7 +162,7 @@ public class ServerDiagnosticsServiceTests
     public void BuildGitHubIssueUrl_IsValidAndBounded()
     {
         string url = ServerDiagnosticsService.BuildGitHubIssueUrl(
-            "oscarlosu-lab/SnakeUSBIP", "SnakeUSBIP Server", "1.6.1", new string('a', 4000));
+            "oscarlosu-lab/SnakeUSBIP", "SnakeUSBIP Server", "2.0.0", new string('a', 4000));
         Assert.StartsWith("https://github.com/oscarlosu-lab/SnakeUSBIP/issues/new?", url);
         Assert.True(url.Length < 1900);
     }

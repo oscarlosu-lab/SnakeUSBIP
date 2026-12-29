@@ -1,10 +1,13 @@
 # CHANGELOG - SnakeUSBIP
 
-## [Unreleased]
+## [2.0.0] - 2026-12-29
 
 ### Added & Changed
-- **100% Native Windows Client & Server Engines**: Removed all third-party user-space CLI/MSI dependencies (`usbipd-win` and legacy helpers), using only untouched Microsoft WHQL-signed UDE client drivers (`usbip2_ude` / `usbip2_filter`) and untouched Oracle-signed **`VBoxUSB 7.2.24`** server drivers.
-- **Legacy `usbipd-win` Anti-Hang Migration Fix & Packaging Cleanup**: Added `PrepareLegacyServicesForUninstall(5000)`, `IsLegacyUsbipdMonitorPresent()`, regression tests, and updated `client/Publish-Release.ps1` (`417/417` client + `331/331` server unit tests).
+- **Unified Major Release (`v2.0.0`, Android `versionCode 23`)**: Aligns Windows Client, Windows Server, Linux Desktop GUI, macOS Swift Server, and Android App on `v2.0.0`.
+- **Mutual TLS 1.3 / 1.2 Secure Pairing (`#48`)**: Full parity across Windows Client (CNG ECDSA P-256), Linux Client (PKCS#8 `0600`), and Android Server (`AndroidKeyStore` + pure-Kotlin X.509 DER on TCP `3243`), with Windows 10 `mTLS 1.2` fallback, TLS 1.3 post-handshake alert classification, per-server routing, instant revocation/forget teardown, and 15-language UI.
+- **Android Hardware Reliability Fixes**: Bulk-only data toggle reset on `SET_CONFIGURATION` (preserving HID/joysticks/wheels/audio), clean session release and connection-scoped `closeDevice`, and horizontal `'Copiar diag.'` button layout.
+- **100% Native Windows Client & Server Engines**: Removed all third-party user-space CLI/MSI dependencies (`usbipd-win` and legacy helpers), using only untouched Microsoft WHQL-signed UDE client drivers (`usbip2_ude` / `usbip2_filter`) and untouched Oracle-signed **`VBoxUSB 7.2.24`** server drivers with conditional `NeedsDriverUpdate` checks.
+- **Legacy `usbipd-win` Anti-Hang Migration Fix & Packaging Cleanup**: Added `PrepareLegacyServicesForUninstall(5000)`, `IsLegacyUsbipdMonitorPresent()`, regression tests, and updated `client/Publish-Release.ps1` (`433/433` client, `354/354` server, `11/11` Linux unit tests).
 - **Linux Gadget BusID Support**: Added `usbip-vudc.<n>` support to `InputValidator.BusIdRegex` with 5 regression unit tests.
 - **Obsidian UX, 15-Language Quick Switcher & Diagnostics**: Modernized UI styling, instant `English ↔ System` language toggle across 15 locales, and 1-click Zero-Leak diagnostic export.
 - **Linux Uninstaller & Cross-Platform Portability**: Added DualSense udev rule and `snakeusbip-mcp.py` cleanup to `scripts/uninstall-server-linux.sh` and `server/scripts/uninstall-server-linux.sh`, converted `docker/Dockerfile` and `docker/entrypoint.sh` to LF, and added explicit `encoding="utf-8"` in `server/tests/test_control_suite.py`.
