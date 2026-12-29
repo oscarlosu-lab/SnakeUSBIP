@@ -91,89 +91,12 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 
 ## 🆕 Novedades en v2.0.0
 
-- 🔍 **Detección Universal de 6 Capas (Nombre, `Rev` y Clase USB-IF)**: Resolución independiente del idioma de Windows mediante SetupAPI (`FriendlyName`, drivers `oem*.inf`, `iProduct` con fallback `&MI_xx`), registro Joystick OEM, base offline `usb.ids` + `usb.ids.extra` empaquetada en el servidor y códigos USB-IF `CompatibleIds` (`275/275` tests de servidor).
-- 💡 **Iconos y `Rev` Precisos**: Extracción de `REV_xxxx` desde `HardwareIds`, corrección de controladoras RGB/LED para que no salgan como mandos, y detección exacta de teclados, micrófonos, cámaras y pantallas.
+- 🔐 **Emparejamiento Seguro TLS Mutuo 1.3 / 1.2 (`#48`)**: Emparejamiento por servidor sobre TCP `3243` en Windows, Linux y Android, con pinning SHA-256, revocación/olvido instantáneo y 15 idiomas.
+- 🪟 **Cliente y Servidor Windows 100% Nativos**: Sin `usbipd-win` ni otro software de terceros en espacio de usuario; solo los drivers de kernel firmados sin modificar.
+- 💾 **Almacenamiento USB Más Fiable en Android** y filtro opcional de permiso USB persistente (FTDI, Xilinx, ASIX y clases comunes).
+- 🎨 **Interfaz Renovada**: Cambio `Inglés ↔ Sistema` (15 idiomas) y diagnóstico Zero-Leak en 1 clic.
 
-## 🆕 Novedades en v1.6.0
-
-- 👥 **Multiusuario y Equipos Compartidos**: Apodos en servidor, modo estricto *Solo compartidos*, seguimiento de ocupante con ventana `CLAIM` de 15 s y flujo de solicitud de liberación en los 15 idiomas.
-- 🔌 **Puerto TCP USB/IP Personalizado**: Corregida la propagación de puerto en `VhciNativeClient` y soporte configurable en Cliente/Servidor Windows y CLI Linux.
-- 🛡️ **Endurecimiento TLS, macOS y Android**: Keep-alive (`20/5/3`), `AllowRenegotiation = false` y timeout TLS de 10 s; binario universal macOS (`arm64` + `x86_64`) con cuotas URB y cola acotada; Android `EAGAIN`, backpressure, `ReplyWriteQueue` y botón compacto *Desconectar* en `ServerTab`.
-- 🐧 **Correcciones de Servidores y Linux**: Eliminadas entradas de servidores obsoletas, endurecida la enumeración USB en Linux y metadato Avahi `platform=linux`.
-
-## 🆕 Novedades en v1.5.1
-
-- 🛡️ **Guarda de Protocolo Cero-Alloc y Framing TCP Fragmentado**: Validación estricta de límites URB/payload (`UsbipWireGuard`), buffering de streams TCP fragmentados (`readFully` / `FragmentedStreamBuffer`) y acotación de `bInterval` High-Speed en Windows, macOS y Android.
-- 🍎 **Paquete `.app` de macOS, LaunchAgent y Protección `EP0`**: Empaquetado de `SnakeUSBIP Server.app` con firma/notarización condicional Developer ID, LaunchAgent de usuario, reintento `EINTR` y `EndpointPauseCoordinator` protegiendo transferencias de control `EP0`.
-- 🖥️ **Autoarranque y Notificaciones en Bandeja (15 Idiomas)**: Añadidos interruptores de **Iniciar con Windows** y **Notificaciones de escritorio** en la bandeja del sistema, traducidos a los 15 idiomas.
-
-## 🆕 Novedades en v1.5.0
-
-- 🩺 **Huella Hardware Anónima (Android y macOS)**: `AndroidDiagnosticsExporter` y `DiagnosticsExporter` de macOS ahora incluyen `hardware_fingerprint.json` en los paquetes de diagnóstico sin exponer IPs, hostnames, rutas ni números de serie.
-- 🐧 **Empaquetado Linux Client en Releases**: El pipeline de release ahora compila y publica los paquetes `.tar.gz` y `.deb` de `SnakeUSBIP.Linux` junto al servidor Linux.
-- 🔄 **Actualización de Dependencias y Toolchain**: Actualizados `Microsoft.Extensions.*` y `System.Management` a `10.0.16`, Gradle Wrapper a `9.9.4` y `gradle/actions/setup-gradle` v6.
-
-## 🆕 Novedades en v1.4.9
-
-- 🌐 **Interfaz en 15 Idiomas y Soporte RTL**: Autodetección del idioma del sistema con botón rápido **Inglés ↔ Sistema** en español, inglés, chino simplificado, japonés, coreano, alemán, francés, portugués, hindi, árabe (RTL con orden correcto de corchetes), ruso, italiano, indonesio, turco y polaco.
-- 🔄 **Favoritos y Reconexión por `VID:PID`**: Los favoritos y la reconexión automática remapean el `BusID` remoto cuando cambia en Android o hubs USB (`Coincidir por VID:PID` en el menú contextual).
-- 🏷️ **Mejor Identificación USB (`usb.ids.extra` + Fallback por Descriptores)**: Base extendida de IDs USB y respaldo con las cadenas del propio descriptor si el `VID:PID` no figura en `usb.ids`.
-- 🛡️ **Compatibilidad .NET 9 y Android**: Alineación de paquetes `.NET 9` (`Microsoft.Extensions.* 10.0.5`, `System.Management 9.0.0`), cumplimiento lint Android (`RECEIVER_NOT_EXPORTED`) y web/guía de láser e impresión 3D rediseñada.
-
-## 🆕 Novedades en v1.4.8
-
-- 🔌 **Destinos CLI más inteligentes para Moonlight / Sunshine / Apollo (`CliTargetResolver`)**: `--connect` / `--attach` aceptan ahora IP, **hostname / mDNS** (`usbip-host.local`), nombre de servidor guardado o **dirección MAC** (resuelta por la tabla ARP local), y BusID **o `VID:PID`** (`045e:02fe`), resolviendo automáticamente el BusID remoto activo. `--disconnect-all` desconecta todo para comandos *Undo* limpios al cerrar el stream.
-- 🖱️ **Corrección de desconexión con clic derecho (`ConnectedDeviceMatcher`)**: La lista principal empareja correctamente los puertos conectados al desconectar desde el menú contextual.
-- 🐧 **Mantenimiento del servidor Linux (`snakeusbip-ctl update`)**: Nuevo actualizador en un comando; el instalador ya no hace actualizaciones parciales en Arch/Manjaro (`pacman -Syu`), la unidad systemd se recupera limpiamente al reiniciar y los Steam Controller / dongles Valve (`28de`) se liberan de `hid-steam` antes del bind.
-- 🍎 **Robustez del transporte `IOUSBHost` en macOS**: `TCP_NODELAY` en los sockets USB/IP para menor latencia de entrada, guarda de excepciones Objective-C (`MacObjCGuard`) para que una excepción de IOKit no tumbe el daemon, y gestión de inactividad basada en keepalive que libera el hardware capturado cuando el cliente desaparece de verdad.
-- 🩺 **Diagnóstico HID / UVC visible (`ServerTab`, `UsbDeviceDiagnostics`)**: Cada dispositivo muestra el estado del permiso USB Host, `VID:PID`, el desglose de clases de interfaz y las limitaciones sin root en lenguaje claro, con un botón **Copiar diagnóstico** para reportar fallos.
-- 📶 **TCP keepAlive en los sockets USB/IP**: Los clientes Wi-Fi caídos se detectan y sus dispositivos se liberan en lugar de quedarse capturados.
-- 🔥 **Guía para grabadoras láser e impresoras 3D**: Nuevo tutorial LightBurn / GRBL / OctoPrint (`docs/laser-3d-printing.html`, EN/ES) y manifiesto de empaquetado para Scoop.
-- 🔒 **Seguridad y CI**: Resueltos avisos de CodeQL / Scorecard y corregidos los jobs de CI de Swift macOS y Android JDK 21.
-
-## 🆕 Novedades en v1.4.7
-
-- ⚡ **Motor Nativo `usbfs` sin Root para Isochronous y `CLEAR_HALT` (Android)**: Streaming isócrono real (Audio USB / UVC) y `USBDEVFS_CLEAR_HALT` sin root (4 ABIs + alineación 16 KB), resiliencia `DisconnectOnDeviceGone` y *fallback* automático en Java.
-- 🧠 **Dispositivos Recordados, Filtro de Hubs y Endurecimiento de Protocolo (Android)**: Persiste preferencias `VID:PID:serial`, filtra hubs USB puros, rechaza `seqNum` duplicados / framing ISO inválido y evita recrear `MainActivity` (`singleTask` + `configChanges`).
-- 🩺 **Exportación de Logs de Diagnóstico en 1 Clic (v1.4.5+)**: Botón **`🩺 Exportar log`** / `export-logs` unificado en Cliente y Servidor Windows, macOS, Android y CLI Linux.
-
-## 🆕 Novedades en v1.4.4
-
-- ⚡ **Arranque Instantáneo (`asInvoker`) y Elevación Bajo Demanda en Servidor**: El Servidor Windows abre al instante como usuario estándar y solo eleva permisos cuando hace falta (`usbipd`, lote único `netsh -f` o MSI), con badge interactivo `USUARIO`/`ADMIN`.
-- ⌨️ **Fix Automático Logitech Unifying / K400 (`LogitechUnifyingQuirk`)**: Saca automáticamente a los receptores Logitech Unifying (`046d:c52b`, `046d:c532`) del modo Linux `hid-logitech-dj` al modo HID estándar de Windows tras conectar o reconectar (acotado al bus VHCI).
-- 🎮 **Nombres OEM de Simuladores y Detección del Driver Portable**: Resuelve nombres reales de volantes/pedales/HOTAS desde el registro Joystick OEM, añade iconos SimRacing/Flight-Sim y comprueba `HKLM\SOFTWARE\usbipd-win\Devices`.
-- 🙏 **Créditos**: Gracias al **[post en r/UsbAnywhere sobre el K400](https://www.reddit.com/r/UsbAnywhere/comments/1y9ctvj/fix_for_logitech_k400_connecting_but_not_working/)** y a **[@drowhunter](https://github.com/drowhunter)**!
-
-## 🆕 Novedades en v1.4.2
-
-- 🌐 **Localización EN/ES Completa (`#27`)**: Corregida la clave duplicada `btn_pair`, localizados `PairServerDialog` y los logs en tiempo de ejecución, y añadidos `[CustomMessages]` a los instaladores Windows de Cliente y Servidor.
-- 🔍 **Escaneo de Subred CIDR Real (`#28`)**: Usa la máscara real `IPv4Mask` (`/22`, `/23`, `/25`, etc.) para enumerar hosts y probes UDP al broadcast real en lugar de asumir `/24`.
-- 🏷️ **Versión Dinámica Unificada**: Muestra la versión real del ensamblado en Cliente, Servidor, macOS y Android.
-
-## 🆕 Novedades en v1.4.0
-- 🔐 **Emparejamiento 6 dígitos / `UA2:` y Túnel TLS 1.3 con Certificate Pinning** - UI y CLI unificados (`PairServerDialog`, `WanMeshCard`, `snakeusbip-ctl pair`), `BindAddress` y puente TLS automático.
-- 🎬 **Handoff Multi-Streaming y Aislamiento Multi-Sesión** - Soporte para **Sunshine, Apollo, Vibeshine, Vibepollo, Parsec y Steam Remote Play**, modos por dispositivo y propiedad de sesión WTS.
-- 🧩 **API REST Local, Servidor MCP y macOS `IOUSBHost`** - API loopback (`127.0.0.1:13241`), `snakeusbip-mcp.py`, `SnakeUSBIP.Server.Mac` con `IOUSBHost` + micro `AVAudioEngine`, Smart Favorites `[Rev:XXXX]` y dual-ABI `0.9.8.2`.
-
-## 🆕 Novedades en v1.3.0
-
-- 📌 **Persistencia en Kernel al Arrancar y Control de Reintentos (`VhciNativeClient.cs`)** - Persiste dispositivos USB en `usbip2_ude` entre reinicios de Windows y detén reintentos activos desde el menú contextual.
-- 🏷️ **Números de Serie USB Personalizados y Puertos del Hub Virtual (`KernelConfigService.cs`)** - Asigna un `Serial` persistente por dispositivo y ajusta la capacidad USB 2.0 / USB 3.0 del hub virtual (`30` / `30` por defecto).
-- 🩺 **Paquete de Diagnóstico en 1 Clic (`KernelDiagnosticsService.cs`)** - Exporta un archivo `.zip` con el estado del driver, puertos VHCI importados, configuración del hub y logs.
-- 🔒 **Endurecimiento de Control y Android (`snakeusbip-ctl`, `ControlServer.swift`, `SunshineHandoffServer.kt`)** - Lista blanca `allowed_ips` y token HMAC `control_token` opcionales en TCP `3241`, avisos `uas` en SSDs externos y autenticación opcional por token en webhook Sunshine (`3242`).
-
-## 🆕 Novedades en v1.2.0 (Suite Multiplataforma SnakeUSBIP)
-
-- ⚡ **IOCTL Directo al Kernel VHCI y Eventos Push en Tiempo Real (`VhciNativeClient.cs`)** - Comunicación nativa por `DeviceIoControl` y lectura asíncrona `ReadFile` contra `usbip2_ude` (eliminando subprocesos `usbip.exe`, regex y hashes SHA-256 repetidos, con fallback automático a CLI y ajuste de icono en bandeja Windows 11).
-- ⌨️ **Atajo Global (`Ctrl+Alt+D`) y Control CLI Headless** - Libera al instante todos los USB remotos desde el atajo configurable, el menú de bandeja `Desconectar todo` o la línea de comandos (`--disconnect-all`, `--disconnect <puerto>`, `--quit`).
-- 🐧 **Modo Cliente Universal para Linux (`snakeusbip-ctl` v1.2.0)** - Soporte completo como cliente en Linux (SteamOS, Bazzite, Ubuntu, Debian, Mint, Arch, Fedora) mediante `vhci_hcd` con **On-Demand Dynamic Binding (`TCP 3241` `LIST`/`BIND`/`UNBIND`)** automático (`scan`, `remote`, `connect`, `disconnect`, `ports` + opciones `[9]` / `[0]` en el Dashboard interactivo).
-- ⌨️ **Fix de Enumeración HID, Cadenas String e Intervalo en Android (`UrbSession.kt`)** - Deducción exacta de velocidad (`USB_SPEED_LOW`/`FULL`/`HIGH`), limpieza de `URB_SHORT_NOT_OK`, respaldo `rawDescriptors` (`0x01`/`0x02`/`0x03`/`0x21`), saneado de `bInterval == 0`, síntesis `0x22` HID y tolerancia ante stalls de `SET_IDLE`/`SET_PROTOCOL` para clientes Windows UDE.
-- 📺 **Navegación D-Pad y Gamepad en Android TV / Nvidia Shield (`TvFocus.kt`)** - Control completo con mando a distancia o gamepad en todas las pestañas, interruptores y tarjetas de dispositivos.
-- 🎮 **Desautorización de Interfaces de Audio DualSense y Diagnóstico `dwc_otg`** - Regla `udev` por clase (`ENV{DEVTYPE}=="usb_interface", ATTRS{idVendor}=="054c", ATTR{bInterfaceClass}=="01", ATTR{authorized}="0"`) compatible con todas las revisiones de firmware de DualSense (`0ce6`/`0df2`).
-- ⚡ **Auto-Instalador SSH y Plug & Play en 1-Click** - Convierte cualquier Raspberry Pi, Debian o Ubuntu en un servidor USB/IP con exportación dinámica bajo demanda.
-- 🏎️ **Selector Interactivo de Modos de Rendimiento (`⚡ Modo: Zero-Copy` / `🏎️ Modo: Low-Latency`)** - Alterna en vivo desde la barra de estado entre `zero-copy` y `low-latency` (callbacks WSK en kernel).
-- 🛡️ **Drivers Certificados WHQL** - Controladores oficiales firmados por Microsoft para Windows 10/11 x64 compatibles con Aislamiento de Núcleo (Core Isolation / HVCI).
-- 📦 **Modo Portable e Instalador Híbrido** - Las versiones ZIP guardan la configuración localmente; el instalador Inno Setup usa `%AppData%\SnakeUSBIP` e inicia silenciosamente en bandeja (`--minimized`).
+> 📜 Historial completo de versiones anteriores: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
