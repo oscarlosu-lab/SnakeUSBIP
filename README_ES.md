@@ -169,8 +169,8 @@ git clone --recursive https://github.com/oscarlosu-lab/SnakeUSBIP.git && cd Snak
 Conecta periféricos USB remotos desde cualquier servidor SnakeUSBIP (Android, Raspberry Pi, Linux, Windows, macOS) directamente en un **cliente Linux** mediante `snakeusbip-ctl` (compatible con On-Demand Dynamic Binding `TCP 3241` + `vhci_hcd`):
 ```bash
 sudo snakeusbip-ctl scan                  # Descubrir servidores SnakeUSBIP en LAN y Tailscale/VPN
-sudo snakeusbip-ctl remote 192.168.1.50   # Listar dispositivos USB remotos (exportados + On-Demand)
-sudo snakeusbip-ctl connect 192.168.1.50 1-1.4   # Vincular dinámicamente y conectar el USB remoto
+sudo snakeusbip-ctl remote 192.0.2.50   # Listar dispositivos USB remotos (exportados + On-Demand)
+sudo snakeusbip-ctl connect 192.0.2.50 1-1.4   # Vincular dinámicamente y conectar el USB remoto
 sudo snakeusbip-ctl ports                 # Ver puertos USB virtuales conectados localmente
 sudo snakeusbip-ctl disconnect all        # Desconectar y devolver el periférico al host remoto
 ```

@@ -177,8 +177,8 @@ git clone --recursive https://github.com/oscarlosu-lab/SnakeUSBIP.git && cd Snak
 Connect remote USB devices from any SnakeUSBIP server (Android, Raspberry Pi, Linux, Windows, macOS) directly to a **Linux client** using `snakeusbip-ctl` (with full On-Demand Dynamic Binding `TCP 3241` + `vhci_hcd` support):
 ```bash
 sudo snakeusbip-ctl scan                  # Discover SnakeUSBIP servers on LAN & Tailscale/VPN
-sudo snakeusbip-ctl remote 192.168.1.50   # List exported + On-Demand USB devices on a remote server
-sudo snakeusbip-ctl connect 192.168.1.50 1-1.4   # Dynamically bind & attach a remote USB device
+sudo snakeusbip-ctl remote 192.0.2.50   # List exported + On-Demand USB devices on a remote server
+sudo snakeusbip-ctl connect 192.0.2.50 1-1.4   # Dynamically bind & attach a remote USB device
 sudo snakeusbip-ctl ports                 # List currently attached virtual USB client ports
 sudo snakeusbip-ctl disconnect all        # Detach client port(s) & release back to remote host
 ```

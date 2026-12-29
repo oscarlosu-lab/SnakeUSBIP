@@ -960,7 +960,7 @@ fun WanMeshCard() {
         WanPairingToken.PairingData(
             host = host,
             port = 3240,
-            serverName = "USBAnywhere-Android",
+            serverName = "SnakeUSBIP-Android",
             isTlsEnabled = true,
             tlsPort = 3243,
             pairingCode = pairingCode,

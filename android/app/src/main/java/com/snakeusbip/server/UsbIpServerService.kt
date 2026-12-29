@@ -27,12 +27,15 @@ import com.snakeusbip.security.TlsSocketFactoryHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.Inet4Address
@@ -58,6 +61,7 @@ class UsbIpServerService : Service() {
 
         const val ACTION_START = "com.snakeusbip.server.START"
         const val ACTION_STOP  = "com.snakeusbip.server.STOP"
+        const val ACTION_RESTART = "com.snakeusbip.server.RESTART"
         const val ACTION_DISCONNECT_CLIENTS = "com.snakeusbip.server.DISCONNECT_CLIENTS"
         const val ACTION_DISCONNECT_PIN = "com.snakeusbip.server.DISCONNECT_PIN"
         const val EXTRA_PIN = "extra_pin"
@@ -89,6 +93,17 @@ class UsbIpServerService : Service() {
                 action = ACTION_STOP
             }
             context.startService(intent)
+        }
+
+        fun restartService(context: Context) {
+            val intent = Intent(context, UsbIpServerService::class.java).apply {
+                action = ACTION_RESTART
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.startForegroundService(intent)
+            } else {
+                context.startService(intent)
+            }
         }
 
         fun disconnectAllClients(context: Context) {
@@ -124,6 +139,7 @@ class UsbIpServerService : Service() {
     private var registrationListener: NsdManager.RegistrationListener? = null
 
     private val serviceScope = CoroutineScope(Dispatchers.IO)
+    private val lifecycleMutex = Mutex()
 
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
@@ -166,10 +182,24 @@ class UsbIpServerService : Service() {
                 }
                 return START_STICKY
             }
+            ACTION_RESTART -> {
+                startForegroundNotification()
+                acquireLocks()
+                serviceScope.launch(Dispatchers.IO) {
+                    lifecycleMutex.withLock {
+                        stopServerSuspended(releaseWakeAndNotif = false)
+                        startServer()
+                    }
+                }
+            }
             ACTION_START, null -> {
                 startForegroundNotification()
                 acquireLocks()
-                startServer()
+                serviceScope.launch(Dispatchers.IO) {
+                    lifecycleMutex.withLock {
+                        startServer()
+                    }
+                }
             }
         }
         return START_STICKY
@@ -234,12 +264,12 @@ class UsbIpServerService : Service() {
     private fun acquireLocks() {
         try {
             val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
-            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "USBAnywhere::ServerWakeLock").apply {
+            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SnakeUSBIP::ServerWakeLock").apply {
                 acquire(12 * 60 * 60 * 1000L) // 12 hours timeout
             }
 
             val wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-            wifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "USBAnywhere::ServerWifiLock").apply {
+            wifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "SnakeUSBIP::ServerWifiLock").apply {
                 acquire()
             }
         } catch (e: Exception) {
@@ -395,7 +425,7 @@ class UsbIpServerService : Service() {
     private fun registerNsdService(port: Int) {
         try {
             nsdManager = getSystemService(Context.NSD_SERVICE) as? NsdManager
-            val rawName = "USBAnywhere-${Build.MODEL.replace(" ", "-")}"
+            val rawName = "SnakeUSBIP-${Build.MODEL.replace(" ", "-")}"
             val serviceInfo = NsdServiceInfo().apply {
                 serviceName = rawName
                 serviceType = NSD_SERVICE_TYPE
@@ -662,6 +692,41 @@ class UsbIpServerService : Service() {
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             nm?.cancel(NOTIFICATION_ID)
         } catch (_: Exception) {}
+    }
+
+    private suspend fun stopServerSuspended(releaseWakeAndNotif: Boolean = true) {
+        unregisterNsdService()
+        stopUdpResponder()
+        val oldTcpJob = tcpControlJob
+        tcpControlJob = null
+        try { tcpControlSocket?.close() } catch (_: Exception) {}
+        tcpControlSocket = null
+        try { secureTlsServer?.close() } catch (_: Exception) {}
+        secureTlsServer = null
+        val oldAcceptJob = acceptJob
+        acceptJob = null
+        val oldStatsJob = statsJob
+        statsJob = null
+        for (w in activeWorkers) {
+            try { w.close() } catch (_: Exception) {}
+        }
+        activeWorkers.clear()
+        sessionRegistry.clearAll()
+        try { serverSocket?.close() } catch (_: Exception) {}
+        serverSocket = null
+        try { oldTcpJob?.cancelAndJoin() } catch (_: Exception) {}
+        try { oldAcceptJob?.cancelAndJoin() } catch (_: Exception) {}
+        try { oldStatsJob?.cancelAndJoin() } catch (_: Exception) {}
+        if (releaseWakeAndNotif) {
+            releaseLocks()
+            removeForegroundNotification()
+        }
+        _serverStats.value = ServerRuntimeStats(
+            isRunning = false,
+            listeningIp = "0.0.0.0",
+            activeClientsCount = 0
+        )
+        Log.i(TAG, "SnakeUSBIP USB/IP Server stopped")
     }
 
     private fun stopServer() {
