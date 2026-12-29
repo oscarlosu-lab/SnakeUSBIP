@@ -308,6 +308,16 @@ See [docs/RASPBERRY_PI_SERVER_EN.md](docs/RASPBERRY_PI_SERVER_EN.md) for complet
 
 ---
 
+## ❓ FAQ
+
+- **When should I use `Low-Latency (WSK)` vs `Zero-Copy`?**
+  - Use **`Low-Latency (WSK)`** for interactive HID/gaming devices (controllers, racing wheels, VR trackers, mice/keyboards, DualSense haptics) where minimal latency matters most.
+  - Use **`Zero-Copy`** for throughput-heavy or buffered peripherals (mass storage, webcams/alignment cameras, 3D printers / Klipper) to reduce CPU overhead.
+- **Why do I get ghost inputs with HOTAS (e.g., Logitech X56) on Raspberry Pi 4 or Zero 2 W?**
+  - Older Pi boards share a single xHCI USB host controller across ports, which can saturate or cause ghost inputs under heavy simultaneous polling. **Raspberry Pi 5** (with independent xHCI controllers via RP1) avoids this issue. For Pi 4, connect via an external powered USB 3.0 hub and reduce polling/concurrent load.
+
+---
+
 ## 📚 Documentation & Technical Manuals
 
 | Guide | Description | Language |
@@ -368,6 +378,7 @@ If SnakeUSBIP helped your sim rig, cloud gaming, or 3D printing setup, consider 
 | Project | Author | Contribution |
 |---------|--------|--------------|
 | [usbip-win2](https://github.com/vadimgrn/usbip-win2) | **Vadim Grn** | Untouched Microsoft WHQL-signed USB/IP UDE kernel drivers (`usbip2_ude` / `usbip2_filter`). |
+| **Community & Testers** | **[@drowhunter](https://github.com/drowhunter)**, **[@Syntax-Read3r](https://github.com/Syntax-Read3r)**, **[@DaydreamerPP](https://github.com/DaydreamerPP)**, **[@drxenonbloom](https://github.com/drxenonbloom)**, **[@zer0ish](https://github.com/zer0ish)**, **[@50P15](https://github.com/50P15)**, **[@C-Losch](https://github.com/C-Losch)**, **@MaestroLiendre**, **r/UsbAnywhere** | mTLS secure pairing inspiration (`#48`), Android persistent USB `device_filter.xml` inspiration, multi-user teams & custom ports (`#44`/`#45`), VID:PID favorites (`#41`), OEM controller naming, PR improvements, and real-hardware validation. |
 | [OctoWrt](https://github.com/ihrapsa/OctoWrt) | **ihrapsa** | Original OpenWrt guide for CrealityBox. Inspiration for embedded device support. |
 | [OctoWrt Fork](https://github.com/shivajiva101/OctoWrt) | **ShivaJiva** | Active OctoWrt maintenance. Updated releases for CrealityBox. |
 | [USB/IP](https://www.kernel.org/doc/html/latest/usb/usbip_protocol.html) | **Linux Kernel** | Original USB/IP protocol |

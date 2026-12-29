@@ -12,6 +12,7 @@
 - **Linux Gadget BusID Support**: Added `usbip-vudc.<n>` support to `InputValidator.BusIdRegex` with 5 regression unit tests.
 - **Obsidian UX, 15-Language Quick Switcher & Diagnostics**: Modernized UI styling, instant `English ↔ System` language toggle across 15 locales, and 1-click Zero-Leak diagnostic export.
 - **Linux Uninstaller & Cross-Platform Portability**: Added DualSense udev rule and `snakeusbip-mcp.py` cleanup to `scripts/uninstall-server-linux.sh` and `server/scripts/uninstall-server-linux.sh`, converted `docker/Dockerfile` and `docker/entrypoint.sh` to LF, and added explicit `encoding="utf-8"` in `server/tests/test_control_suite.py`.
+- **Community Credits**: Thanks to **[@Syntax-Read3r](https://github.com/Syntax-Read3r)** for inspiring mutual TLS secure pairing (`#48`), **[@DaydreamerPP](https://github.com/DaydreamerPP)** (`DaydreamerPP/USBAnywhere-Android@bf9f0a8c`) for inspiring the Android persistent USB `device_filter.xml` filter, **[@drxenonbloom](https://github.com/drxenonbloom)** (`#44`, `#45`), and **[@zer0ish](https://github.com/zer0ish)** (`#41`).
 
 ## [1.6.1] - 2026-12-26
 
