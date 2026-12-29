@@ -40,6 +40,7 @@
     <Compile Include="..\..\..\client\src\SnakeUSBIP\Services\NetworkScanner.cs" Link="Shared\Services\NetworkScanner.cs" />
     <Compile Include="..\..\..\client\src\SnakeUSBIP\Services\UsbIdsService.cs" Link="Shared\Services\UsbIdsService.cs" />
     <Compile Include="..\..\..\client\src\SnakeUSBIP\Services\PairingClientService.cs" Link="Shared\Services\PairingClientService.cs" />
+    <Compile Include="..\..\..\client\src\SnakeUSBIP\Services\SecureClientIdentity.cs" Link="Shared\Services\SecureClientIdentity.cs" />
     <Compile Include="..\..\..\client\src\SnakeUSBIP\Services\TlsTunnelBridge.cs" Link="Shared\Services\TlsTunnelBridge.cs" />
   </ItemGroup>
 
