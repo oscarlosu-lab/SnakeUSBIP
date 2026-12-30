@@ -285,6 +285,27 @@ Si SnakeUSBIP te ha servido para tu simulador, streaming o taller maker sin cabl
 
 ---
 
+
+## 📸 Capturas Reales (v2.0.0)
+
+| Cliente Windows (Oscuro) | Cliente Windows (Claro) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 Windows Dark](docs/assets/captures/capture_01_mainwindow_dark.png) | ![SnakeUSBIP v2.0.0 Windows Light](docs/assets/captures/capture_04_mainwindow_light.png) |
+
+| Emparejamiento mTLS 1.3 (Puerto 3243) | Cliente/Servidor Linux (Avalonia GUI) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 mTLS Pairing](docs/assets/captures/capture_05_mtls_pairing.png) | ![SnakeUSBIP v2.0.0 Linux GUI](docs/assets/captures/capture_06_linux_gui.png) |
+
+| Servidor Windows (Oscuro) | Servidor Windows (Claro) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 Server Dark](docs/assets/captures/capture_07_server_dark.png) | ![SnakeUSBIP v2.0.0 Server Light](docs/assets/captures/capture_07_server_light.png) |
+
+| Asistente SSH Linux / Raspberry Pi | Red VPN (Tailscale / ZeroTier) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 SSH Setup](docs/assets/captures/capture_02_ssh_dialog.png) | ![SnakeUSBIP v2.0.0 VPN Peers](docs/assets/captures/capture_03_vpn_dialog.png) |
+
+> **Novedades clave en v2.0.0**: Paridad 100 % con USBAnywhere v4.0.0 — emparejamiento mTLS 1.3/1.2, interfaz gráfica unificada para Linux (Avalonia), drivers nativos WHQL `usbip2_ude` y VBoxUSB 7.2.24, 15 idiomas y diagnóstico en 1 clic sin fugas.
+
 ## 🙏 Créditos
 
 | Proyecto | Autor | Contribución |

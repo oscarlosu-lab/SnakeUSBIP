@@ -44,7 +44,7 @@ snakeusbip-ctl update --check
 sudo snakeusbip-ctl update
 ```
 
-### Paso 2 — Conectar desde el Cliente Windows (`v1.4.7+`)
+### Paso 2 — Conectar desde el Cliente Windows (`v2.0.0+`)
 1. Abre **SnakeUSBIP** (`SnakeUSBIP.exe`) en tu PC Windows.
 2. Pulsa **`🔍 Escanear`** (o introduce la IP de tu Raspberry Pi, ej. `198.51.100.50`, o tu IP de Tailscale).
 3. Haz doble clic en el **puerto serie del láser** (`CH340` / `CP2102` / `FTDI`) y en la **cámara UVC cenital**.

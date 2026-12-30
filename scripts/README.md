@@ -27,7 +27,7 @@ Interactive Terminal User Interface (TUI) dashboard and CLI management tool with
 - **DualSense SBC Fix**: `sudo snakeusbip-ctl fix-dualsense enable|disable|status`
 - **1-Click Server Update**: `snakeusbip-ctl update --check`, `sudo snakeusbip-ctl update [--force] [-y]` (also available from TUI `[u]`)
 
-### 2. `snakeusbip-mcp.py` — Stdio JSON-RPC 2.0 MCP Server (`v1.4.0`)
+### 2. `snakeusbip-mcp.py` — Stdio JSON-RPC 2.0 MCP Server (`v2.0.0`)
 Pure-stdlib Model Context Protocol server exposing 6 USB/IP management tools (`list_devices`, `status`, `share_device`, `unshare_device`, `connect_device`, `disconnect_port`) with isolated `stdout` so control logs never corrupt JSON-RPC framing.
 
 ### 2. `install-server-mac.sh` — 1-Click macOS Server Installer

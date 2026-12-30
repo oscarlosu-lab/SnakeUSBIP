@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v1.4.6** | [🌍 Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases y Descargas](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Producto Final)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [📖 Manual de Usuario](docs/USAGE_ES.md) | [🌐 Conexión VPN](docs/VPN_INTERNET_ES.md)
+**v2.0.0** | [🌍 Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases y Descargas](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Producto Final)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [📖 Manual de Usuario](docs/USAGE_ES.md) | [🌐 Conexión VPN](docs/VPN_INTERNET_ES.md)
 
 > [!IMPORTANT]
 > **Aviso de Migración — Transición hacia [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere):** `SnakeUSBIP` se está migrando a **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**. `SnakeUSBIP` es el repositorio donde se prueban e integran primero las mejoras antes de su validación final, mientras que **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)** es el producto final recomendado.
@@ -33,7 +33,7 @@ Transforma cualquier dispositivo Linux (o PC Windows) en un Hub USB Virtual de a
 
 ## ⚔️ ¿Por qué cambiar de VirtualHere a SnakeUSBIP?
 
-| Característica | **SnakeUSBIP v1.4.6** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
+| Característica | **SnakeUSBIP v2.0.0** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
 | :--- | :---: | :---: | :---: | :---: |
 | **Precio y Licencia** | **100% Gratis y Código Abierto (GPLv3)** | 49,00 USD / Servidor | ~15–30+ USD / mes SaaS | +159,00 USD |
 | **Dispositivos Simultáneos (Free)** | **♾️ Ilimitados** | ⚠️ Solo 1 dispositivo | ❌ Trial 20 min / 1 Conex. | ❌ Trial limitado |
@@ -83,29 +83,29 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 
 ---
 
-## 🆕 Novedades en v1.4.6
+## 🆕 Novedades en v2.0.0
 
 - 🌐 **Localización EN/ES Completa (`#27`)**: Corregida la clave duplicada `btn_pair`, localizados `PairServerDialog` y los logs en tiempo de ejecución, y añadidos `[CustomMessages]` a los instaladores Windows de Cliente y Servidor.
 - 🔍 **Escaneo de Subred CIDR Real (`#28`)**: Usa la máscara real `IPv4Mask` (`/22`, `/23`, `/25`, etc.) para enumerar hosts y probes UDP al broadcast real en lugar de asumir `/24`.
 - 🏷️ **Versión Dinámica Unificada**: Muestra la versión real del ensamblado en Cliente, Servidor, macOS y Android.
 
-## 🆕 Novedades en v1.4.0
+## 🆕 Novedades en v2.0.0
 - 🔐 **Emparejamiento 6 dígitos / `UA2:` y Túnel TLS 1.3 con Certificate Pinning** - UI y CLI unificados (`PairServerDialog`, `WanMeshCard`, `snakeusbip-ctl pair`), `BindAddress` y puente TLS automático.
 - 🎬 **Handoff Multi-Streaming y Aislamiento Multi-Sesión** - Soporte para **Sunshine, Apollo, Vibeshine, Vibepollo, Parsec y Steam Remote Play**, modos por dispositivo y propiedad de sesión WTS.
 - 🧩 **API REST Local, Servidor MCP y macOS `IOUSBHost`** - API loopback (`127.0.0.1:13241`), `snakeusbip-mcp.py`, `SnakeUSBIP.Server.Mac` con `IOUSBHost` + micro `AVAudioEngine`, Smart Favorites `[Rev:XXXX]` y dual-ABI `0.9.8.2`.
 
-## 🆕 Novedades en v1.3.0
+## 🆕 Novedades en v2.0.0
 
 - 📌 **Persistencia en Kernel al Arrancar y Control de Reintentos (`VhciNativeClient.cs`)** - Persiste dispositivos USB en `usbip2_ude` entre reinicios de Windows y detén reintentos activos desde el menú contextual.
 - 🏷️ **Números de Serie USB Personalizados y Puertos del Hub Virtual (`KernelConfigService.cs`)** - Asigna un `Serial` persistente por dispositivo y ajusta la capacidad USB 2.0 / USB 3.0 del hub virtual (`30` / `30` por defecto).
 - 🩺 **Paquete de Diagnóstico en 1 Clic (`KernelDiagnosticsService.cs`)** - Exporta un archivo `.zip` con el estado del driver, puertos VHCI importados, configuración del hub y logs.
 - 🔒 **Endurecimiento de Control y Android (`snakeusbip-ctl`, `ControlServer.swift`, `SunshineHandoffServer.kt`)** - Lista blanca `allowed_ips` y token HMAC `control_token` opcionales en TCP `3241`, avisos `uas` en SSDs externos y autenticación opcional por token en webhook Sunshine (`3242`).
 
-## 🆕 Novedades en v1.2.0 (Suite Multiplataforma SnakeUSBIP)
+## 🆕 Novedades en v2.0.0 (Suite Multiplataforma SnakeUSBIP)
 
 - ⚡ **IOCTL Directo al Kernel VHCI y Eventos Push en Tiempo Real (`VhciNativeClient.cs`)** - Comunicación nativa por `DeviceIoControl` y lectura asíncrona `ReadFile` contra `usbip2_ude` (eliminando ejecutables CLI de terceros, regex y hashes SHA-256 repetidos, con ajuste de icono en bandeja Windows 11).
 - ⌨️ **Atajo Global (`Ctrl+Alt+D`) y Control CLI Headless** - Libera al instante todos los USB remotos desde el atajo configurable, el menú de bandeja `Desconectar todo` o la línea de comandos (`--disconnect-all`, `--disconnect <puerto>`, `--quit`).
-- 🐧 **Modo Cliente Universal para Linux (`snakeusbip-ctl` v1.2.0)** - Soporte completo como cliente en Linux (SteamOS, Bazzite, Ubuntu, Debian, Mint, Arch, Fedora) mediante `vhci_hcd` con **On-Demand Dynamic Binding (`TCP 3241` `LIST`/`BIND`/`UNBIND`)** automático (`scan`, `remote`, `connect`, `disconnect`, `ports` + opciones `[9]` / `[0]` en el Dashboard interactivo).
+- 🐧 **Modo Cliente Universal para Linux (`snakeusbip-ctl` v2.0.0)** - Soporte completo como cliente en Linux (SteamOS, Bazzite, Ubuntu, Debian, Mint, Arch, Fedora) mediante `vhci_hcd` con **On-Demand Dynamic Binding (`TCP 3241` `LIST`/`BIND`/`UNBIND`)** automático (`scan`, `remote`, `connect`, `disconnect`, `ports` + opciones `[9]` / `[0]` en el Dashboard interactivo).
 - ⌨️ **Fix de Enumeración HID, Cadenas String e Intervalo en Android (`UrbSession.kt`)** - Deducción exacta de velocidad (`USB_SPEED_LOW`/`FULL`/`HIGH`), limpieza de `URB_SHORT_NOT_OK`, respaldo `rawDescriptors` (`0x01`/`0x02`/`0x03`/`0x21`), saneado de `bInterval == 0`, síntesis `0x22` HID y tolerancia ante stalls de `SET_IDLE`/`SET_PROTOCOL` para clientes Windows UDE.
 - 📺 **Navegación D-Pad y Gamepad en Android TV / Nvidia Shield (`TvFocus.kt`)** - Control completo con mando a distancia o gamepad en todas las pestañas, interruptores y tarjetas de dispositivos.
 - 🎮 **Desautorización de Interfaces de Audio DualSense y Diagnóstico `dwc_otg`** - Regla `udev` por clase (`ENV{DEVTYPE}=="usb_interface", ATTRS{idVendor}=="054c", ATTR{bInterfaceClass}=="01", ATTR{authorized}="0"`) compatible con todas las revisiones de firmware de DualSense (`0ce6`/`0df2`).
@@ -134,14 +134,14 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 ## 📦 Instalación
 
 ### Opción 1: Portable (Sin instalación)
-1. Descarga desde [SnakeUSBIP Releases (v1.4.6)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.6):
+1. Descarga desde [SnakeUSBIP Releases (v2.0.0)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.0):
    - **Windows x64 (Cliente + Servidor Portable)**: `SnakeUSBIP_v1.4.6_Portable_win-x64.zip`
 2. Extrae el ZIP en cualquier carpeta
 3. Ejecuta `SnakeUSBIP.exe` como Administrador
 4. ¡Listo!
 
 ### Opción 2: Instalador (x64 Recomendado)
-1. Descarga `SnakeUSBIP_Setup_v1.4.6.exe` (Cliente) o `SnakeUSBIP-Server_Setup_v1.4.6.exe` (Servidor) desde [SnakeUSBIP Releases (v1.4.6)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v1.4.6)
+1. Descarga `SnakeUSBIP_Setup_v1.4.6.exe` (Cliente) o `SnakeUSBIP-Server_Setup_v1.4.6.exe` (Servidor) desde [SnakeUSBIP Releases (v2.0.0)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.0)
 2. Ejecuta el instalador como Administrador
 3. Sigue el asistente de instalación
 
@@ -178,8 +178,8 @@ git clone --recursive https://github.com/oscarlosu-lab/SnakeUSBIP.git && cd Snak
 Conecta periféricos USB remotos desde cualquier servidor SnakeUSBIP (Android, Raspberry Pi, Linux, Windows, macOS) directamente en un **cliente Linux** mediante `snakeusbip-ctl` (compatible con On-Demand Dynamic Binding `TCP 3241` + `vhci_hcd`):
 ```bash
 sudo snakeusbip-ctl scan                  # Descubrir servidores SnakeUSBIP en LAN y Tailscale/VPN
-sudo snakeusbip-ctl remote 192.168.1.50   # Listar dispositivos USB remotos (exportados + On-Demand)
-sudo snakeusbip-ctl connect 192.168.1.50 1-1.4   # Vincular dinámicamente y conectar el USB remoto
+sudo snakeusbip-ctl remote 192.0.2.50   # Listar dispositivos USB remotos (exportados + On-Demand)
+sudo snakeusbip-ctl connect 192.0.2.50 1-1.4   # Vincular dinámicamente y conectar el USB remoto
 sudo snakeusbip-ctl ports                 # Ver puertos USB virtuales conectados localmente
 sudo snakeusbip-ctl disconnect all        # Desconectar y devolver el periférico al host remoto
 ```
@@ -187,7 +187,7 @@ sudo snakeusbip-ctl disconnect all        # Desconectar y devolver el periféric
 ### 🎮 Automatización CLI y Atajo Global (Moonlight / Sunshine / Playnite)
 Conecta o libera automáticamente tus mandos, volantes o auriculares al abrir o cerrar una partida en streaming:
 ```powershell
-SnakeUSBIP.exe --minimized --connect 192.168.1.50 1-1.4   # Conectar minimizado en bandeja
+SnakeUSBIP.exe --minimized --connect 192.0.2.50 1-1.4   # Conectar minimizado en bandeja
 SnakeUSBIP.exe --disconnect-all                           # Desconectar todos los puertos al instante
 SnakeUSBIP.exe --disconnect 1                             # Liberar puerto VHCI específico
 SnakeUSBIP.exe --quit                                     # Liberación limpia y cierre de la instancia activa

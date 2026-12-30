@@ -44,7 +44,7 @@ snakeusbip-ctl update --check
 sudo snakeusbip-ctl update
 ```
 
-### Step 2 — Connect From Windows Client (`v1.4.7+`)
+### Step 2 — Connect From Windows Client (`v2.0.0+`)
 1. Open **SnakeUSBIP** (`SnakeUSBIP.exe`) on your Windows PC.
 2. Click **`🔍 Scan`** (or enter your Raspberry Pi IP, e.g. `198.51.100.50`, or Tailscale IP).
 3. Double-click your **Laser Serial Port** (`CH340` / `CP2102` / `FTDI`) and your **Overhead UVC Camera**.

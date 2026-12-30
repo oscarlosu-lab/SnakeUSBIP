@@ -1,4 +1,4 @@
-# 📖 SnakeUSBIP v1.4.9 User Manual
+# 📖 SnakeUSBIP v2.0.0 User Manual
 
 🌐 **Language / Idioma:** **English** | [Español](USAGE_ES.md)
 
@@ -149,16 +149,16 @@ SnakeUSBIP client connects transparently to any USB/IP host server:
 | ❌ Disconnect | Releases the connected USB device |
 | ⭐ Add to Favorites | Saves the device for quick reconnection (with `[Rev:XXXX]` hardware revision disambiguation) |
 | ❌ Remove from Favorites | Removes the device from the favorites list |
-| 🔍 Match by VID:PID | Enables automatic BusID remapping by hardware `VID:PID` when Android/hub ports change (`v1.4.9`, enabled by default) |
-| 🎬 Attach Mode | Choose `always`, `only-during-stream` (auto-attach during active streaming), or `manual` (`v1.4.0`) |
+| 🔍 Match by VID:PID | Enables automatic BusID remapping by hardware `VID:PID` when Android/hub ports change (`v2.0.0`, enabled by default) |
+| 🎬 Attach Mode | Choose `always`, `only-during-stream` (auto-attach during active streaming), or `manual` (`v2.0.0`) |
 | 🗑️ Remove server | Removes the server from the tree |
 | 📋 Properties | Displays detailed info (`VID:PID`, manufacturer, product, local port) |
 | ✏️ Rename | Assigns a persistent custom friendly name to the device (`VID:PID`) |
-| 🏷️ Set USB Serial... | Assigns a custom USB serial string for stable COM/HID/dongle identity (`v1.3.0`) |
-| 📌 Kernel Persistence (Boot) | Toggles `usbip2_ude` kernel-level persistent attach across Windows reboots (`v1.3.0`) |
-| 🛑 Stop Kernel Retries | Cancels active kernel-level attach retry attempts (`v1.3.0`) |
-| ⚙️ Virtual Hub Ports... | Configures the `usbip2_ude` Virtual Hub USB 2.0 / USB 3.0 port counts (`v1.3.0`) |
-| 🩺 Export Diagnostics... | Generates a `.zip` diagnostics bundle with driver, port, hub, and log state (`v1.3.0`) |
+| 🏷️ Set USB Serial... | Assigns a custom USB serial string for stable COM/HID/dongle identity (`v2.0.0`) |
+| 📌 Kernel Persistence (Boot) | Toggles `usbip2_ude` kernel-level persistent attach across Windows reboots (`v2.0.0`) |
+| 🛑 Stop Kernel Retries | Cancels active kernel-level attach retry attempts (`v2.0.0`) |
+| ⚙️ Virtual Hub Ports... | Configures the `usbip2_ude` Virtual Hub USB 2.0 / USB 3.0 port counts (`v2.0.0`) |
+| 🩺 Export Diagnostics... | Generates a `.zip` diagnostics bundle with driver, port, hub, and log state (`v2.0.0`) |
 
 ## Shortcuts
 
@@ -208,14 +208,14 @@ When closing the application, shutting down Windows (`AutoDetachOnExit: true`), 
 - **Uninstall**: Detaches active USB/IP devices first, removes the virtual UDE node, and safely removes DriverStore packages in two stages without disrupting physical USB 3.0 Root Hubs or third-party virtual adapters (such as Parsec).
 - **Temporary driver** (checkbox, off by default): installs the drivers when SnakeUSBIP starts if none are present (`FALTANTE`) and, on exit, detaches all devices and uninstalls them. Pre-existing DriverStore packages are never removed, and ownership is persisted so a crash recovers on the next run.
 
-## 🛡️ Kernel Boot Persistence, Custom Serials, Hub Ports & Diagnostics (`v1.3.0`)
+## 🛡️ Kernel Boot Persistence, Custom Serials, Hub Ports & Diagnostics (`v2.0.0`)
 
 - **Kernel Boot Persistence**: Save attached USB devices directly in the `usbip2_ude` kernel driver configuration so they automatically re-attach at Windows boot before user login.
 - **Custom USB Serial Numbers**: Assign a custom `Serial` string per remote device (via Properties / Persistent config) to keep COM ports, game controllers, or licenses consistent across reconnections.
 - **Virtual Hub Port Count**: Adjust the virtual USB 2.0 and USB 3.0 port capacity (`30` / `30` by default) from the status bar / kernel configuration dialog.
 - **One-Click Diagnostics Bundle**: Export a `.zip` bundle containing driver status, imported VHCI ports, Virtual Hub configuration, and recent logs for troubleshooting.
 
-## 🔐 Pairing, Pinned TLS 1.3, Streaming Handoff & Automation (`v1.4.0`)
+## 🔐 Pairing, Pinned TLS 1.3, Streaming Handoff & Automation (`v2.0.0`)
 
 - **6-Digit / `UA2:` Zero-Config Pairing & Pinned TLS 1.3 (`TCP 3243`)**: Click **🔐 Pair** (or run `SnakeUSBIP.exe --pair <host> <code>`) to pair with Windows, macOS, Linux, or Android hosts using single-use 6-digit codes or `UA2:` QR tokens. Once paired, `UsbipService` automatically establishes a certificate-pinned TLS 1.2/1.3 loopback bridge over `TCP 3243`.
 - **Multi-Provider Streaming Handoff (`only-during-stream`)**: Detects **Sunshine, Apollo, Vibeshine, Vibepollo, Parsec, and Steam Remote Play** and automatically attaches/detaches favorites configured with `only-during-stream`.
@@ -235,7 +235,7 @@ When closing the application, shutting down Windows (`AutoDetachOnExit: true`), 
 - **[VPN_INTERNET_EN.md](VPN_INTERNET_EN.md)** - Remote connection over Internet (Tailscale / ZeroTier / WireGuard)
 - **[CHANGELOG.md](../CHANGELOG.md)** - Complete version history
 
-## Linux Server Maintenance (`v1.4.9`)
+## Linux Server Maintenance (`v2.0.0`)
 
 - **One-command update**: `sudo snakeusbip-ctl update` checks GitHub for a newer server release, verifies the installer script and applies it after a `[y/N]` confirmation (`--check` only reports; `--force` reinstalls services and rules).
 - **Arch / Manjaro**: The installer no longer performs partial upgrades (`pacman -Sy`); it uses a full upgrade (`pacman -Syu`) so system libraries are never left half-updated.
@@ -249,3 +249,24 @@ For shared offices or lab setups (such as USB license dongles shared across work
 - **Strict Shared-Only mode**: enable **Only expose explicitly shared devices** in the Windows Server **Settings** window, or run `snakeusbip-ctl policy only-shared on` on Linux (`off` to restore on-demand binding). When enabled, remote clients only see explicitly shared devices and on-demand `BIND` requests for unshared ports are rejected.
 - **Server-side nicknames**: right-click a device in the Windows Server list → **Set Nickname...**, or run `snakeusbip-ctl policy nickname <vid:pid:serial|bus:busid|vid:pid> "<Label>"` on Linux (`--clear` to remove). Nicknames are keyed by `VID:PID:Serial` when a real USB serial is available (falling back to `bus:<busid>` / `VID:PID`) and advertised automatically to every client.
 - **Occupant visibility & Request Release**: devices currently attached by another workstation display a lock icon with the holder name and elapsed duration. Right-click → **Request Release** (or click **Connect** and confirm) to queue a release prompt on the holder's client so they can disconnect and hand over the device with one click.
+
+## 📸 Screenshots (v2.0.0)
+
+| Windows Client (Dark) | Windows Client (Light) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 Windows Dark](assets/captures/capture_01_mainwindow_dark.png) | ![SnakeUSBIP v2.0.0 Windows Light](assets/captures/capture_04_mainwindow_light.png) |
+
+| mTLS 1.3 Mutual Pairing (Port 3243) | Linux Desktop GUI (Avalonia) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 mTLS Pairing](assets/captures/capture_05_mtls_pairing.png) | ![SnakeUSBIP v2.0.0 Linux GUI](assets/captures/capture_06_linux_gui.png) |
+
+| Windows Server (Dark) | Windows Server (Light) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 Server Dark](assets/captures/capture_07_server_dark.png) | ![SnakeUSBIP v2.0.0 Server Light](assets/captures/capture_07_server_light.png) |
+
+| SSH Linux / Raspberry Pi Wizard | VPN Peer Discovery (Tailscale / ZeroTier) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 SSH Setup](assets/captures/capture_02_ssh_dialog.png) | ![SnakeUSBIP v2.0.0 VPN Peers](assets/captures/capture_03_vpn_dialog.png) |
+
+> **Key highlights in v2.0.0**: Full feature parity with USBAnywhere v4.0.0 — mutual TLS 1.3/1.2 pairing, unified Linux desktop GUI (Avalonia), native WHQL `usbip2_ude` & VBoxUSB 7.2.24 drivers, 15 languages, and 1-click redacted diagnostics.
+

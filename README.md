@@ -296,6 +296,27 @@ If SnakeUSBIP helped your sim rig, cloud gaming, or 3D printing setup, consider 
 
 ---
 
+
+## 📸 Screenshots (v2.0.0)
+
+| Windows Client (Dark) | Windows Client (Light) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 Windows Dark](docs/assets/captures/capture_01_mainwindow_dark.png) | ![SnakeUSBIP v2.0.0 Windows Light](docs/assets/captures/capture_04_mainwindow_light.png) |
+
+| mTLS 1.3 Mutual Pairing (Port 3243) | Linux Desktop GUI (Avalonia) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 mTLS Pairing](docs/assets/captures/capture_05_mtls_pairing.png) | ![SnakeUSBIP v2.0.0 Linux GUI](docs/assets/captures/capture_06_linux_gui.png) |
+
+| Windows Server (Dark) | Windows Server (Light) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 Server Dark](docs/assets/captures/capture_07_server_dark.png) | ![SnakeUSBIP v2.0.0 Server Light](docs/assets/captures/capture_07_server_light.png) |
+
+| SSH Linux / Raspberry Pi Wizard | VPN Peer Discovery (Tailscale / ZeroTier) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 SSH Setup](docs/assets/captures/capture_02_ssh_dialog.png) | ![SnakeUSBIP v2.0.0 VPN Peers](docs/assets/captures/capture_03_vpn_dialog.png) |
+
+> **Key highlights in v2.0.0**: Full feature parity with USBAnywhere v4.0.0 — mutual TLS 1.3/1.2 pairing, unified Linux desktop GUI (Avalonia), native WHQL `usbip2_ude` & VBoxUSB 7.2.24 drivers, 15 languages, and 1-click redacted diagnostics.
+
 ## 🙏 Credits
 
 | Project | Author | Contribution |

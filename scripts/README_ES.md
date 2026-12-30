@@ -27,7 +27,7 @@ Panel interactivo con interfaz TUI para terminal y herramienta de gestión CLI s
 - **Parche DualSense para SBCs**: `sudo snakeusbip-ctl fix-dualsense enable|disable|status`
 - **Actualización del Servidor en 1 Clic**: `snakeusbip-ctl update --check`, `sudo snakeusbip-ctl update [--force] [-y]` (también disponible en la TUI con `[u]`)
 
-### 2. `snakeusbip-mcp.py` — Servidor MCP JSON-RPC 2.0 por stdio (`v1.4.0`)
+### 2. `snakeusbip-mcp.py` — Servidor MCP JSON-RPC 2.0 por stdio (`v2.0.0`)
 Servidor Model Context Protocol en librería estándar de Python con 6 herramientas (`list_devices`, `status`, `share_device`, `unshare_device`, `connect_device`, `disconnect_port`) y aislamiento estricto de `stdout`.
 
 ### 2. `install-server-mac.sh` — Instalador 1-Click para macOS
