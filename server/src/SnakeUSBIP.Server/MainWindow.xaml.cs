@@ -135,7 +135,10 @@ public partial class MainWindow : Window
         if (forceMinimized)
         {
             WindowState = WindowState.Minimized;
-            Hide();
+            if (_notifyIcon != null)
+            {
+                Hide();
+            }
         }
 
         await CheckDriverAndRefreshAsync(autoInstallDriver);
@@ -232,6 +235,7 @@ public partial class MainWindow : Window
         contextMenu.Items.Add(_trayExitItem);
 
         _notifyIcon.ContextMenuStrip = contextMenu;
+        _notifyIcon.Visible = true;
     }
 
     private void RestoreWindow()
@@ -706,7 +710,17 @@ public partial class MainWindow : Window
     {
         try
         {
-            _tlsTunnelService ??= new TlsTunnelService(SettingsService.Current.TlsPort, 3240);
+            int effectiveUsbipPort = SettingsService.Current.UsbipPort is >= 1024 and <= 65535 ? SettingsService.Current.UsbipPort : 3240;
+            int tlsPort = SettingsService.Current.TlsPort is >= 1024 and <= 65535 ? SettingsService.Current.TlsPort : TlsTunnelService.DefaultTlsPort;
+            string? bindAddr = SettingsService.Current.BindAddress;
+
+            if (_tlsTunnelService != null && !_tlsTunnelService.MatchesConfig(tlsPort, effectiveUsbipPort, bindAddr))
+            {
+                _tlsTunnelService.Dispose();
+                _tlsTunnelService = null;
+            }
+
+            _tlsTunnelService ??= new TlsTunnelService(tlsPort, effectiveUsbipPort, bindAddr);
             if (!_tlsTunnelService.IsRunning)
             {
                 _tlsTunnelService.Start();
