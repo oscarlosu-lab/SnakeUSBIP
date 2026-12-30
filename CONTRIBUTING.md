@@ -1,5 +1,7 @@
 # Contributing to SnakeUSBIP
 
+**🇬🇧 English** | [🇪🇸 Español](CONTRIBUTING_ES.md)
+
 Thank you for helping improve **SnakeUSBIP**!
 
 ## Before You Start

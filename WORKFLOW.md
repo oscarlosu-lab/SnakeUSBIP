@@ -1,3 +1,5 @@
+[🇬🇧 English](WORKFLOW_EN.md) | **🇪🇸 Español**
+
 ﻿# 🛡️ SnakeUSBIP: Workflow de Protección y Hardening del Ecosistema
 
 Este documento detalla la arquitectura de seguridad, hardening de compilación y tuberías de distribución continua a **Coste 0 €** implementadas en el monorepo de **SnakeUSBIP**.
