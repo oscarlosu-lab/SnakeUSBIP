@@ -1,5 +1,10 @@
 # CHANGELOG - SnakeUSBIP
 
+## [Unreleased]
+
+### Fixed
+- **Empty box instead of the diagnostics icon**: the diagnostics and log export buttons on Windows now use an icon that Windows can draw.
+
 ## [2.0.1] - 2026-12-31
 
 ### Added

@@ -139,7 +139,7 @@ SnakeUSBIP client connects transparently to any USB/IP host server:
             │ 🛑 Stop Kernel Retries    │
             ├───────────────────────────┤
             │ ⚙️ Virtual Hub Ports...   │
-            │ 🩺 Export Diagnostics...  │
+            │ 🔧 Export Diagnostics...  │
             └───────────────────────────┘
 ```
 
@@ -158,7 +158,7 @@ SnakeUSBIP client connects transparently to any USB/IP host server:
 | 📌 Kernel Persistence (Boot) | Toggles `usbip2_ude` kernel-level persistent attach across Windows reboots (`v2.0.0`) |
 | 🛑 Stop Kernel Retries | Cancels active kernel-level attach retry attempts (`v2.0.0`) |
 | ⚙️ Virtual Hub Ports... | Configures the `usbip2_ude` Virtual Hub USB 2.0 / USB 3.0 port counts (`v2.0.0`) |
-| 🩺 Export Diagnostics... | Generates a `.zip` diagnostics bundle with driver, port, hub, and log state (`v2.0.0`) |
+| 🔧 Export Diagnostics... | Generates a `.zip` diagnostics bundle with driver, port, hub, and log state (`v2.0.0`) |
 
 ## Shortcuts
 
