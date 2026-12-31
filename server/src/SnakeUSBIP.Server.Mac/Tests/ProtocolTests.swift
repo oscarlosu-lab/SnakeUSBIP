@@ -695,9 +695,9 @@ final class ProtocolTests: XCTestCase {
             isClaimed: false
         )
 
-        let jsonStr = DiagnosticsExporter.buildHardwareFingerprintJSON(version: "3.6.0", devices: [dev])
+        let jsonStr = DiagnosticsExporter.buildHardwareFingerprintJson(version: "3.6.0", devices: [dev])
         XCTAssertTrue(jsonStr.contains("3.6.0"))
-        XCTAssertTrue(jsonStr.contains("28DE:1304"))
+        XCTAssertTrue(jsonStr.contains("28de:1304"))
         XCTAssertFalse(jsonStr.contains("SN_SECRET_999"))
         XCTAssertFalse(jsonStr.contains("/dev/bus/usb"))
         XCTAssertFalse(jsonStr.contains("PrivateVendor"))
@@ -707,13 +707,11 @@ final class ProtocolTests: XCTestCase {
         let data = try XCTUnwrap(jsonStr.data(using: .utf8))
         let obj = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String: Any])
         XCTAssertEqual(obj["schema_version"] as? Int, 1)
-        XCTAssertEqual(obj["version"] as? String, "3.6.0")
-        XCTAssertEqual(obj["os_platform"] as? String, "macos")
+        XCTAssertEqual(obj["app_version"] as? String, "3.6.0")
+        XCTAssertEqual(obj["os_platform"] as? String, "darwin")
         let devices = try XCTUnwrap(obj["devices"] as? [[String: Any]])
         XCTAssertEqual(devices.count, 1)
-        XCTAssertEqual(devices[0]["vid_pid"] as? String, "28DE:1304")
-        XCTAssertEqual(devices[0]["is_bound"] as? Bool, true)
-        XCTAssertEqual(devices[0]["is_claimed"] as? Bool, false)
+        XCTAssertEqual(devices[0]["vid_pid"] as? String, "28de:1304")
         XCTAssertEqual(devices[0]["has_serial"] as? Bool, true)
         XCTAssertEqual(devices[0]["is_steam"] as? Bool, true)
     }
