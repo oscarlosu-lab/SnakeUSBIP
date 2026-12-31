@@ -135,7 +135,7 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 
 ### Opción 1: Portable (Sin instalación)
 1. Descarga desde [SnakeUSBIP Releases (v2.0.1)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.1):
-   - **Windows x64 (Cliente + Servidor Portable)**: `SnakeUSBIP_v1.4.6_Portable_win-x64.zip`
+   - **Windows x64 (Cliente + Servidor Portable)**: `SnakeUSBIP_v2.0.1_Portable_win-x64.zip`
 2. Extrae el ZIP en cualquier carpeta
 3. Ejecuta `SnakeUSBIP.exe` como Administrador
 4. ¡Listo!

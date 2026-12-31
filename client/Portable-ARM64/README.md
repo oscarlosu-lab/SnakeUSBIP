@@ -143,7 +143,7 @@ Connect your diode laser (GRBL/Ruida) and overhead alignment camera simultaneous
 
 ### Option 1: Portable (No installation required)
 1. Download from [SnakeUSBIP Releases (v2.0.1)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.1):
-   - **Windows x64 (Client + Server Portable)**: `SnakeUSBIP_v1.4.6_Portable_win-x64.zip`
+   - **Windows x64 (Client + Server Portable)**: `SnakeUSBIP_v2.0.1_Portable_win-x64.zip`
 2. Extract the ZIP to any folder
 3. Run `SnakeUSBIP.exe` as Administrator
 4. Done!
