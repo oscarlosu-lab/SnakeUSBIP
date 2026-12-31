@@ -162,6 +162,23 @@ public struct SettingsView: View {
 
                         Divider().background(Color.white.opacity(0.1))
 
+                        Toggle(isOn: $vm.autoCheckUpdates) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(vm.t("chk_auto_check_updates"))
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundColor(.white)
+                            }
+                        }
+                        .toggleStyle(.switch)
+                        .tint(neonGreen)
+
+                        Button(vm.t("update_btn_now")) {
+                            vm.checkUpdatesIfNeeded(isManual: true)
+                        }
+                        .buttonStyle(.bordered)
+
+                        Divider().background(Color.white.opacity(0.1))
+
                         Toggle(isOn: Binding(
                             get: { isLoginItemInstalled },
                             set: { enabled in
@@ -280,7 +297,7 @@ public struct SettingsView: View {
 
                 // About & Hardware Parity
                 VStack(alignment: .leading, spacing: 8) {
-                    Label("About SnakeUSBIP Server for macOS v2.0.0", systemImage: "info.circle")
+                    Label("About SnakeUSBIP Server for macOS v4.0.0", systemImage: "info.circle")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(neonCyan)
 

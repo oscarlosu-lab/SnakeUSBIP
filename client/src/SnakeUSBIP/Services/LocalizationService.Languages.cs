@@ -10,7 +10,12 @@ public partial class LocalizationService
         // Chinese (Simplified)
         translations["zh-CN"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "发现新版本 v{0}",
+                ["update_btn_now"] = "立即更新",
+                ["update_btn_postpone"] = "稍后 (24h)",
+                ["update_btn_skip"] = "跳过",
+                ["chk_auto_check_updates"] = "自动检查更新",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "基于 IP 的虚拟 USB",
             ["tooltip_lang"] = "切换语言：英语 ↔ 系统语言",
             ["tooltip_theme"] = "切换主题（深色/浅色）",
@@ -264,7 +269,12 @@ public partial class LocalizationService
         // Japanese
         translations["ja"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "新しいバージョン v{0} が利用可能",
+                ["update_btn_now"] = "今すぐ更新",
+                ["update_btn_postpone"] = "あとで (24h)",
+                ["update_btn_skip"] = "スキップ",
+                ["chk_auto_check_updates"] = "自動的に更新を確認",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "仮想 USB over IP",
             ["tooltip_lang"] = "言語を切り替え：英語 ↔ システム言語",
             ["tooltip_theme"] = "テーマを切り替え (ダーク/ライト)",
@@ -518,7 +528,12 @@ public partial class LocalizationService
         // Korean
         translations["ko"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "새 버전 v{0} 사용 가능",
+                ["update_btn_now"] = "지금 업데이트",
+                ["update_btn_postpone"] = "나중에 (24h)",
+                ["update_btn_skip"] = "건너뛰기",
+                ["chk_auto_check_updates"] = "자동으로 업데이트 확인",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "IP 기반 가상 USB",
             ["tooltip_lang"] = "언어 전환: 영어 ↔ 시스템 언어",
             ["tooltip_theme"] = "테마 전환 (다크/라이트)",
@@ -772,7 +787,12 @@ public partial class LocalizationService
         // German
         translations["de"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "Neue Version v{0} verfügbar",
+                ["update_btn_now"] = "Jetzt aktualisieren",
+                ["update_btn_postpone"] = "Später (24h)",
+                ["update_btn_skip"] = "Überspringen",
+                ["chk_auto_check_updates"] = "Automatisch nach Updates suchen",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "Virtuelles USB über IP",
             ["tooltip_lang"] = "Sprache wechseln: Englisch ↔ Systemsprache",
             ["tooltip_theme"] = "Design wechseln (Dunkel/Hell)",
@@ -1026,7 +1046,12 @@ public partial class LocalizationService
         // French
         translations["fr"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "Nouvelle version v{0} disponible",
+                ["update_btn_now"] = "Mettre à jour",
+                ["update_btn_postpone"] = "Plus tard (24h)",
+                ["update_btn_skip"] = "Ignorer",
+                ["chk_auto_check_updates"] = "Rechercher les mises à jour automatiquement",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "USB virtuel sur IP",
             ["tooltip_lang"] = "Changer de langue : anglais ↔ langue du système",
             ["tooltip_theme"] = "Changer de thème (sombre/clair)",
@@ -1280,7 +1305,12 @@ public partial class LocalizationService
         // Portuguese
         translations["pt"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "Nova versão v{0} disponível",
+                ["update_btn_now"] = "Atualizar agora",
+                ["update_btn_postpone"] = "Depois (24h)",
+                ["update_btn_skip"] = "Ignorar",
+                ["chk_auto_check_updates"] = "Verificar atualizações automaticamente",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "USB virtual sobre IP",
             ["tooltip_lang"] = "Alternar idioma: inglês ↔ idioma do sistema",
             ["tooltip_theme"] = "Alterar tema (Escuro/Claro)",
@@ -1534,7 +1564,12 @@ public partial class LocalizationService
         // Hindi
         translations["hi"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "नया संस्करण v{0} उपलब्ध है",
+                ["update_btn_now"] = "अभी अपडेट करें",
+                ["update_btn_postpone"] = "बाद में (24h)",
+                ["update_btn_skip"] = "छोड़ें",
+                ["chk_auto_check_updates"] = "स्वतः अपडेट जांचें",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "IP पर वर्चुअल USB",
             ["tooltip_lang"] = "भाषा बदलें: अंग्रेज़ी ↔ सिस्टम भाषा",
             ["tooltip_theme"] = "थीम बदलें (डार्क/लाइट)",
@@ -1788,7 +1823,12 @@ public partial class LocalizationService
         // Arabic (RTL)
         translations["ar"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "يتوفر الإصدار الجديد v{0}",
+                ["update_btn_now"] = "التحديث الآن",
+                ["update_btn_postpone"] = "لاحقًا (24س)",
+                ["update_btn_skip"] = "تخطي",
+                ["chk_auto_check_updates"] = "التحقق من التحديثات تلقائيًا",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "USB افتراضي عبر IP",
             ["tooltip_lang"] = "تبديل اللغة: الإنجليزية ↔ لغة النظام",
             ["tooltip_theme"] = "تبديل السمة (داكن/فاتح)",
@@ -2042,7 +2082,12 @@ public partial class LocalizationService
         // Russian
         translations["ru"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "Доступна новая версия v{0}",
+                ["update_btn_now"] = "Обновить сейчас",
+                ["update_btn_postpone"] = "Позже (24ч)",
+                ["update_btn_skip"] = "Пропустить",
+                ["chk_auto_check_updates"] = "Автоматически проверять обновления",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "Виртуальный USB по IP",
             ["tooltip_lang"] = "Сменить язык: английский ↔ язык системы",
             ["tooltip_theme"] = "Сменить тему (тёмная/светлая)",
@@ -2296,7 +2341,12 @@ public partial class LocalizationService
         // Italian
         translations["it"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "Nuova versione v{0} disponibile",
+                ["update_btn_now"] = "Aggiorna ora",
+                ["update_btn_postpone"] = "Più tardi (24h)",
+                ["update_btn_skip"] = "Salta",
+                ["chk_auto_check_updates"] = "Controlla automaticamente gli aggiornamenti",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "USB virtuale su IP",
             ["tooltip_lang"] = "Cambia lingua: inglese ↔ lingua di sistema",
             ["tooltip_theme"] = "Cambia tema (scuro/chiaro)",
@@ -2550,7 +2600,12 @@ public partial class LocalizationService
         // Indonesian
         translations["id"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "Versi baru v{0} tersedia",
+                ["update_btn_now"] = "Perbarui sekarang",
+                ["update_btn_postpone"] = "Nanti (24j)",
+                ["update_btn_skip"] = "Lewati",
+                ["chk_auto_check_updates"] = "Periksa pembaruan secara otomatis",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "USB virtual melalui IP",
             ["tooltip_lang"] = "Ganti bahasa: Inggris ↔ bahasa sistem",
             ["tooltip_theme"] = "Ganti tema (Gelap/Terang)",
@@ -2804,7 +2859,12 @@ public partial class LocalizationService
         // Turkish
         translations["tr"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "Yeni sürüm v{0} mevcut",
+                ["update_btn_now"] = "Şimdi güncelle",
+                ["update_btn_postpone"] = "Daha sonra (24s)",
+                ["update_btn_skip"] = "Atla",
+                ["chk_auto_check_updates"] = "Güncellemeleri otomatik kontrol et",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "IP üzerinden sanal USB",
             ["tooltip_lang"] = "Dili değiştir: İngilizce ↔ sistem dili",
             ["tooltip_theme"] = "Temayı değiştir (Koyu/Açık)",
@@ -3058,7 +3118,12 @@ public partial class LocalizationService
         // Polish
         translations["pl"] = new Dictionary<string, string>
         {
-            ["title_main"] = "SnakeUSBIP",
+            ["update_banner_title"] = "Dostępna nowa wersja v{0}",
+                ["update_btn_now"] = "Aktualizuj teraz",
+                ["update_btn_postpone"] = "Później (24h)",
+                ["update_btn_skip"] = "Pomiń",
+                ["chk_auto_check_updates"] = "Automatycznie sprawdzaj aktualizacje",
+                ["title_main"] = "SnakeUSBIP",
             ["subtitle_main"] = "Wirtualne USB przez IP",
             ["tooltip_lang"] = "Zmień język: angielski ↔ język systemu",
             ["tooltip_theme"] = "Zmień motyw (ciemny/jasny)",

@@ -23,7 +23,7 @@ using WinForms = System.Windows.Forms;
 namespace SnakeUSBIP.Server;
 
 /// <summary>
-/// GUI Wrapper for usbipd-win — Part of the SnakeUSBIP v3.0 Ecosystem
+/// Main window of the built-in USB/IP server — Part of the SnakeUSBIP ecosystem
 /// </summary>
 public partial class MainWindow : Window
 {
@@ -45,7 +45,10 @@ public partial class MainWindow : Window
     private readonly List<ServerLogEntry> _logHistory = new();
     private WinForms.NotifyIcon? _notifyIcon;
     private WinForms.ToolStripMenuItem? _trayOpenItem;
+    private WinForms.ToolStripMenuItem? _trayAutoCheckUpdatesItem;
     private WinForms.ToolStripMenuItem? _trayExitItem;
+    private UpdateInfo? _pendingUpdate;
+    private DispatcherTimer? _updateCheckTimer;
     private string _currentLanguage = "en";
     private string _currentTheme = "dark";
     private string _primaryIp = "127.0.0.1";
@@ -143,26 +146,155 @@ public partial class MainWindow : Window
 
         await CheckDriverAndRefreshAsync(autoInstallDriver);
 
-        if (SettingsService.Current.CheckForUpdates)
-        {
-            _ = CheckUpdatesSilentlyAsync();
-        }
+        StartAutoUpdateMonitor();
     }
 
-    private async Task CheckUpdatesSilentlyAsync()
+    private void StartAutoUpdateMonitor()
+    {
+        if (_updateCheckTimer != null) return;
+
+        _updateCheckTimer = new DispatcherTimer { Interval = TimeSpan.FromHours(1) };
+        _updateCheckTimer.Tick += (_, _) => _ = CheckUpdatesAutomaticallyAsync();
+        _updateCheckTimer.Start();
+
+        _ = StartDelayedAutoUpdateCheckAsync();
+    }
+
+    private async Task StartDelayedAutoUpdateCheckAsync()
+    {
+        await Task.Delay(2500);
+        await CheckUpdatesAutomaticallyAsync();
+    }
+
+    private async Task CheckUpdatesAutomaticallyAsync()
     {
         try
         {
+            var settings = SettingsService.Current;
+            var now = DateTime.UtcNow;
+            if (!UpdatePromptPolicy.ShouldRunAutomaticCheck(settings.CheckForUpdates, settings.LastUpdateCheckUtc, now))
+                return;
+
             var info = await _updateService.CheckForUpdatesAsync();
-            if (info.UpdateAvailable)
+            if (!string.IsNullOrEmpty(info.Error))
+                return;
+
+            settings.LastUpdateCheckUtc = now;
+            SettingsService.Save();
+
+            if (!UpdatePromptPolicy.ShouldPromptForUpdate(
+                    info.CurrentVersion,
+                    info.LatestVersion,
+                    settings.CheckForUpdates,
+                    settings.SkippedUpdateVersion,
+                    settings.UpdateSnoozeUntilUtc,
+                    now,
+                    isManualCheck: false))
+                return;
+
+            AddLocalizedLog("log_update_available", info.LatestVersion);
+            ShowUpdateBanner(info);
+            if (!IsVisible || WindowState == WindowState.Minimized)
             {
-                AddLocalizedLog("log_update_available", info.LatestVersion);
+                NotificationService.ShowToast(
+                    "SnakeUSBIP Server",
+                    _localization.GetFormattedText("update_banner_title", _currentLanguage, info.LatestVersion),
+                    NotificationType.Info,
+                    _notifyIcon);
             }
         }
         catch (Exception ex)
         {
             LogService.Debug($"Silent update check skipped: {ex.Message}");
         }
+    }
+
+    private void RefreshUpdateBannerTexts()
+    {
+        if (_pendingUpdate == null || txtUpdateBanner == null) return;
+        txtUpdateBanner.Text = _localization.GetFormattedText("update_banner_title", _currentLanguage, _pendingUpdate.LatestVersion);
+        btnUpdateNow.Content = _localization.GetText("update_btn_now", _currentLanguage);
+        btnUpdatePostpone.Content = _localization.GetText("update_btn_postpone", _currentLanguage);
+        btnUpdateSkip.Content = _localization.GetText("update_btn_skip", _currentLanguage);
+    }
+
+    private void ShowUpdateBanner(UpdateInfo info)
+    {
+        _pendingUpdate = info;
+        RefreshUpdateBannerTexts();
+        updateBanner.Visibility = Visibility.Visible;
+        UpdateStatusBar(_localization.GetFormattedText("log_update_available", _currentLanguage, info.LatestVersion), Color.FromRgb(241, 196, 15));
+    }
+
+    private void HideUpdateBanner()
+    {
+        _pendingUpdate = null;
+        if (updateBanner != null)
+            updateBanner.Visibility = Visibility.Collapsed;
+    }
+
+    private async void BtnUpdateNow_Click(object sender, RoutedEventArgs e)
+    {
+        var info = _pendingUpdate;
+        if (info == null || string.IsNullOrWhiteSpace(info.DownloadUrl) || string.IsNullOrWhiteSpace(info.InstallerName))
+        {
+            AddLocalizedLog("log_update_failed", "No installer asset available.");
+            UpdateStatusBar(_localization.GetFormattedText("update_error_status", _currentLanguage, "No installer asset available."), Color.FromRgb(231, 76, 60));
+            return;
+        }
+
+        SettingsService.Current.UpdateSnoozeUntilUtc = null;
+        SettingsService.Current.SkippedUpdateVersion = "";
+        SettingsService.Save();
+        btnUpdateNow.IsEnabled = false;
+
+        try
+        {
+            AddLocalizedLog("log_update_downloading");
+            UpdateStatusBar(_localization.GetText("update_downloading_status", _currentLanguage), Color.FromRgb(52, 152, 219));
+
+            var installResult = await _updateService.StartUpdateAsync(
+                info.DownloadUrl,
+                info.InstallerName,
+                info.Sha256SumsUrl);
+
+            if (!installResult.Success)
+            {
+                AddLocalizedLog("log_update_failed", installResult.Error ?? "");
+                UpdateStatusBar(_localization.GetFormattedText("update_error_status", _currentLanguage, installResult.Error ?? ""), Color.FromRgb(231, 76, 60));
+            }
+            else
+            {
+                HideUpdateBanner();
+            }
+        }
+        catch (Exception ex)
+        {
+            AddLocalizedLog("log_update_failed", ex.Message);
+            UpdateStatusBar(_localization.GetFormattedText("update_error_status", _currentLanguage, ex.Message), Color.FromRgb(231, 76, 60));
+        }
+        finally
+        {
+            btnUpdateNow.IsEnabled = true;
+        }
+    }
+
+    private void BtnUpdatePostpone_Click(object sender, RoutedEventArgs e)
+    {
+        SettingsService.Current.UpdateSnoozeUntilUtc = UpdatePromptPolicy.CreateSnoozeUntil(DateTime.UtcNow);
+        SettingsService.Save();
+        HideUpdateBanner();
+    }
+
+    private void BtnUpdateSkip_Click(object sender, RoutedEventArgs e)
+    {
+        if (_pendingUpdate != null)
+        {
+            SettingsService.Current.SkippedUpdateVersion = UpdatePromptPolicy.NormalizeVersion(_pendingUpdate.LatestVersion);
+            SettingsService.Current.UpdateSnoozeUntilUtc = null;
+            SettingsService.Save();
+        }
+        HideUpdateBanner();
     }
 
     private void InitializeNotifyIcon()
@@ -173,49 +305,55 @@ public partial class MainWindow : Window
             Visible = false
         };
 
+        System.Drawing.Icon? loadedIcon = null;
+
+        // 1. Try embedded WPF pack resource first (works in single-file publish & installer)
         try
         {
-            System.Drawing.Icon? trayIcon = null;
-            try
+            var resInfo = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/icon.ico"));
+            if (resInfo?.Stream != null)
             {
-                var resInfo = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/icon.ico"));
-                if (resInfo?.Stream != null)
-                {
-                    using var s = resInfo.Stream;
-                    trayIcon = new System.Drawing.Icon(s, WinForms.SystemInformation.SmallIconSize);
-                }
+                using var s = resInfo.Stream;
+                loadedIcon = new System.Drawing.Icon(s, WinForms.SystemInformation.SmallIconSize);
             }
-            catch { }
+        }
+        catch (Exception ex)
+        {
+            LogService.Debug($"NotifyIcon pack resource load skipped: {ex.Message}");
+        }
 
-            if (trayIcon == null)
+        // 2. Fallback to icon.ico on disk
+        if (loadedIcon == null)
+        {
+            try
             {
                 var iconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "icon.ico");
                 if (File.Exists(iconPath))
                 {
-                    using var fs = new FileStream(iconPath, FileMode.Open, FileAccess.Read, FileShare.Read);
-                    trayIcon = new System.Drawing.Icon(fs, WinForms.SystemInformation.SmallIconSize);
+                    using var iconStream = new FileStream(iconPath, FileMode.Open, FileAccess.Read);
+                    loadedIcon = new System.Drawing.Icon(iconStream, WinForms.SystemInformation.SmallIconSize);
                 }
             }
-
-            if (trayIcon == null)
+            catch (Exception ex)
             {
-                var exePath = Process.GetCurrentProcess().MainModule?.FileName;
-                if (!string.IsNullOrEmpty(exePath))
-                {
-                    using var assoc = System.Drawing.Icon.ExtractAssociatedIcon(exePath);
-                    if (assoc != null)
-                        trayIcon = new System.Drawing.Icon(assoc, WinForms.SystemInformation.SmallIconSize);
-                }
+                LogService.Debug($"NotifyIcon disk icon load skipped: {ex.Message}");
             }
+        }
 
-            _notifyIcon.Icon = trayIcon ?? System.Drawing.SystemIcons.Application;
-        }
-        catch (Exception ex)
+        // 3. Fallback to executable's associated Win32 icon
+        if (loadedIcon == null && !string.IsNullOrEmpty(Environment.ProcessPath) && File.Exists(Environment.ProcessPath))
         {
-            LogService.Debug($"NotifyIcon icon extraction skipped: {ex.Message}");
-            _notifyIcon.Icon = System.Drawing.SystemIcons.Application;
+            try
+            {
+                loadedIcon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath);
+            }
+            catch (Exception ex)
+            {
+                LogService.Debug($"NotifyIcon icon extraction skipped: {ex.Message}");
+            }
         }
-        _notifyIcon.Visible = true;
+
+        _notifyIcon.Icon = loadedIcon ?? System.Drawing.SystemIcons.Application;
 
         _notifyIcon.DoubleClick += (s, e) => RestoreWindow();
 
@@ -231,6 +369,17 @@ public partial class MainWindow : Window
         });
 
         contextMenu.Items.Add(_trayOpenItem);
+        _trayAutoCheckUpdatesItem = new WinForms.ToolStripMenuItem(_localization.GetText("chk_auto_check_updates", _currentLanguage))
+        {
+            CheckOnClick = true,
+            Checked = SettingsService.Current.CheckForUpdates
+        };
+        _trayAutoCheckUpdatesItem.Click += (_, _) =>
+        {
+            SettingsService.Current.CheckForUpdates = _trayAutoCheckUpdatesItem.Checked;
+            SettingsService.Save();
+        };
+        contextMenu.Items.Add(_trayAutoCheckUpdatesItem);
         contextMenu.Items.Add(new WinForms.ToolStripSeparator());
         contextMenu.Items.Add(_trayExitItem);
 
@@ -758,7 +907,7 @@ public partial class MainWindow : Window
         if (btnDiagnostics != null) btnDiagnostics.IsEnabled = false;
         try
         {
-            string appVersion = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "2.0.0";
+            string appVersion = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "4.0.0";
             var devicesSnapshot = _deviceCollection.ToList();
             string[] recentLogs = txtLog.Text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
             string driverStatus = _driverInstaller.IsReady()
@@ -779,7 +928,7 @@ public partial class MainWindow : Window
             try { System.Windows.Clipboard.SetText(markdown); } catch { }
 
             string issueUrl = ServerDiagnosticsService.BuildGitHubIssueUrl(
-                "oscarlosu-lab/SnakeUSBIP", "SnakeUSBIP Server", appVersion, markdown);
+                "oscarlosu-lab/SnakeUSBIP-Server", "SnakeUSBIP Server", appVersion, markdown);
             AddLocalizedLog("log_diagnostics_shown");
             ShowOneClickDiagnosticsDialog(markdown, savedPath, issueUrl);
         }
@@ -909,7 +1058,7 @@ public partial class MainWindow : Window
 
             string[] recentLogs = txtLog.Text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
             var devicesSnapshot = _deviceCollection.ToList();
-            string appVersion = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.4.9";
+            string appVersion = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "3.5.8";
             string? usbipdList = await ServerDiagnosticsService.TryCaptureUsbipdListAsync();
 
             string zipPath = await Task.Run(() => ServerDiagnosticsService.ExportDiagnosticBundle(
@@ -947,7 +1096,7 @@ public partial class MainWindow : Window
                 {
                     Process.Start(new ProcessStartInfo
                     {
-                        FileName = "https://github.com/oscarlosu-lab/SnakeUSBIP/issues/new",
+                        FileName = "https://github.com/oscarlosu-lab/SnakeUSBIP-Server/issues/new",
                         UseShellExecute = true
                     });
                 }
@@ -1084,35 +1233,7 @@ public partial class MainWindow : Window
             if (updateInfo.UpdateAvailable)
             {
                 AddLocalizedLog("log_update_available", updateInfo.LatestVersion);
-                UpdateStatusBar(_localization.GetFormattedText("log_update_available", _currentLanguage, updateInfo.LatestVersion), Color.FromRgb(241, 196, 15));
-
-                var prompt = _localization.GetFormattedText("update_available_prompt", _currentLanguage, updateInfo.LatestVersion, updateInfo.ReleaseNotes ?? "");
-                var title = _localization.GetText("update_available_title", _currentLanguage);
-
-                var result = System.Windows.MessageBox.Show(
-                    prompt,
-                    title,
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Information);
-
-                if (result == MessageBoxResult.Yes &&
-                    updateInfo.DownloadUrl != null &&
-                    updateInfo.InstallerName != null)
-                {
-                    AddLocalizedLog("log_update_downloading");
-                    UpdateStatusBar(_localization.GetText("update_downloading_status", _currentLanguage), Color.FromRgb(52, 152, 219));
-
-                    var installResult = await _updateService.StartUpdateAsync(
-                        updateInfo.DownloadUrl,
-                        updateInfo.InstallerName,
-                        updateInfo.Sha256SumsUrl);
-
-                    if (!installResult.Success)
-                    {
-                        AddLocalizedLog("log_update_failed", installResult.Error ?? "");
-                        UpdateStatusBar(_localization.GetFormattedText("update_error_status", _currentLanguage, installResult.Error ?? ""), Color.FromRgb(231, 76, 60));
-                    }
-                }
+                ShowUpdateBanner(updateInfo);
             }
             else
             {
@@ -1340,9 +1461,12 @@ public partial class MainWindow : Window
 
         if (_trayOpenItem != null)
             _trayOpenItem.Text = _localization.GetText("tray_open", _currentLanguage);
+        if (_trayAutoCheckUpdatesItem != null)
+            _trayAutoCheckUpdatesItem.Text = _localization.GetText("chk_auto_check_updates", _currentLanguage);
         if (_trayExitItem != null)
             _trayExitItem.Text = _localization.GetText("tray_exit", _currentLanguage);
 
+        RefreshUpdateBannerTexts();
         RenderLogs();
     }
 

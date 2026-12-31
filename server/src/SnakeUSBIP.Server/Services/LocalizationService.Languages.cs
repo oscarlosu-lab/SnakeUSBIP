@@ -10,7 +10,12 @@ public partial class LocalizationService
         // Chinese (Simplified)
         translations["zh-CN"] = new Dictionary<string, string>
         {
-            ["title"] = "SnakeUSBIP 服务器",
+            ["update_banner_title"] = "发现新版本 v{0}",
+                ["update_btn_now"] = "立即更新",
+                ["update_btn_postpone"] = "稍后 (24h)",
+                ["update_btn_skip"] = "跳过",
+                ["chk_auto_check_updates"] = "自动检查更新",
+                ["title"] = "SnakeUSBIP 服务器",
             ["subtitle"] = "Windows USB/IP 服务器 — SnakeUSBIP 生态系统",
             ["tip_ip_badge"] = "点击复制服务器 IP，用于 SnakeUSBIP 客户端",
             ["tip_client_btn"] = "打开 SnakeUSBIP 客户端或复制服务器 IP",
@@ -211,7 +216,12 @@ public partial class LocalizationService
         // Japanese
         translations["ja"] = new Dictionary<string, string>
         {
-            ["title"] = "SnakeUSBIP サーバー",
+            ["update_banner_title"] = "新しいバージョン v{0} が利用可能",
+                ["update_btn_now"] = "今すぐ更新",
+                ["update_btn_postpone"] = "あとで (24h)",
+                ["update_btn_skip"] = "スキップ",
+                ["chk_auto_check_updates"] = "自動的に更新を確認",
+                ["title"] = "SnakeUSBIP サーバー",
             ["subtitle"] = "Windows USB/IP サーバー — SnakeUSBIP エコシステム",
             ["tip_ip_badge"] = "クリックして SnakeUSBIP クライアント用のサーバー IP をコピー",
             ["tip_client_btn"] = "SnakeUSBIP クライアントを開く、またはサーバー IP をコピー",
@@ -412,7 +422,12 @@ public partial class LocalizationService
         // Korean
         translations["ko"] = new Dictionary<string, string>
         {
-            ["title"] = "SnakeUSBIP 서버",
+            ["update_banner_title"] = "새 버전 v{0} 사용 가능",
+                ["update_btn_now"] = "지금 업데이트",
+                ["update_btn_postpone"] = "나중에 (24h)",
+                ["update_btn_skip"] = "건너뛰기",
+                ["chk_auto_check_updates"] = "자동으로 업데이트 확인",
+                ["title"] = "SnakeUSBIP 서버",
             ["subtitle"] = "Windows USB/IP 서버 — SnakeUSBIP 에코시스템",
             ["tip_ip_badge"] = "클릭하여 SnakeUSBIP 클라이언트용 서버 IP 복사",
             ["tip_client_btn"] = "SnakeUSBIP 클라이언트를 열거나 서버 IP 복사",
@@ -613,7 +628,12 @@ public partial class LocalizationService
         // German
         translations["de"] = new Dictionary<string, string>
         {
-            ["title"] = "SnakeUSBIP Server",
+            ["update_banner_title"] = "Neue Version v{0} verfügbar",
+                ["update_btn_now"] = "Jetzt aktualisieren",
+                ["update_btn_postpone"] = "Später (24h)",
+                ["update_btn_skip"] = "Überspringen",
+                ["chk_auto_check_updates"] = "Automatisch nach Updates suchen",
+                ["title"] = "SnakeUSBIP Server",
             ["subtitle"] = "Windows-USB/IP-Server — SnakeUSBIP-Ökosystem",
             ["tip_ip_badge"] = "Klicken, um die Server-IP für den SnakeUSBIP-Client zu kopieren",
             ["tip_client_btn"] = "SnakeUSBIP-Client öffnen oder Server-IP kopieren",
@@ -814,7 +834,12 @@ public partial class LocalizationService
         // French
         translations["fr"] = new Dictionary<string, string>
         {
-            ["title"] = "Serveur SnakeUSBIP",
+            ["update_banner_title"] = "Nouvelle version v{0} disponible",
+                ["update_btn_now"] = "Mettre à jour",
+                ["update_btn_postpone"] = "Plus tard (24h)",
+                ["update_btn_skip"] = "Ignorer",
+                ["chk_auto_check_updates"] = "Rechercher les mises à jour automatiquement",
+                ["title"] = "Serveur SnakeUSBIP",
             ["subtitle"] = "Serveur USB/IP pour Windows — Écosystème SnakeUSBIP",
             ["tip_ip_badge"] = "Cliquez pour copier l'IP du serveur pour le client SnakeUSBIP",
             ["tip_client_btn"] = "Ouvrir le client SnakeUSBIP ou copier l'IP du serveur",
@@ -1015,7 +1040,12 @@ public partial class LocalizationService
         // Portuguese
         translations["pt"] = new Dictionary<string, string>
         {
-            ["title"] = "SnakeUSBIP Server",
+            ["update_banner_title"] = "Nova versão v{0} disponível",
+                ["update_btn_now"] = "Atualizar agora",
+                ["update_btn_postpone"] = "Depois (24h)",
+                ["update_btn_skip"] = "Ignorar",
+                ["chk_auto_check_updates"] = "Verificar atualizações automaticamente",
+                ["title"] = "SnakeUSBIP Server",
             ["subtitle"] = "Servidor USB/IP para Windows — Ecossistema SnakeUSBIP",
             ["tip_ip_badge"] = "Clique para copiar o IP do servidor para o SnakeUSBIP Client",
             ["tip_client_btn"] = "Abrir o SnakeUSBIP Client ou copiar o IP do servidor",
@@ -1216,7 +1246,12 @@ public partial class LocalizationService
         // Hindi
         translations["hi"] = new Dictionary<string, string>
         {
-            ["title"] = "SnakeUSBIP सर्वर",
+            ["update_banner_title"] = "नया संस्करण v{0} उपलब्ध है",
+                ["update_btn_now"] = "अभी अपडेट करें",
+                ["update_btn_postpone"] = "बाद में (24h)",
+                ["update_btn_skip"] = "छोड़ें",
+                ["chk_auto_check_updates"] = "स्वतः अपडेट जांचें",
+                ["title"] = "SnakeUSBIP सर्वर",
             ["subtitle"] = "Windows USB/IP सर्वर — SnakeUSBIP इकोसिस्टम",
             ["tip_ip_badge"] = "SnakeUSBIP क्लाइंट के लिए सर्वर IP कॉपी करने हेतु क्लिक करें",
             ["tip_client_btn"] = "SnakeUSBIP क्लाइंट खोलें या सर्वर IP कॉपी करें",
@@ -1417,7 +1452,12 @@ public partial class LocalizationService
         // Arabic (RTL)
         translations["ar"] = new Dictionary<string, string>
         {
-            ["title"] = "خادم SnakeUSBIP",
+            ["update_banner_title"] = "يتوفر الإصدار الجديد v{0}",
+                ["update_btn_now"] = "التحديث الآن",
+                ["update_btn_postpone"] = "لاحقًا (24س)",
+                ["update_btn_skip"] = "تخطي",
+                ["chk_auto_check_updates"] = "التحقق من التحديثات تلقائيًا",
+                ["title"] = "خادم SnakeUSBIP",
             ["subtitle"] = "خادم USB/IP لنظام Windows — منظومة SnakeUSBIP",
             ["tip_ip_badge"] = "انقر لنسخ IP الخادم لاستخدامه في عميل SnakeUSBIP",
             ["tip_client_btn"] = "فتح عميل SnakeUSBIP أو نسخ IP الخادم",
@@ -1618,7 +1658,12 @@ public partial class LocalizationService
         // Russian
         translations["ru"] = new Dictionary<string, string>
         {
-            ["title"] = "Сервер SnakeUSBIP",
+            ["update_banner_title"] = "Доступна новая версия v{0}",
+                ["update_btn_now"] = "Обновить сейчас",
+                ["update_btn_postpone"] = "Позже (24ч)",
+                ["update_btn_skip"] = "Пропустить",
+                ["chk_auto_check_updates"] = "Автоматически проверять обновления",
+                ["title"] = "Сервер SnakeUSBIP",
             ["subtitle"] = "Windows-сервер USB/IP — экосистема SnakeUSBIP",
             ["tip_ip_badge"] = "Нажмите, чтобы скопировать IP сервера для клиента SnakeUSBIP",
             ["tip_client_btn"] = "Открыть клиент SnakeUSBIP или скопировать IP сервера",
@@ -1819,7 +1864,12 @@ public partial class LocalizationService
         // Italian
         translations["it"] = new Dictionary<string, string>
         {
-            ["title"] = "Server SnakeUSBIP",
+            ["update_banner_title"] = "Nuova versione v{0} disponibile",
+                ["update_btn_now"] = "Aggiorna ora",
+                ["update_btn_postpone"] = "Più tardi (24h)",
+                ["update_btn_skip"] = "Salta",
+                ["chk_auto_check_updates"] = "Controlla automaticamente gli aggiornamenti",
+                ["title"] = "Server SnakeUSBIP",
             ["subtitle"] = "Server USB/IP per Windows — Ecosistema SnakeUSBIP",
             ["tip_ip_badge"] = "Clicca per copiare l'IP del server per il client SnakeUSBIP",
             ["tip_client_btn"] = "Apri il client SnakeUSBIP o copia l'IP del server",
@@ -2020,7 +2070,12 @@ public partial class LocalizationService
         // Indonesian
         translations["id"] = new Dictionary<string, string>
         {
-            ["title"] = "SnakeUSBIP Server",
+            ["update_banner_title"] = "Versi baru v{0} tersedia",
+                ["update_btn_now"] = "Perbarui sekarang",
+                ["update_btn_postpone"] = "Nanti (24j)",
+                ["update_btn_skip"] = "Lewati",
+                ["chk_auto_check_updates"] = "Periksa pembaruan secara otomatis",
+                ["title"] = "SnakeUSBIP Server",
             ["subtitle"] = "Server USB/IP untuk Windows — Ekosistem SnakeUSBIP",
             ["tip_ip_badge"] = "Klik untuk menyalin IP Server untuk SnakeUSBIP Client",
             ["tip_client_btn"] = "Buka SnakeUSBIP Client atau salin IP Server",
@@ -2221,7 +2276,12 @@ public partial class LocalizationService
         // Turkish
         translations["tr"] = new Dictionary<string, string>
         {
-            ["title"] = "SnakeUSBIP Sunucusu",
+            ["update_banner_title"] = "Yeni sürüm v{0} mevcut",
+                ["update_btn_now"] = "Şimdi güncelle",
+                ["update_btn_postpone"] = "Daha sonra (24s)",
+                ["update_btn_skip"] = "Atla",
+                ["chk_auto_check_updates"] = "Güncellemeleri otomatik kontrol et",
+                ["title"] = "SnakeUSBIP Sunucusu",
             ["subtitle"] = "Windows USB/IP Sunucusu — SnakeUSBIP Ekosistemi",
             ["tip_ip_badge"] = "SnakeUSBIP İstemcisi için Sunucu IP'sini kopyalamak üzere tıklayın",
             ["tip_client_btn"] = "SnakeUSBIP İstemcisini aç veya Sunucu IP'sini kopyala",
@@ -2422,7 +2482,12 @@ public partial class LocalizationService
         // Polish
         translations["pl"] = new Dictionary<string, string>
         {
-            ["title"] = "Serwer SnakeUSBIP",
+            ["update_banner_title"] = "Dostępna nowa wersja v{0}",
+                ["update_btn_now"] = "Aktualizuj teraz",
+                ["update_btn_postpone"] = "Później (24h)",
+                ["update_btn_skip"] = "Pomiń",
+                ["chk_auto_check_updates"] = "Automatycznie sprawdzaj aktualizacje",
+                ["title"] = "Serwer SnakeUSBIP",
             ["subtitle"] = "Serwer USB/IP dla Windows — ekosystem SnakeUSBIP",
             ["tip_ip_badge"] = "Kliknij, aby skopiować IP serwera dla klienta SnakeUSBIP",
             ["tip_client_btn"] = "Otwórz klienta SnakeUSBIP lub skopiuj IP serwera",

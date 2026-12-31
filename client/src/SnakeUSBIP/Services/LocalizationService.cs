@@ -22,6 +22,11 @@ public partial class LocalizationService : ILocalizationService
         {
             ["es"] = new Dictionary<string, string>
             {
+                ["update_banner_title"] = "Nueva versión v{0} disponible",
+                ["update_btn_now"] = "Actualizar ahora",
+                ["update_btn_postpone"] = "Posponer (24 h)",
+                ["update_btn_skip"] = "Omitir",
+                ["chk_auto_check_updates"] = "Buscar actualizaciones automáticamente",
                 // Window & Title Bar
                 ["title_main"] = "SnakeUSBIP",
                 ["subtitle_main"] = "USB Virtual sobre IP",
@@ -306,6 +311,11 @@ public partial class LocalizationService : ILocalizationService
 
             ["en"] = new Dictionary<string, string>
             {
+                ["update_banner_title"] = "New version v{0} available",
+                ["update_btn_now"] = "Update now",
+                ["update_btn_postpone"] = "Later (24h)",
+                ["update_btn_skip"] = "Skip",
+                ["chk_auto_check_updates"] = "Check for updates automatically",
                 // Window & Title Bar
                 ["title_main"] = "SnakeUSBIP",
                 ["subtitle_main"] = "Virtual USB over IP",

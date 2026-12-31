@@ -42,6 +42,27 @@ public struct ServerDashboardView: View {
 
             Divider().background(Color.white.opacity(0.1))
 
+            if let pending = vm.pendingUpdate {
+                HStack(spacing: 10) {
+                    Image(systemName: "arrow.down.circle.fill")
+                        .foregroundColor(neonCyan)
+                    Text(vm.t("update_banner_title").replacingOccurrences(of: "{0}", with: pending.latestVersion))
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(.white)
+                    Spacer()
+                    Button(vm.t("update_btn_now")) { vm.acceptPendingUpdate() }
+                        .buttonStyle(.borderedProminent)
+                    Button(vm.t("update_btn_postpone")) { vm.postponePendingUpdate() }
+                        .buttonStyle(.bordered)
+                    Button(vm.t("update_btn_skip")) { vm.skipPendingUpdate() }
+                        .buttonStyle(.bordered)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(neonCyan.opacity(0.12))
+                Divider().background(Color.white.opacity(0.1))
+            }
+
             // Main Content Area
             HSplitView {
                 // Device List Panel
@@ -162,7 +183,7 @@ public struct ServerDashboardView: View {
                     Text(vm.t("app_title"))
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(.white)
-                    Text("macOS v2.0.0")
+                    Text("macOS v4.0.0")
                         .font(.system(size: 10, weight: .bold))
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)

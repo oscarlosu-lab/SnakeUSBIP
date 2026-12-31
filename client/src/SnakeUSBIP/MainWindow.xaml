@@ -113,35 +113,49 @@
         <!-- ============================================ -->
         <!-- CONNECTION & DISCOVERY CARD                  -->
         <!-- ============================================ -->
-        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="16,14,16,0" Padding="14,10">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="230"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+        <StackPanel Grid.Row="1">
+            <Border x:Name="updateBanner" Visibility="Collapsed"
+                    Margin="16,12,16,0" Padding="12,8" CornerRadius="8"
+                    Background="#1F3B82F6" BorderBrush="#3B82F6" BorderThickness="1">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                        <Button x:Name="btnUpdateNow" Content="Update now" Style="{StaticResource AccentButton}" Height="28" Padding="12,0" Margin="0,0,6,0" Click="BtnUpdateNow_Click"/>
+                        <Button x:Name="btnUpdatePostpone" Content="Later (24h)" Style="{StaticResource FlatButton}" Height="28" Padding="10,0" Margin="0,0,6,0" Click="BtnUpdatePostpone_Click"/>
+                        <Button x:Name="btnUpdateSkip" Content="Skip" Style="{StaticResource FlatButton}" Height="28" Padding="10,0" Click="BtnUpdateSkip_Click"/>
+                    </StackPanel>
+                    <TextBlock x:Name="txtUpdateBanner" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="12.5"/>
+                </DockPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}" Margin="16,14,16,0" Padding="14,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="230"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                <Label Grid.Column="0" x:Name="lblServer" Content="Servidor:"
-                       VerticalAlignment="Center" Padding="0,0,10,0" FontSize="13" FontWeight="SemiBold"/>
+                    <Label Grid.Column="0" x:Name="lblServer" Content="Servidor:"
+                           VerticalAlignment="Center" Padding="0,0,10,0" FontSize="13" FontWeight="SemiBold"/>
 
-                <TextBox Grid.Column="1" x:Name="txtServerIP"
-                         Text="" Height="34" VerticalContentAlignment="Center"
-                         VerticalAlignment="Center"
-                         KeyDown="TxtServerIP_KeyDown"/>
+                    <TextBox Grid.Column="1" x:Name="txtServerIP"
+                             Text="" Height="34" VerticalContentAlignment="Center"
+                             VerticalAlignment="Center"
+                             KeyDown="TxtServerIP_KeyDown"/>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button x:Name="btnScan" Content="🔍 Escanear" Style="{StaticResource AccentButton}"
-                            Height="34" MinWidth="112" Padding="14,0" Margin="0,0,8,0"
-                            Click="BtnScan_Click"/>
-                    <Button x:Name="btnList" Content="📋 Listar" Style="{StaticResource FlatButton}"
-                            Height="34" MinWidth="88" Padding="12,0" Margin="0,0,8,0"
-                            Click="BtnList_Click"/>
-                    <Button x:Name="btnPair" Content="🔐 Emparejar" Style="{StaticResource FlatButton}"
-                            Height="34" MinWidth="104" Padding="12,0"
-                            Click="BtnPair_Click"/>
-                </StackPanel>
-            </Grid>
-        </Border>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button x:Name="btnScan" Content="🔍 Escanear" Style="{StaticResource AccentButton}"
+                                Height="34" MinWidth="112" Padding="14,0" Margin="0,0,8,0"
+                                Click="BtnScan_Click"/>
+                        <Button x:Name="btnList" Content="📋 Listar" Style="{StaticResource FlatButton}"
+                                Height="34" MinWidth="88" Padding="12,0" Margin="0,0,8,0"
+                                Click="BtnList_Click"/>
+                        <Button x:Name="btnPair" Content="🔐 Emparejar" Style="{StaticResource FlatButton}"
+                                Height="34" MinWidth="104" Padding="12,0"
+                                Click="BtnPair_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
 
         <!-- ============================================ -->
         <!-- MAIN DEVICE TREE CARD                        -->
