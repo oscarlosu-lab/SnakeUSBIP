@@ -28,7 +28,11 @@ public class StreamOnlyReconnectTests
 
     private static FavoriteDevice Favorite(string mode, string busId = "1-5", string host = Host, bool matchVidPid = true) => new()
     {
-        ServerIP = host, BusId = busId, HardwareId = Pad, AttachMode = mode, MatchByHardwareId = matchVidPid
+        ServerIP = host,
+        BusId = busId,
+        HardwareId = Pad,
+        AttachMode = mode,
+        MatchByHardwareId = matchVidPid
     };
 
     private static UsbDevice Remote(string busId) => new() { ServerIP = Host, BusId = busId, HardwareId = Pad };
