@@ -123,7 +123,7 @@
                         <Button x:Name="btnUpdatePostpone" Content="Later (24h)" Style="{StaticResource FlatButton}" Height="28" Padding="10,0" Margin="0,0,6,0" Click="BtnUpdatePostpone_Click"/>
                         <Button x:Name="btnUpdateSkip" Content="Skip" Style="{StaticResource FlatButton}" Height="28" Padding="10,0" Click="BtnUpdateSkip_Click"/>
                     </StackPanel>
-                    <TextBlock x:Name="txtUpdateBanner" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="12.5"/>
+                    <TextBlock x:Name="txtUpdateBanner" Foreground="{DynamicResource ForegroundPrimary}" VerticalAlignment="Center" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="12.5"/>
                 </DockPanel>
             </Border>
             <Border Style="{StaticResource CardBorder}" Margin="16,14,16,0" Padding="14,10">
