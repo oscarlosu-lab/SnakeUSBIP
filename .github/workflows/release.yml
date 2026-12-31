@@ -421,5 +421,6 @@ jobs:
             
             ---
             ☕ **Apoya este proyecto libre**: [Ko-fi](https://ko-fi.com/oscarlosu)
-          draft: false
+          # Drafts are published by hand after testing the packages on real hardware.
+          draft: true
           prerelease: ${{ steps.vars.outputs.is_prerelease == 'true' }}
