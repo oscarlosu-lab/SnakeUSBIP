@@ -8,9 +8,9 @@
 
 | Version | Supported          | Status |
 | ------- | ------------------ | ------ |
-| 2.0.0 | :white_check_mark: | Latest Stable Release |
+| 2.0.1 | :white_check_mark: | Latest Stable Release |
 | 1.5.x | :white_check_mark: | Active Stable |
-| < 1.5 | :x:                | Unsupported (Upgrade to SnakeUSBIP v2.0.0 or USBAnywhere) |
+| < 1.5 | :x:                | Unsupported (Upgrade to SnakeUSBIP v2.0.1 or USBAnywhere) |
 
 ---
 
