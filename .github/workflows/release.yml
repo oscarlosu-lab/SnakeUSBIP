@@ -1,15 +1,11 @@
 name: Protected Release Pipeline (Zero-Cost FOSS)
 
 on:
-  push:
-    tags:
-      - "v*"
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.2.0)"
-        required: false
-        default: "v1.2.0"
+        description: "Release tag (e.g. v2.0.2). Creates a draft; the public tag is created when the draft is published."
+        required: true
 
 permissions:
   contents: read

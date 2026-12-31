@@ -39,9 +39,9 @@ Automated PowerShell 7 script for generating hardened artifacts locally and in C
   * **macOS**: Builds and tests the native Swift server for Apple Silicon and Intel (`SnakeUSBIP.Server.Mac`).
   * **Android**: Sets up JDK and builds/tests the mobile USB/IP server APK.
 * **`release.yml` (Secure Release & Attestation)**:
-  * Triggered automatically by version tags (`v*`).
+  * Started manually with the version to build and creates a draft; the public tag (`v*`) is created when the draft is published, after testing its files.
   * Generates official **GitHub Artifact Attestations with Sigstore** provenance at zero cost.
-  * Publishes the official release with public hashes and trademark notice.
+  * Prepares the official release with public hashes and trademark notice.
 * **`pages.yml` (Continuous Website Deployment)**:
   * Automatically publishes technical documentation and the landing page (`docs/`) to GitHub Pages.
 

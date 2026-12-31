@@ -39,9 +39,9 @@ Script automatizado en PowerShell 7 para la generación local y en CI/CD de entr
   * **macOS**: Compila y prueba el servidor nativo Swift para Apple Silicon (`SnakeUSBIP.Server.Mac`).
   * **Android**: Configura JDK 17 y compila el APK de depuración para validar cambios en el servidor móvil.
 * **`release.yml` (Lanzamiento Seguro y Atestación)**:
-  * Se activa automáticamente ante etiquetas de versión (`v*`).
+  * Se lanza a mano indicando la versión y crea un borrador; la etiqueta pública (`v*`) se crea al publicarlo, después de probar los archivos.
   * Genera las atestaciones de procedencia criptográfica oficiales de GitHub (**GitHub Artifact Attestations con Sigstore** a coste $0).
-  * Publica la release oficial con hashes públicos y aviso legal de marca (*Trademark Notice*).
+  * Prepara la release oficial con hashes públicos y aviso legal de marca (*Trademark Notice*).
 * **`pages.yml` (Despliegue Continuo de la Web)**:
   * Publica de forma automática la documentación técnica y landing page (`docs/`) en GitHub Pages.
 
