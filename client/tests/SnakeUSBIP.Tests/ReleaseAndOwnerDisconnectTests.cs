@@ -265,12 +265,12 @@ public class ReleaseAndOwnerDisconnectTests
                     StopKernelCalls.Add(((string?)args?[0], (string?)args?[1]));
                     return Task.FromResult(0);
                 case nameof(IUsbipService.GetReleaseRequestStatusAsync):
-                {
-                    var ip = (string)args![0]!;
-                    var id = (string)args[1]!;
-                    StatusCalls.Add((ip, id));
-                    return Task.FromResult(StatusById.TryGetValue(id, out var st) ? st : "unknown");
-                }
+                    {
+                        var ip = (string)args![0]!;
+                        var id = (string)args[1]!;
+                        StatusCalls.Add((ip, id));
+                        return Task.FromResult(StatusById.TryGetValue(id, out var st) ? st : "unknown");
+                    }
                 default:
                     throw new NotSupportedException(method.Name);
             }

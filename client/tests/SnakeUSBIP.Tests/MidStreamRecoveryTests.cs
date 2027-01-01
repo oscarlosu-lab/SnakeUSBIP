@@ -326,14 +326,14 @@ public class MidStreamRecoveryTests
                 case nameof(IUsbipService.GetConnectedDevicesAsync):
                     return Task.FromResult(Connected.ToList());
                 case nameof(IUsbipService.ConnectAsync):
-                {
-                    string ip = (string)args![0]!;
-                    string busId = (string)args[1]!;
-                    ConnectCalls.Add((ip, busId));
-                    if (FailingBusIds.Contains(busId))
-                        return Task.FromResult(new OperationResult { Success = false, Error = "BusId not found" });
-                    return Task.FromResult(new OperationResult { Success = true });
-                }
+                    {
+                        string ip = (string)args![0]!;
+                        string busId = (string)args[1]!;
+                        ConnectCalls.Add((ip, busId));
+                        if (FailingBusIds.Contains(busId))
+                            return Task.FromResult(new OperationResult { Success = false, Error = "BusId not found" });
+                        return Task.FromResult(new OperationResult { Success = true });
+                    }
                 case nameof(IUsbipService.DisconnectAsync):
                     DisconnectCalls.Add((int)args![0]!);
                     return Task.FromResult(new OperationResult { Success = true });
