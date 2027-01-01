@@ -243,6 +243,8 @@ See [docs/RASPBERRY_PI_SERVER_EN.md](docs/RASPBERRY_PI_SERVER_EN.md) for complet
   - Use **`Zero-Copy`** for throughput-heavy or buffered peripherals (mass storage, webcams/alignment cameras, 3D printers / Klipper) to reduce CPU overhead.
 - **Why do I get ghost inputs with HOTAS (e.g., Logitech X56) on Raspberry Pi 4 or Zero 2 W?**
   - Older Pi boards share a single xHCI USB host controller across ports, which can saturate or cause ghost inputs under heavy simultaneous polling. **Raspberry Pi 5** (with independent xHCI controllers via RP1) avoids this issue. For Pi 4, connect via an external powered USB 3.0 hub and reduce polling/concurrent load.
+- **Why doesn't my device connect when VirtualHere or a similar program is installed?**
+  - VirtualHere, USB Network Gate, FlexiHub, USB Redirector or `usbipd-win` can keep a device for themselves, even in the background as a Windows service. SnakeUSBIP names the program in its activity log if it finds one running: close it (or stop its service in `services.msc`), replug the device and share it again.
 
 ---
 
