@@ -20,6 +20,9 @@ import com.snakeusbip.data.AppPreferences
 import com.snakeusbip.data.SharedDeviceHistory
 import com.snakeusbip.data.UsbExportedDevice
 import com.snakeusbip.data.UsbInterfaceInfo
+import com.snakeusbip.gaming.sunshine.DeviceHandoffPolicy
+import com.snakeusbip.gaming.sunshine.HandoffMode
+import com.snakeusbip.gaming.sunshine.SunshineHandoffManager
 import com.snakeusbip.protocol.UsbIpConstants
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -121,6 +124,20 @@ class UsbHostManager private constructor(private val context: Context) {
             if (deviceClass != 0 || interfaceClasses.isEmpty()) return false
             return interfaceClasses.all { it == UsbConstants.USB_CLASS_HUB }
         }
+
+        /**
+         * Identifies built-in or standalone Bluetooth / Wi-Fi wireless controller USB devices (class 0xE0),
+         * including Misc IAD combo chips (deviceClass 0xEF) that expose a 0xE0 wireless interface.
+         * Leaves HID gamepads (0x03), vendor dongles (0xFF), audio (0x01), UVC (0x0E), storage (0x08),
+         * and CDC/Ethernet (0x02) untouched.
+         */
+        fun isWirelessControllerDevice(deviceClass: Int, interfaceClasses: List<Int>): Boolean {
+            if (deviceClass == UsbConstants.USB_CLASS_WIRELESS_CONTROLLER) return true
+            return interfaceClasses.any { it == UsbConstants.USB_CLASS_WIRELESS_CONTROLLER }
+        }
+
+        fun isAllowedByHandoffPolicy(policy: DeviceHandoffPolicy, mode: HandoffMode): Boolean =
+            SunshineHandoffManager.shouldForwardDevice(policy, mode)
     }
 
     /** Extra device-descriptor data that is only available once the device is opened. */
@@ -169,9 +186,39 @@ class UsbHostManager private constructor(private val context: Context) {
 
     fun getDeviceHistory(): SharedDeviceHistory = deviceHistory
 
+    private val handoffModeListener: (HandoffMode) -> Unit = { enforceHandoffPolicies() }
+
     private fun isHub(device: UsbDevice): Boolean {
         val ifaces = (0 until device.interfaceCount).map { device.getInterface(it).interfaceClass }
         return isHubDevice(device.deviceClass, ifaces)
+    }
+
+    private fun isWirelessController(device: UsbDevice): Boolean {
+        val ifaces = (0 until device.interfaceCount).map { device.getInterface(it).interfaceClass }
+        return isWirelessControllerDevice(device.deviceClass, ifaces)
+    }
+
+    fun isAllowedByHandoffPolicy(busId: String): Boolean {
+        val policy = AppPreferences.getDeviceHandoffPolicy(context, busId)
+        return isAllowedByHandoffPolicy(policy, SunshineHandoffManager.currentMode.value)
+    }
+
+    fun isExportAllowed(busId: String): Boolean {
+        val dev = _connectedDevices.value.find { it.busId == busId } ?: return false
+        return dev.isShared && isAllowedByHandoffPolicy(busId)
+    }
+
+    @Synchronized
+    fun enforceHandoffPolicies() {
+        var closed = false
+        for (busId in activeConnections.keys.toList()) {
+            if (!isExportAllowed(busId)) {
+                Log.i(TAG, "Closing $busId: no longer allowed by device handoff policy")
+                closed = closeDevice(busId) || closed
+            }
+        }
+        // The session worker sees the connection already closed and leaves the device marked as in use.
+        if (closed) refreshDevices()
     }
 
     private fun safeSerial(device: UsbDevice): String =
@@ -204,7 +251,8 @@ class UsbHostManager private constructor(private val context: Context) {
                         val busId = busIdFor(device.deviceName, device.deviceId)
                         if (granted) {
                             setDeviceError(busId, null)
-                            if (sharedStates.getOrDefault(busId, true)) {
+                            val defaultShare = !isWirelessController(device)
+                            if (sharedStates.getOrDefault(busId, defaultShare)) {
                                 deviceHistory.remember(
                                     device.vendorId,
                                     device.productId,
@@ -264,10 +312,12 @@ class UsbHostManager private constructor(private val context: Context) {
             addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
         }
         ContextCompat.registerReceiver(context, usbReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        SunshineHandoffManager.addModeListener(handoffModeListener)
         refreshDevices()
     }
 
     fun destroy() {
+        SunshineHandoffManager.removeModeListener(handoffModeListener)
         try {
             context.unregisterReceiver(usbReceiver)
         } catch (_: Exception) {}
@@ -306,7 +356,10 @@ class UsbHostManager private constructor(private val context: Context) {
                 }
             }
 
-            val autoShare = sharedStates.getOrDefault(busId, true)
+            // Keep wireless controllers (0xE0) visible so external BT dongles remain usable when chosen,
+            // but default them to unshared so built-in TV/SoC BT+WiFi chips are never auto-exposed.
+            val defaultAutoShare = !isWirelessController(usbDev)
+            val autoShare = sharedStates.getOrDefault(busId, defaultAutoShare)
 
             // Only alternate setting 0 counts as an interface (Android lists every alt setting)
             val interfaces = mutableListOf<UsbInterfaceInfo>()
