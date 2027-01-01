@@ -91,3 +91,22 @@ Type: filesandordirs; Name: "{app}\logs"
 Type: filesandordirs; Name: "{app}\data"
 Type: files; Name: "{app}\settings.json"
 Type: filesandordirs; Name: "{userappdata}\SnakeUSBIP-Server\logs"
+
+[Code]
+{ Closes the server before its files are removed. A normal close first, so it releases its devices and ports. }
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  ResultCode, I: Integer;
+begin
+  if (CurUninstallStep <> usUninstall) or not CheckForMutexes('Global\SnakeUSBIP_Server_SingleInstance_Mutex') then
+    Exit;
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM {#MyAppExeName}', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  for I := 1 to 20 do
+  begin
+    if not CheckForMutexes('Global\SnakeUSBIP_Server_SingleInstance_Mutex') then
+      Break;
+    Sleep(250);
+  end;
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM {#MyAppExeName}', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Sleep(500);
+end;
