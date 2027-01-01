@@ -283,7 +283,7 @@ namespace SnakeUSBIP.Services
                 {
                     var error = bindStatus.ErrorMessage ?? $"Device {busId} blocked by server export policy";
                     _logger.LogWarning("Conexión denegada por política del servidor {IP}: {Reason}", ip, error);
-                    return OperationResult.Fail(error);
+                    return OperationResult.Fail(error, bindStatus.Reason);
                 }
 
                 if (bindStatus.BoundOnDemand)
@@ -333,7 +333,7 @@ namespace SnakeUSBIP.Services
                         {
                             var error = bindStatus.ErrorMessage ?? $"Device {busId} blocked by server export policy";
                             _logger.LogWarning("Conexión denegada por política del servidor {IP}: {Reason}", ip, error);
-                            return OperationResult.Fail(error);
+                            return OperationResult.Fail(error, bindStatus.Reason);
                         }
                     }
 
@@ -721,10 +721,12 @@ namespace SnakeUSBIP.Services
             return paired?.UseMutualTls == true;
         }
 
-        private async Task<(bool Allowed, bool BoundOnDemand, string? ErrorMessage)> TryDynamicBindAsync(string ip, string busId, CancellationToken ct)
+        public const string ReasonDisconnectedByOwner = "disconnected_by_owner";
+
+        private async Task<(bool Allowed, bool BoundOnDemand, string? ErrorMessage, string? Reason)> TryDynamicBindAsync(string ip, string busId, CancellationToken ct)
         {
             if (IsMutualTlsPairedHost(ip))
-                return (true, false, null);
+                return (true, false, null, null);
 
             for (int attempt = 0; attempt < 2; attempt++)
             {
@@ -745,26 +747,11 @@ namespace SnakeUSBIP.Services
                     var respLine = await ReadBoundedUtf8Async(stream, 4096, stopAtNewLine: true, readCts.Token);
                     if (!string.IsNullOrWhiteSpace(respLine))
                     {
-                        using var doc = System.Text.Json.JsonDocument.Parse(respLine.Trim());
-                        if (doc.RootElement.TryGetProperty("status", out var statusProp))
-                        {
-                            var status = statusProp.GetString() ?? "";
-                            if (status.Equals("DENIED", StringComparison.OrdinalIgnoreCase) ||
-                                status.Equals("ERROR", StringComparison.OrdinalIgnoreCase) ||
-                                status.Equals("UNSUPPORTED", StringComparison.OrdinalIgnoreCase))
-                            {
-                                var reason = doc.RootElement.TryGetProperty("message", out var msgProp)
-                                    ? msgProp.GetString()
-                                    : $"Server rejected the bind request for device {busId}";
-                                return (false, false, reason);
-                            }
-                            if (status.Equals("OK", StringComparison.OrdinalIgnoreCase))
-                            {
-                                return (true, true, null);
-                            }
-                        }
+                        var parsed = ParseBindResponse(respLine, busId);
+                        if (parsed.HasValue)
+                            return parsed.Value;
                     }
-                    return (true, false, null);
+                    return (true, false, null, null);
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
                 {
@@ -780,7 +767,33 @@ namespace SnakeUSBIP.Services
             }
 
             // Dynamic daemon not running or unreachable; fallback to standard attach
-            return (true, false, null);
+            return (true, false, null, null);
+        }
+
+        internal static (bool Allowed, bool BoundOnDemand, string? ErrorMessage, string? Reason)? ParseBindResponse(string respLine, string busId)
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(respLine.Trim());
+            if (!doc.RootElement.TryGetProperty("status", out var statusProp))
+                return null;
+
+            var status = statusProp.GetString() ?? "";
+            if (status.Equals("DENIED", StringComparison.OrdinalIgnoreCase) ||
+                status.Equals("ERROR", StringComparison.OrdinalIgnoreCase) ||
+                status.Equals("UNSUPPORTED", StringComparison.OrdinalIgnoreCase))
+            {
+                var errorMessage = doc.RootElement.TryGetProperty("message", out var msgProp)
+                    ? msgProp.GetString()
+                    : $"Server rejected the bind request for device {busId}";
+                var reasonCode = doc.RootElement.TryGetProperty("reason", out var reasonProp)
+                    ? reasonProp.GetString()
+                    : null;
+                return (false, false, errorMessage, string.IsNullOrWhiteSpace(reasonCode) ? null : reasonCode.Trim());
+            }
+            if (status.Equals("OK", StringComparison.OrdinalIgnoreCase))
+            {
+                return (true, true, null, null);
+            }
+            return null;
         }
 
         private async Task TryDynamicUnbindAsync(string ip, string busId, CancellationToken ct)
@@ -1076,7 +1089,7 @@ namespace SnakeUSBIP.Services
                 if (!string.Equals(status, "OK", StringComparison.OrdinalIgnoreCase))
                     return status.ToLowerInvariant();
                 var state = ReadJsonString(doc.RootElement, "state");
-                return string.IsNullOrEmpty(state) ? "unknown" : state;
+                return string.IsNullOrEmpty(state) ? "unknown" : state.ToLowerInvariant();
             }
             catch
             {
