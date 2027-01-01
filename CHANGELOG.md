@@ -5,6 +5,7 @@
 ### Fixed
 - **Empty box instead of the diagnostics icon**: the diagnostics and log export buttons on Windows now use an icon that Windows can draw.
 - **Clear answer when a USB device is in use (Windows)**: connecting to a device that a program holds open no longer waits for more than a minute; the client says it is in use, in your language.
+- **USB permission requested when the server starts (Android)**: Android is now asked for permission as soon as the server starts for USB devices you already chose to share, one dialog at a time and once per connection. If you deny it, the app does not ask again on its own; the **Grant Android USB Permission** button still does. Thanks to **[@MoisQT](https://github.com/MoisQT)** for reporting it and for the idea (`MoisQT/USBAnywhere-Android@5b57ffb9`).
 
 ## [2.0.1] - 2026-12-31
 
