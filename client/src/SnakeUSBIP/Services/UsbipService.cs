@@ -309,6 +309,7 @@ namespace SnakeUSBIP.Services
                     return OperationResult.Fail("Native VHCI kernel transport is disabled.");
                 }
 
+                var attachClock = System.Diagnostics.Stopwatch.StartNew();
                 var nativeRes = VhciNativeClient.TryAttachDevice(targetHost, busId, wskEvents, once: attachOnce, serial: serial, servicePort: targetPort);
                 if (!nativeRes.InterfaceAvailable)
                 {
@@ -323,7 +324,7 @@ namespace SnakeUSBIP.Services
                      nativeRes.InterfaceAvailable &&
                      !nativeRes.ShouldFallbackToCli &&
                      nativeRes.Port <= 0 &&
-                     (bindStatus.BoundOnDemand || VhciNativeClient.IsTransientNotReadyError(nativeRes.Win32Error));
+                     VhciNativeClient.ShouldRetryAttach(nativeRes.Win32Error, bindStatus.BoundOnDemand, attachClock.Elapsed);
                      rIdx++)
                 {
                     if (!bindStatus.BoundOnDemand || rIdx == 1)
@@ -338,6 +339,7 @@ namespace SnakeUSBIP.Services
                     }
 
                     await Task.Delay(retryDelaysMs[rIdx], ct);
+                    attachClock.Restart();
                     nativeRes = VhciNativeClient.TryAttachDevice(targetHost, busId, wskEvents, once: attachOnce, serial: serial, servicePort: targetPort);
                 }
 
@@ -369,7 +371,7 @@ namespace SnakeUSBIP.Services
 
                 var nativeError = nativeRes.ErrorMessage ?? $"VHCI attach failed with Win32 error {nativeRes.Win32Error}.";
                 _logger.LogError("Fallo IOCTL nativo al conectar {BusId}: {Error}", busId, nativeError);
-                return OperationResult.Fail(nativeError);
+                return OperationResult.Fail(nativeError, VhciNativeClient.IsDeviceBusyError(nativeRes.Win32Error) ? ReasonDeviceBusy : null);
             }
             catch (Exception ex)
             {
@@ -802,6 +804,7 @@ namespace SnakeUSBIP.Services
         }
 
         public const string ReasonDisconnectedByOwner = "disconnected_by_owner";
+        public const string ReasonDeviceBusy = "device_busy";
 
         private async Task<(bool Allowed, bool BoundOnDemand, string? ErrorMessage, string? Reason)> TryDynamicBindAsync(string ip, string busId, CancellationToken ct)
         {

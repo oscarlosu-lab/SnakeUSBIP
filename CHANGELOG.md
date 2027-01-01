@@ -4,6 +4,7 @@
 
 ### Fixed
 - **Empty box instead of the diagnostics icon**: the diagnostics and log export buttons on Windows now use an icon that Windows can draw.
+- **Clear answer when a USB device is in use (Windows)**: connecting to a device that a program holds open no longer waits for more than a minute; the client says it is in use, in your language.
 
 ## [2.0.1] - 2026-12-31
 
