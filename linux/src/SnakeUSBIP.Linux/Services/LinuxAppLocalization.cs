@@ -35,7 +35,7 @@ public sealed class LinuxAppLocalization
     {
         ["en"] = new()
         {
-            ["update_banner_title"] = "New version v{0} available",
+            ["update_banner_title"] = "SnakeUSBIP is now USBAnywhere: v{0} available",
             ["update_btn_now"] = "Update now",
             ["update_btn_postpone"] = "Later (24h)",
             ["update_btn_skip"] = "Skip",
@@ -86,7 +86,7 @@ public sealed class LinuxAppLocalization
         },
         ["es"] = new()
         {
-            ["update_banner_title"] = "Nueva versión v{0} disponible",
+            ["update_banner_title"] = "SnakeUSBIP ahora es USBAnywhere: v{0} disponible",
             ["update_btn_now"] = "Actualizar ahora",
             ["update_btn_postpone"] = "Posponer (24 h)",
             ["update_btn_skip"] = "Omitir",
@@ -137,7 +137,7 @@ public sealed class LinuxAppLocalization
         },
         ["zh-CN"] = new()
         {
-            ["update_banner_title"] = "发现新版本 v{0}",
+            ["update_banner_title"] = "SnakeUSBIP 现已更名为 USBAnywhere：v{0} 可用",
             ["update_btn_now"] = "立即更新",
             ["update_btn_postpone"] = "稍后 (24h)",
             ["update_btn_skip"] = "跳过",
@@ -188,7 +188,7 @@ public sealed class LinuxAppLocalization
         },
         ["ja"] = new()
         {
-            ["update_banner_title"] = "新しいバージョン v{0} が利用可能",
+            ["update_banner_title"] = "SnakeUSBIP は USBAnywhere になりました：v{0} が利用可能",
             ["update_btn_now"] = "今すぐ更新",
             ["update_btn_postpone"] = "あとで (24h)",
             ["update_btn_skip"] = "スキップ",
@@ -239,7 +239,7 @@ public sealed class LinuxAppLocalization
         },
         ["ko"] = new()
         {
-            ["update_banner_title"] = "새 버전 v{0} 사용 가능",
+            ["update_banner_title"] = "SnakeUSBIP가 USBAnywhere로 바뀌었습니다: v{0} 사용 가능",
             ["update_btn_now"] = "지금 업데이트",
             ["update_btn_postpone"] = "나중에 (24h)",
             ["update_btn_skip"] = "건너뛰기",
@@ -290,7 +290,7 @@ public sealed class LinuxAppLocalization
         },
         ["de"] = new()
         {
-            ["update_banner_title"] = "Neue Version v{0} verfügbar",
+            ["update_banner_title"] = "SnakeUSBIP heißt jetzt USBAnywhere: v{0} verfügbar",
             ["update_btn_now"] = "Jetzt aktualisieren",
             ["update_btn_postpone"] = "Später (24h)",
             ["update_btn_skip"] = "Überspringen",
@@ -341,7 +341,7 @@ public sealed class LinuxAppLocalization
         },
         ["fr"] = new()
         {
-            ["update_banner_title"] = "Nouvelle version v{0} disponible",
+            ["update_banner_title"] = "SnakeUSBIP devient USBAnywhere : v{0} disponible",
             ["update_btn_now"] = "Mettre à jour",
             ["update_btn_postpone"] = "Plus tard (24h)",
             ["update_btn_skip"] = "Ignorer",
@@ -392,7 +392,7 @@ public sealed class LinuxAppLocalization
         },
         ["pt"] = new()
         {
-            ["update_banner_title"] = "Nova versão v{0} disponível",
+            ["update_banner_title"] = "SnakeUSBIP agora é USBAnywhere: v{0} disponível",
             ["update_btn_now"] = "Atualizar agora",
             ["update_btn_postpone"] = "Depois (24h)",
             ["update_btn_skip"] = "Ignorar",
@@ -443,7 +443,7 @@ public sealed class LinuxAppLocalization
         },
         ["hi"] = new()
         {
-            ["update_banner_title"] = "नया संस्करण v{0} उपलब्ध है",
+            ["update_banner_title"] = "SnakeUSBIP अब USBAnywhere है: v{0} उपलब्ध",
             ["update_btn_now"] = "अभी अपडेट करें",
             ["update_btn_postpone"] = "बाद में (24h)",
             ["update_btn_skip"] = "छोड़ें",
@@ -494,7 +494,7 @@ public sealed class LinuxAppLocalization
         },
         ["ar"] = new()
         {
-            ["update_banner_title"] = "يتوفر الإصدار الجديد v{0}",
+            ["update_banner_title"] = "أصبح SnakeUSBIP الآن USBAnywhere: الإصدار v{0} متوفر",
             ["update_btn_now"] = "التحديث الآن",
             ["update_btn_postpone"] = "لاحقًا (24س)",
             ["update_btn_skip"] = "تخطي",
@@ -545,7 +545,7 @@ public sealed class LinuxAppLocalization
         },
         ["ru"] = new()
         {
-            ["update_banner_title"] = "Доступна новая версия v{0}",
+            ["update_banner_title"] = "SnakeUSBIP теперь USBAnywhere: доступна v{0}",
             ["update_btn_now"] = "Обновить сейчас",
             ["update_btn_postpone"] = "Позже (24ч)",
             ["update_btn_skip"] = "Пропустить",
@@ -596,7 +596,7 @@ public sealed class LinuxAppLocalization
         },
         ["it"] = new()
         {
-            ["update_banner_title"] = "Nuova versione v{0} disponibile",
+            ["update_banner_title"] = "SnakeUSBIP ora è USBAnywhere: v{0} disponibile",
             ["update_btn_now"] = "Aggiorna ora",
             ["update_btn_postpone"] = "Più tardi (24h)",
             ["update_btn_skip"] = "Salta",
@@ -647,7 +647,7 @@ public sealed class LinuxAppLocalization
         },
         ["id"] = new()
         {
-            ["update_banner_title"] = "Versi baru v{0} tersedia",
+            ["update_banner_title"] = "SnakeUSBIP kini menjadi USBAnywhere: v{0} tersedia",
             ["update_btn_now"] = "Perbarui sekarang",
             ["update_btn_postpone"] = "Nanti (24j)",
             ["update_btn_skip"] = "Lewati",
@@ -698,7 +698,7 @@ public sealed class LinuxAppLocalization
         },
         ["tr"] = new()
         {
-            ["update_banner_title"] = "Yeni sürüm v{0} mevcut",
+            ["update_banner_title"] = "SnakeUSBIP artık USBAnywhere: v{0} mevcut",
             ["update_btn_now"] = "Şimdi güncelle",
             ["update_btn_postpone"] = "Daha sonra (24s)",
             ["update_btn_skip"] = "Atla",
@@ -749,7 +749,7 @@ public sealed class LinuxAppLocalization
         },
         ["pl"] = new()
         {
-            ["update_banner_title"] = "Dostępna nowa wersja v{0}",
+            ["update_banner_title"] = "SnakeUSBIP to teraz USBAnywhere: dostępna v{0}",
             ["update_btn_now"] = "Aktualizuj teraz",
             ["update_btn_postpone"] = "Później (24h)",
             ["update_btn_skip"] = "Pomiń",

@@ -10,16 +10,16 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>SnakeUSBIP-Server</AssemblyName>
     <RootNamespace>SnakeUSBIP.Server</RootNamespace>
-    <Version>2.0.1</Version>
-    <AssemblyVersion>2.0.1.0</AssemblyVersion>
-    <FileVersion>2.0.1.0</FileVersion>
-    <InformationalVersion>2.0.1</InformationalVersion>
+    <Version>2.0.2</Version>
+    <AssemblyVersion>2.0.2.0</AssemblyVersion>
+    <FileVersion>2.0.2.0</FileVersion>
+    <InformationalVersion>2.0.2</InformationalVersion>
     <Company>oscarlosu-lab</Company>
     <Authors>oscarlosu-lab</Authors>
     <Copyright>Copyright (c) 2025-2026 oscarlosu-lab</Copyright>
     <Product>SnakeUSBIP Server</Product>
     <Description>SnakeUSBIP Server for Windows - Share local USB devices over LAN, Wi-Fi &amp; VPN</Description>
-    <RepositoryUrl>https://github.com/oscarlosu-lab/SnakeUSBIP-Server</RepositoryUrl>
+    <RepositoryUrl>https://github.com/oscarlosu-lab/SnakeUSBIP</RepositoryUrl>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>icon.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>

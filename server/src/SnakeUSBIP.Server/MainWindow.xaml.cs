@@ -811,7 +811,7 @@ public partial class MainWindow : Window
         {
             Process.Start(new ProcessStartInfo
             {
-                FileName = "https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest",
+                FileName = "https://github.com/oscarlosu-lab/USBAnywhere/releases/latest",
                 UseShellExecute = true
             });
         }
@@ -919,7 +919,7 @@ public partial class MainWindow : Window
         if (btnDiagnostics != null) btnDiagnostics.IsEnabled = false;
         try
         {
-            string appVersion = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "2.0.1";
+            string appVersion = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "2.0.2";
             var devicesSnapshot = _deviceCollection.ToList();
             string[] recentLogs = txtLog.Text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
             string driverStatus = _driverInstaller.IsReady()
@@ -940,7 +940,7 @@ public partial class MainWindow : Window
             try { System.Windows.Clipboard.SetText(markdown); } catch { }
 
             string issueUrl = ServerDiagnosticsService.BuildGitHubIssueUrl(
-                "oscarlosu-lab/SnakeUSBIP-Server", "SnakeUSBIP Server", appVersion, markdown);
+                "oscarlosu-lab/SnakeUSBIP", "SnakeUSBIP Server", appVersion, markdown);
             AddLocalizedLog("log_diagnostics_shown");
             ShowOneClickDiagnosticsDialog(markdown, savedPath, issueUrl);
         }
@@ -1108,7 +1108,7 @@ public partial class MainWindow : Window
                 {
                     Process.Start(new ProcessStartInfo
                     {
-                        FileName = "https://github.com/oscarlosu-lab/SnakeUSBIP-Server/issues/new",
+                        FileName = "https://github.com/oscarlosu-lab/SnakeUSBIP/issues/new",
                         UseShellExecute = true
                     });
                 }

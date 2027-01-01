@@ -182,6 +182,68 @@ final class ProtocolTests: XCTestCase {
         XCTAssertTrue(MacUpdateChecker.shouldPrompt(currentVersion: "4.0.0", latestVersion: "v4.1.0", autoCheckEnabled: false, skippedVersion: "4.1.0", snoozeUntilUtc: snooze, nowUtc: now, isManualCheck: true))
     }
 
+    func testMacUpdateCheckerPointsToUSBAnywhereServerAndParsesMacRelease() throws {
+        XCTAssertEqual(
+            MacUpdateChecker.releasesApiUrl,
+            "https://api.github.com/repos/oscarlosu-lab/USBAnywhere-Server/releases/latest"
+        )
+        XCTAssertTrue(MacUpdateChecker.isNewerVersion(latest: "v4.0.1", current: "2.0.2"))
+
+        let json = """
+        {
+          "tag_name": "v4.0.1",
+          "html_url": "https://github.com/oscarlosu-lab/USBAnywhere-Server/releases/tag/v4.0.1",
+          "assets": [
+            { "name": "USBAnywhere-Server-macOS-v4.0.1.zip", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere-Server/releases/download/v4.0.1/USBAnywhere-Server-macOS-v4.0.1.zip" },
+            { "name": "USBAnywhere-Server-macOS-v4.0.1.app.zip", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere-Server/releases/download/v4.0.1/USBAnywhere-Server-macOS-v4.0.1.app.zip" },
+            { "name": "SHA256SUMS-macOS.txt", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere-Server/releases/download/v4.0.1/SHA256SUMS-macOS.txt" }
+          ]
+        }
+        """
+        let release = try XCTUnwrap(MacUpdateChecker.parseLatestReleaseJson(Data(json.utf8), currentVersion: "2.0.2"))
+        XCTAssertTrue(release.updateAvailable)
+        XCTAssertEqual(release.currentVersion, "2.0.2")
+        XCTAssertEqual(release.latestVersion, "4.0.1")
+        XCTAssertEqual(release.assetName, "USBAnywhere-Server-macOS-v4.0.1.app.zip")
+        XCTAssertEqual(release.sha256SumsUrl?.lastPathComponent, "SHA256SUMS-macOS.txt")
+        XCTAssertTrue(MacUpdateChecker.isTrustedUrl(try XCTUnwrap(release.downloadUrl)))
+
+        let bothSumsMacFirstJson = """
+        {
+          "tag_name": "v4.0.1",
+          "assets": [
+            { "name": "SHA256SUMS-macOS.txt", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere-Server/releases/download/v4.0.1/SHA256SUMS-macOS.txt" },
+            { "name": "SHA256SUMS.txt", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere-Server/releases/download/v4.0.1/SHA256SUMS.txt" }
+          ]
+        }
+        """
+        let bothMacFirst = try XCTUnwrap(MacUpdateChecker.parseLatestReleaseJson(Data(bothSumsMacFirstJson.utf8), currentVersion: "2.0.2"))
+        XCTAssertEqual(bothMacFirst.sha256SumsUrl?.lastPathComponent, "SHA256SUMS-macOS.txt")
+
+        let bothSumsGenericFirstJson = """
+        {
+          "tag_name": "v4.0.1",
+          "assets": [
+            { "name": "SHA256SUMS.txt", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere-Server/releases/download/v4.0.1/SHA256SUMS.txt" },
+            { "name": "SHA256SUMS-macOS.txt", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere-Server/releases/download/v4.0.1/SHA256SUMS-macOS.txt" }
+          ]
+        }
+        """
+        let bothGenericFirst = try XCTUnwrap(MacUpdateChecker.parseLatestReleaseJson(Data(bothSumsGenericFirstJson.utf8), currentVersion: "2.0.2"))
+        XCTAssertEqual(bothGenericFirst.sha256SumsUrl?.lastPathComponent, "SHA256SUMS-macOS.txt")
+
+        let genericOnlySumsJson = """
+        {
+          "tag_name": "v4.0.1",
+          "assets": [
+            { "name": "SHA256SUMS.txt", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere-Server/releases/download/v4.0.1/SHA256SUMS.txt" }
+          ]
+        }
+        """
+        let genericOnly = try XCTUnwrap(MacUpdateChecker.parseLatestReleaseJson(Data(genericOnlySumsJson.utf8), currentVersion: "2.0.2"))
+        XCTAssertEqual(genericOnly.sha256SumsUrl?.lastPathComponent, "SHA256SUMS.txt")
+    }
+
     func testVirtualMacMicDescriptorAndRingBuffer() {
         let mic = VirtualMacMicDevice()
         let dev = mic.buildDeviceDescriptor()

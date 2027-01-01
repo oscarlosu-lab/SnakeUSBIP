@@ -2,10 +2,10 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v2.0.1** | [🌍 Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases y Descargas](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Producto Final)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [📖 Manual de Usuario](docs/USAGE_ES.md) | [🌐 Conexión VPN](docs/VPN_INTERNET_ES.md)
+**v2.0.2** | [🌍 Web Oficial](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases y Descargas](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Producto Final)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [📖 Manual de Usuario](docs/USAGE_ES.md) | [🌐 Conexión VPN](docs/VPN_INTERNET_ES.md)
 
 > [!IMPORTANT]
-> **Aviso de Migración — Transición hacia [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere):** `SnakeUSBIP` se está migrando a **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**. `SnakeUSBIP` es el repositorio donde se prueban e integran primero las mejoras antes de su validación final, mientras que **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)** es el producto final recomendado.
+> **SnakeUSBIP ahora es [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere).** La `v2.0.2` es la última versión de SnakeUSBIP: su aviso de actualización te lleva a USBAnywhere, donde sigue el desarrollo. En Windows, el instalador de USBAnywhere conserva tus ajustes. Si empiezas ahora, instala [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere) directamente.
 
 > [!CAUTION]
 > **Aviso de Seguridad — Solo Descargas Oficiales:** Las versiones oficiales se distribuyen **exclusivamente** a través de [oscarlosu-lab/USBAnywhere/releases](https://github.com/oscarlosu-lab/USBAnywhere/releases), [oscarlosu-lab/USBAnywhere-Downloads](https://github.com/oscarlosu-lab/USBAnywhere-Downloads), [oscarlosu-lab/USBAnywhere-Android/releases](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases) y [oscarlosu-lab/SnakeUSBIP/releases](https://github.com/oscarlosu-lab/SnakeUSBIP/releases). **No** descargues archivos desde espejos de terceros ni clones de suplantación (como `kingakov2908/USBAnywhere`, `kingakov2908.github.io`, `Sabinsuborderhyperoartia354/USBAnywhere-Android` o `sabinsuborderhyperoartia354.github.io`). Verifica siempre las sumas SHA-256.
@@ -37,7 +37,7 @@ Transforma cualquier dispositivo Linux (o PC Windows) en un Hub USB Virtual de a
 
 ## ⚔️ ¿Por qué cambiar de VirtualHere a SnakeUSBIP?
 
-| Característica | **SnakeUSBIP v2.0.1** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
+| Característica | **SnakeUSBIP v2.0.2** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
 | :--- | :---: | :---: | :---: | :---: |
 | **Precio y Licencia** | **100% Gratis y Código Abierto (GPLv3)** | Gratis (1 disp.) · 49+ USD / Serv. | ~15–30+ USD / mes SaaS | +159,00 USD |
 | **Dispositivos Simultáneos (Free)** | **♾️ Ilimitados** | ⚠️ Solo 1 (Edición gratuita) | ❌ Trial 20 min / 1 Conex. | ❌ Trial limitado |
@@ -89,7 +89,13 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 
 ---
 
-## 🆕 Novedades en v2.0.1
+## 🆕 Novedades en v2.0.2
+
+- ➡️ **Paso a USBAnywhere**: El aviso de actualización ofrece ahora USBAnywhere en Windows, Linux, macOS y Android.
+- 🔌 **USB en uso (Windows)**: El cliente lo dice claramente en vez de esperar más de un minuto.
+- 📱 **Permiso USB en Android**: Se pide al arrancar el servidor, solo para los dispositivos que ya elegiste compartir.
+
+### Desde v2.0.1
 
 - 🎬 **Favoritos solo durante el stream**: Ya no se vuelven a conectar cuando el stream termina. Si tu programa de streaming no se reconoce (por ejemplo, Virtual Desktop), elige el modo `always`.
 - 🐧 **`snakeusbip-ctl` en Linux**: `attach`, `detach` y `suspend` ya no fallan cuando hay un dispositivo conectado.
@@ -123,14 +129,14 @@ Conecta tu grabadora láser diodo (GRBL/Ruida) y tu cámara cenital simultáneam
 ## 📦 Instalación
 
 ### Opción 1: Portable (Sin instalación)
-1. Descarga desde [SnakeUSBIP Releases (v2.0.1)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.1):
-   - **Windows x64 (Cliente + Servidor Portable)**: `SnakeUSBIP_v2.0.1_Portable_win-x64.zip`
+1. Descarga desde [SnakeUSBIP Releases (v2.0.2)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.2):
+   - **Windows x64 (Cliente + Servidor Portable)**: `SnakeUSBIP_v2.0.2_Portable_win-x64.zip`
 2. Extrae el ZIP en cualquier carpeta
 3. Ejecuta `SnakeUSBIP.exe` como Administrador
 4. ¡Listo!
 
 ### Opción 2: Instalador (x64 Recomendado)
-1. Descarga `SnakeUSBIP_Setup_v2.0.1.exe` (Cliente) o `SnakeUSBIP-Server_Setup_v2.0.1.exe` (Servidor) desde [SnakeUSBIP Releases (v2.0.1)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.1)
+1. Descarga `SnakeUSBIP_Setup_v2.0.2.exe` (Cliente) o `SnakeUSBIP-Server_Setup_v2.0.2.exe` (Servidor) desde [SnakeUSBIP Releases (v2.0.2)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.2)
 2. Ejecuta el instalador como Administrador
 3. Sigue el asistente de instalación
 

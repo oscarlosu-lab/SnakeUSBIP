@@ -88,6 +88,14 @@ $zipPath = "$OutputDir\installer\SnakeUSBIP_v$Version`_Portable_win-x64.zip"
 Compress-Archive -Path "$OutputDir\portable\*" -DestinationPath $zipPath -Force
 Write-Host "  [OK] Paquete Portable ZIP generado." -ForegroundColor Green
 
+# ZIP solo del servidor: es el que busca el actualizador integrado de la edicion portable
+$serverStage = "$OutputDir\server-portable"
+Copy-Item "$OutputDir\portable\server" $serverStage -Recurse -Force
+Set-Content -Path "$serverStage\portable.flag" -Value "portable" -Encoding ascii
+Compress-Archive -Path "$serverStage\*" -DestinationPath "$OutputDir\installer\SnakeUSBIP-Server-v$Version-x64-Portable.zip" -Force
+Remove-Item $serverStage -Recurse -Force
+Write-Host "  [OK] Paquete Portable ZIP del servidor generado." -ForegroundColor Green
+
 $innoScript = "$PSScriptRoot\..\client\installer\SnakeUSBIP.iss"
 if (Test-Path $innoScript) {
     $iscc = Get-Command "iscc" -ErrorAction SilentlyContinue

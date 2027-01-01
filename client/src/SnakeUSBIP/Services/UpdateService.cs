@@ -19,7 +19,8 @@ namespace SnakeUSBIP.Services;
 /// </summary>
 public class UpdateService : IUpdateService
 {
-    private const string GITHUB_REPO = "oscarlosu-lab/SnakeUSBIP";
+    // SnakeUSBIP continues as USBAnywhere: this version only offers that product as its update.
+    internal const string GITHUB_REPO = "oscarlosu-lab/USBAnywhere";
     private readonly string _currentVersion;
     private readonly ILogger<UpdateService> _logger;
     private readonly IEnvironmentService _env;

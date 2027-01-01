@@ -21,7 +21,7 @@ public sealed record LinuxUpdateInfo(
 /// </summary>
 public sealed class LinuxUpdateService
 {
-    public const string DefaultRepo = "oscarlosu-lab/SnakeUSBIP";
+    public const string DefaultRepo = "oscarlosu-lab/USBAnywhere";
 
     private readonly HttpClient _httpClient;
     private readonly string _currentVersion;
@@ -36,7 +36,7 @@ public sealed class LinuxUpdateService
 
     public static string GetAssemblyVersion()
     {
-        return Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "2.0.1";
+        return Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "2.0.2";
     }
 
     public async Task<LinuxUpdateInfo> CheckForUpdatesAsync(CancellationToken ct = default)

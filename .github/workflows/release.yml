@@ -115,6 +115,8 @@ jobs:
           chmod +x "$PKG_DIR/snakeusbip-server-mac" "$PKG_DIR/install.sh" "$PKG_DIR/uninstall.sh"
           tar -czvf "SnakeUSBIP-Server-macOS-v${VERSION}.tar.gz" "$PKG_DIR"
           mv "SnakeUSBIP-Server-macOS-v${VERSION}.tar.gz" dist-mac/
+          # install-server-mac.sh downloads the plain binary by this fixed name
+          cp "$BIN_DIR/snakeusbip-server-mac" dist-mac/
 
           APP_NAME="SnakeUSBIP Server.app"
           APP_ZIP="dist-mac/SnakeUSBIP-Server-macOS-App-v${VERSION}.zip"

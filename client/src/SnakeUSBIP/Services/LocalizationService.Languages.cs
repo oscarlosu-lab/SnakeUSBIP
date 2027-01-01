@@ -10,7 +10,7 @@ public partial class LocalizationService
         // Chinese (Simplified)
         translations["zh-CN"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "发现新版本 v{0}",
+            ["update_banner_title"] = "SnakeUSBIP 现已更名为 USBAnywhere：v{0} 可用",
             ["update_btn_now"] = "立即更新",
             ["update_btn_postpone"] = "稍后 (24h)",
             ["update_btn_skip"] = "跳过",
@@ -225,7 +225,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "正在列出 {0} 台服务器上的设备...",
             ["log_listed_devices"] = "已列出 {1} 台服务器上的 {0} 个设备",
             ["log_checking_updates"] = "正在检查更新...",
-            ["log_update_available"] = "有新版本可用：{0}",
+            ["log_update_available"] = "有新版本可用：USBAnywhere v{0}",
             ["log_downloading_update"] = "正在下载更新...",
             ["log_update_failed"] = "更新失败",
             ["log_latest_version"] = "您已使用最新版本 (v{0})",
@@ -275,7 +275,7 @@ public partial class LocalizationService
         // Japanese
         translations["ja"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "新しいバージョン v{0} が利用可能",
+            ["update_banner_title"] = "SnakeUSBIP は USBAnywhere になりました：v{0} が利用可能",
             ["update_btn_now"] = "今すぐ更新",
             ["update_btn_postpone"] = "あとで (24h)",
             ["update_btn_skip"] = "スキップ",
@@ -490,7 +490,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "{0} 台のサーバー上のデバイスを一覧表示中...",
             ["log_listed_devices"] = "{1} 台のサーバー上の {0} 台のデバイスを一覧表示しました",
             ["log_checking_updates"] = "更新を確認中...",
-            ["log_update_available"] = "新しいバージョンがあります: {0}",
+            ["log_update_available"] = "新しいバージョンがあります: USBAnywhere v{0}",
             ["log_downloading_update"] = "更新をダウンロード中...",
             ["log_update_failed"] = "更新に失敗しました",
             ["log_latest_version"] = "最新バージョンです (v{0})",
@@ -540,7 +540,7 @@ public partial class LocalizationService
         // Korean
         translations["ko"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "새 버전 v{0} 사용 가능",
+            ["update_banner_title"] = "SnakeUSBIP가 USBAnywhere로 바뀌었습니다: v{0} 사용 가능",
             ["update_btn_now"] = "지금 업데이트",
             ["update_btn_postpone"] = "나중에 (24h)",
             ["update_btn_skip"] = "건너뛰기",
@@ -755,7 +755,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "{0}개 서버의 장치 목록을 가져오는 중...",
             ["log_listed_devices"] = "서버 {1}개에서 장치 {0}개 나열됨",
             ["log_checking_updates"] = "업데이트 확인 중...",
-            ["log_update_available"] = "새 버전 사용 가능: {0}",
+            ["log_update_available"] = "새 버전 사용 가능: USBAnywhere v{0}",
             ["log_downloading_update"] = "업데이트 다운로드 중...",
             ["log_update_failed"] = "업데이트 실패",
             ["log_latest_version"] = "최신 버전을 사용 중입니다 (v{0})",
@@ -805,7 +805,7 @@ public partial class LocalizationService
         // German
         translations["de"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Neue Version v{0} verfügbar",
+            ["update_banner_title"] = "SnakeUSBIP heißt jetzt USBAnywhere: v{0} verfügbar",
             ["update_btn_now"] = "Jetzt aktualisieren",
             ["update_btn_postpone"] = "Später (24h)",
             ["update_btn_skip"] = "Überspringen",
@@ -1020,7 +1020,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "Geräte auf {0} Server(n) werden aufgelistet...",
             ["log_listed_devices"] = "{0} Geräte auf {1} Server(n) aufgelistet",
             ["log_checking_updates"] = "Suche nach Updates...",
-            ["log_update_available"] = "Neue Version verfügbar: {0}",
+            ["log_update_available"] = "Neue Version verfügbar: USBAnywhere v{0}",
             ["log_downloading_update"] = "Update wird heruntergeladen...",
             ["log_update_failed"] = "Update fehlgeschlagen",
             ["log_latest_version"] = "Sie haben die neueste Version (v{0})",
@@ -1070,7 +1070,7 @@ public partial class LocalizationService
         // French
         translations["fr"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Nouvelle version v{0} disponible",
+            ["update_banner_title"] = "SnakeUSBIP devient USBAnywhere : v{0} disponible",
             ["update_btn_now"] = "Mettre à jour",
             ["update_btn_postpone"] = "Plus tard (24h)",
             ["update_btn_skip"] = "Ignorer",
@@ -1285,7 +1285,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "Liste des périphériques sur {0} serveur(s)...",
             ["log_listed_devices"] = "{0} périphériques listés sur {1} serveur(s)",
             ["log_checking_updates"] = "Recherche de mises à jour...",
-            ["log_update_available"] = "Nouvelle version disponible : {0}",
+            ["log_update_available"] = "Nouvelle version disponible : USBAnywhere v{0}",
             ["log_downloading_update"] = "Téléchargement de la mise à jour...",
             ["log_update_failed"] = "Échec de la mise à jour",
             ["log_latest_version"] = "Vous disposez de la dernière version (v{0})",
@@ -1335,7 +1335,7 @@ public partial class LocalizationService
         // Portuguese
         translations["pt"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Nova versão v{0} disponível",
+            ["update_banner_title"] = "SnakeUSBIP agora é USBAnywhere: v{0} disponível",
             ["update_btn_now"] = "Atualizar agora",
             ["update_btn_postpone"] = "Depois (24h)",
             ["update_btn_skip"] = "Ignorar",
@@ -1550,7 +1550,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "Listando dispositivos em {0} servidor(es)...",
             ["log_listed_devices"] = "{0} dispositivos listados em {1} servidor(es)",
             ["log_checking_updates"] = "Verificando atualizações...",
-            ["log_update_available"] = "Nova versão disponível: {0}",
+            ["log_update_available"] = "Nova versão disponível: USBAnywhere v{0}",
             ["log_downloading_update"] = "Baixando atualização...",
             ["log_update_failed"] = "Falha na atualização",
             ["log_latest_version"] = "Você tem a versão mais recente (v{0})",
@@ -1600,7 +1600,7 @@ public partial class LocalizationService
         // Hindi
         translations["hi"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "नया संस्करण v{0} उपलब्ध है",
+            ["update_banner_title"] = "SnakeUSBIP अब USBAnywhere है: v{0} उपलब्ध",
             ["update_btn_now"] = "अभी अपडेट करें",
             ["update_btn_postpone"] = "बाद में (24h)",
             ["update_btn_skip"] = "छोड़ें",
@@ -1815,7 +1815,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "{0} सर्वर पर डिवाइस सूचीबद्ध हो रहे हैं...",
             ["log_listed_devices"] = "{1} सर्वर पर {0} डिवाइस सूचीबद्ध हुए",
             ["log_checking_updates"] = "अपडेट जांचे जा रहे हैं...",
-            ["log_update_available"] = "नया संस्करण उपलब्ध है: {0}",
+            ["log_update_available"] = "नया संस्करण उपलब्ध है: USBAnywhere v{0}",
             ["log_downloading_update"] = "अपडेट डाउनलोड हो रहा है...",
             ["log_update_failed"] = "अपडेट विफल",
             ["log_latest_version"] = "आपके पास नवीनतम संस्करण है (v{0})",
@@ -1865,7 +1865,7 @@ public partial class LocalizationService
         // Arabic (RTL)
         translations["ar"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "يتوفر الإصدار الجديد v{0}",
+            ["update_banner_title"] = "أصبح SnakeUSBIP الآن USBAnywhere: الإصدار v{0} متوفر",
             ["update_btn_now"] = "التحديث الآن",
             ["update_btn_postpone"] = "لاحقًا (24س)",
             ["update_btn_skip"] = "تخطي",
@@ -2080,7 +2080,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "سرد الأجهزة على {0} خادم...",
             ["log_listed_devices"] = "تم سرد {0} جهاز على {1} خادم",
             ["log_checking_updates"] = "جارٍ التحقق من التحديثات...",
-            ["log_update_available"] = "يتوفر إصدار جديد: {0}",
+            ["log_update_available"] = "يتوفر إصدار جديد: USBAnywhere v{0}",
             ["log_downloading_update"] = "جارٍ تنزيل التحديث...",
             ["log_update_failed"] = "فشل التحديث",
             ["log_latest_version"] = "لديك أحدث إصدار (v{0})",
@@ -2130,7 +2130,7 @@ public partial class LocalizationService
         // Russian
         translations["ru"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Доступна новая версия v{0}",
+            ["update_banner_title"] = "SnakeUSBIP теперь USBAnywhere: доступна v{0}",
             ["update_btn_now"] = "Обновить сейчас",
             ["update_btn_postpone"] = "Позже (24ч)",
             ["update_btn_skip"] = "Пропустить",
@@ -2345,7 +2345,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "Получение списка устройств на серверах: {0}...",
             ["log_listed_devices"] = "Получено устройств: {0} на серверах: {1}",
             ["log_checking_updates"] = "Проверка обновлений...",
-            ["log_update_available"] = "Доступна новая версия: {0}",
+            ["log_update_available"] = "Доступна новая версия: USBAnywhere v{0}",
             ["log_downloading_update"] = "Загрузка обновления...",
             ["log_update_failed"] = "Не удалось обновить",
             ["log_latest_version"] = "У вас последняя версия (v{0})",
@@ -2395,7 +2395,7 @@ public partial class LocalizationService
         // Italian
         translations["it"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Nuova versione v{0} disponibile",
+            ["update_banner_title"] = "SnakeUSBIP ora è USBAnywhere: v{0} disponibile",
             ["update_btn_now"] = "Aggiorna ora",
             ["update_btn_postpone"] = "Più tardi (24h)",
             ["update_btn_skip"] = "Salta",
@@ -2610,7 +2610,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "Elenco dei dispositivi su {0} server...",
             ["log_listed_devices"] = "Elencati {0} dispositivi su {1} server",
             ["log_checking_updates"] = "Controllo aggiornamenti...",
-            ["log_update_available"] = "Nuova versione disponibile: {0}",
+            ["log_update_available"] = "Nuova versione disponibile: USBAnywhere v{0}",
             ["log_downloading_update"] = "Download dell'aggiornamento...",
             ["log_update_failed"] = "Aggiornamento non riuscito",
             ["log_latest_version"] = "Hai l'ultima versione (v{0})",
@@ -2660,7 +2660,7 @@ public partial class LocalizationService
         // Indonesian
         translations["id"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Versi baru v{0} tersedia",
+            ["update_banner_title"] = "SnakeUSBIP kini menjadi USBAnywhere: v{0} tersedia",
             ["update_btn_now"] = "Perbarui sekarang",
             ["update_btn_postpone"] = "Nanti (24j)",
             ["update_btn_skip"] = "Lewati",
@@ -2875,7 +2875,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "Mencantumkan perangkat di {0} server...",
             ["log_listed_devices"] = "{0} perangkat tercantum di {1} server",
             ["log_checking_updates"] = "Memeriksa pembaruan...",
-            ["log_update_available"] = "Versi baru tersedia: {0}",
+            ["log_update_available"] = "Versi baru tersedia: USBAnywhere v{0}",
             ["log_downloading_update"] = "Mengunduh pembaruan...",
             ["log_update_failed"] = "Pembaruan gagal",
             ["log_latest_version"] = "Anda menggunakan versi terbaru (v{0})",
@@ -2925,7 +2925,7 @@ public partial class LocalizationService
         // Turkish
         translations["tr"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Yeni sürüm v{0} mevcut",
+            ["update_banner_title"] = "SnakeUSBIP artık USBAnywhere: v{0} mevcut",
             ["update_btn_now"] = "Şimdi güncelle",
             ["update_btn_postpone"] = "Daha sonra (24s)",
             ["update_btn_skip"] = "Atla",
@@ -3140,7 +3140,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "{0} sunucudaki aygıtlar listeleniyor...",
             ["log_listed_devices"] = "{1} sunucuda {0} aygıt listelendi",
             ["log_checking_updates"] = "Güncellemeler denetleniyor...",
-            ["log_update_available"] = "Yeni sürüm mevcut: {0}",
+            ["log_update_available"] = "Yeni sürüm mevcut: USBAnywhere v{0}",
             ["log_downloading_update"] = "Güncelleme indiriliyor...",
             ["log_update_failed"] = "Güncelleme başarısız",
             ["log_latest_version"] = "En son sürümü kullanıyorsunuz (v{0})",
@@ -3190,7 +3190,7 @@ public partial class LocalizationService
         // Polish
         translations["pl"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Dostępna nowa wersja v{0}",
+            ["update_banner_title"] = "SnakeUSBIP to teraz USBAnywhere: dostępna v{0}",
             ["update_btn_now"] = "Aktualizuj teraz",
             ["update_btn_postpone"] = "Później (24h)",
             ["update_btn_skip"] = "Pomiń",
@@ -3405,7 +3405,7 @@ public partial class LocalizationService
             ["log_listing_devices"] = "Wyświetlanie urządzeń na serwerach: {0}...",
             ["log_listed_devices"] = "Wyświetlono urządzenia: {0}, serwery: {1}",
             ["log_checking_updates"] = "Sprawdzanie aktualizacji...",
-            ["log_update_available"] = "Dostępna nowa wersja: {0}",
+            ["log_update_available"] = "Dostępna nowa wersja: USBAnywhere v{0}",
             ["log_downloading_update"] = "Pobieranie aktualizacji...",
             ["log_update_failed"] = "Aktualizacja nie powiodła się",
             ["log_latest_version"] = "Masz najnowszą wersję (v{0})",

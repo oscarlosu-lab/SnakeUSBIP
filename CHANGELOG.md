@@ -1,6 +1,14 @@
 # CHANGELOG - SnakeUSBIP
 
-## [Unreleased]
+## [2.0.2] - 2027-01-01
+
+**This is the last version of SnakeUSBIP.** Development continues in **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**.
+
+### Changed
+- **The update notice now offers USBAnywhere**: from this version, Windows, Linux, macOS and Android look for updates in USBAnywhere instead of SnakeUSBIP.
+- **Windows, installed version**: the USBAnywhere installer offers to uninstall SnakeUSBIP and keeps your settings, favorites and start-with-Windows choice.
+- **Windows, portable server**: the update replaces the program in the same folder and keeps your settings. The portable client opens the downloaded ZIP so you can extract it yourself.
+- **Android**: USBAnywhere installs as a separate app. Set it up, then uninstall SnakeUSBIP by hand.
 
 ### Fixed
 - **Empty box instead of the diagnostics icon**: the diagnostics and log export buttons on Windows now use an icon that Windows can draw.

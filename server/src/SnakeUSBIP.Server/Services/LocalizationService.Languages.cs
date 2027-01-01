@@ -10,7 +10,7 @@ public partial class LocalizationService
         // Chinese (Simplified)
         translations["zh-CN"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "发现新版本 v{0}",
+            ["update_banner_title"] = "SnakeUSBIP 现已更名为 USBAnywhere：v{0} 可用",
             ["update_btn_now"] = "立即更新",
             ["update_btn_postpone"] = "稍后 (24h)",
             ["update_btn_skip"] = "跳过",
@@ -105,7 +105,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ USB 驱动程序已移除",
             ["log_checking_updates"] = "🔍 正在检查更新...",
             ["log_update_status"] = "📊 当前版本：v{0} | 最新版本：v{1}",
-            ["log_update_available"] = "⬆️ 有可用更新：v{0}",
+            ["log_update_available"] = "⬆️ 有可用更新：USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 正在下载更新...",
             ["log_update_failed"] = "❌ 更新失败：{0}",
             ["log_update_latest"] = "✅ 您已使用最新版本 (v{0})",
@@ -114,7 +114,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ 设置已保存",
             ["log_diagnostics_shown"] = "🔍 已显示诊断信息",
             ["update_available_title"] = "有可用更新",
-            ["update_available_prompt"] = "有新版本可用：v{0}\n\n{1}\n\n是否立即下载并安装此更新？",
+            ["update_available_prompt"] = "有新版本可用：USBAnywhere v{0}\n\n{1}\n\n是否立即下载并安装此更新？",
             ["update_downloading_status"] = "正在下载更新...",
             ["update_checking_status"] = "正在检查更新...",
             ["update_error_status"] = "错误：{0}",
@@ -222,7 +222,7 @@ public partial class LocalizationService
         // Japanese
         translations["ja"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "新しいバージョン v{0} が利用可能",
+            ["update_banner_title"] = "SnakeUSBIP は USBAnywhere になりました：v{0} が利用可能",
             ["update_btn_now"] = "今すぐ更新",
             ["update_btn_postpone"] = "あとで (24h)",
             ["update_btn_skip"] = "スキップ",
@@ -317,7 +317,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ USB ドライバーを削除しました",
             ["log_checking_updates"] = "🔍 更新を確認中...",
             ["log_update_status"] = "📊 現在のバージョン: v{0} | 最新: v{1}",
-            ["log_update_available"] = "⬆️ 更新があります: v{0}",
+            ["log_update_available"] = "⬆️ 更新があります: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 更新をダウンロード中...",
             ["log_update_failed"] = "❌ 更新に失敗しました: {0}",
             ["log_update_latest"] = "✅ 最新バージョンです (v{0})",
@@ -326,7 +326,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ 設定を保存しました",
             ["log_diagnostics_shown"] = "🔍 診断情報を表示しました",
             ["update_available_title"] = "更新があります",
-            ["update_available_prompt"] = "新しいバージョンがあります: v{0}\n\n{1}\n\n今すぐ更新をダウンロードしてインストールしますか？",
+            ["update_available_prompt"] = "新しいバージョンがあります: USBAnywhere v{0}\n\n{1}\n\n今すぐ更新をダウンロードしてインストールしますか？",
             ["update_downloading_status"] = "更新をダウンロード中...",
             ["update_checking_status"] = "更新を確認中...",
             ["update_error_status"] = "エラー: {0}",
@@ -434,7 +434,7 @@ public partial class LocalizationService
         // Korean
         translations["ko"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "새 버전 v{0} 사용 가능",
+            ["update_banner_title"] = "SnakeUSBIP가 USBAnywhere로 바뀌었습니다: v{0} 사용 가능",
             ["update_btn_now"] = "지금 업데이트",
             ["update_btn_postpone"] = "나중에 (24h)",
             ["update_btn_skip"] = "건너뛰기",
@@ -529,7 +529,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ USB 드라이버를 제거했습니다",
             ["log_checking_updates"] = "🔍 업데이트 확인 중...",
             ["log_update_status"] = "📊 현재 버전: v{0} | 최신: v{1}",
-            ["log_update_available"] = "⬆️ 업데이트 사용 가능: v{0}",
+            ["log_update_available"] = "⬆️ 업데이트 사용 가능: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 업데이트 다운로드 중...",
             ["log_update_failed"] = "❌ 업데이트 실패: {0}",
             ["log_update_latest"] = "✅ 최신 버전을 사용 중입니다 (v{0})",
@@ -538,7 +538,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ 설정이 저장됨",
             ["log_diagnostics_shown"] = "🔍 진단 표시됨",
             ["update_available_title"] = "업데이트 사용 가능",
-            ["update_available_prompt"] = "새 버전 사용 가능: v{0}\n\n{1}\n\n지금 업데이트를 다운로드하여 설치하시겠습니까?",
+            ["update_available_prompt"] = "새 버전 사용 가능: USBAnywhere v{0}\n\n{1}\n\n지금 업데이트를 다운로드하여 설치하시겠습니까?",
             ["update_downloading_status"] = "업데이트 다운로드 중...",
             ["update_checking_status"] = "업데이트 확인 중...",
             ["update_error_status"] = "오류: {0}",
@@ -646,7 +646,7 @@ public partial class LocalizationService
         // German
         translations["de"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Neue Version v{0} verfügbar",
+            ["update_banner_title"] = "SnakeUSBIP heißt jetzt USBAnywhere: v{0} verfügbar",
             ["update_btn_now"] = "Jetzt aktualisieren",
             ["update_btn_postpone"] = "Später (24h)",
             ["update_btn_skip"] = "Überspringen",
@@ -741,7 +741,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ USB-Treiber entfernt",
             ["log_checking_updates"] = "🔍 Suche nach Updates...",
             ["log_update_status"] = "📊 Aktuelle Version: v{0} | Neueste: v{1}",
-            ["log_update_available"] = "⬆️ Update verfügbar: v{0}",
+            ["log_update_available"] = "⬆️ Update verfügbar: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 Update wird heruntergeladen...",
             ["log_update_failed"] = "❌ Update fehlgeschlagen: {0}",
             ["log_update_latest"] = "✅ Sie haben die neueste Version (v{0})",
@@ -750,7 +750,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ Einstellungen gespeichert",
             ["log_diagnostics_shown"] = "🔍 Diagnose angezeigt",
             ["update_available_title"] = "Update verfügbar",
-            ["update_available_prompt"] = "Neue Version verfügbar: v{0}\n\n{1}\n\nMöchten Sie das Update jetzt herunterladen und installieren?",
+            ["update_available_prompt"] = "Neue Version verfügbar: USBAnywhere v{0}\n\n{1}\n\nMöchten Sie das Update jetzt herunterladen und installieren?",
             ["update_downloading_status"] = "Update wird heruntergeladen...",
             ["update_checking_status"] = "Suche nach Updates...",
             ["update_error_status"] = "Fehler: {0}",
@@ -858,7 +858,7 @@ public partial class LocalizationService
         // French
         translations["fr"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Nouvelle version v{0} disponible",
+            ["update_banner_title"] = "SnakeUSBIP devient USBAnywhere : v{0} disponible",
             ["update_btn_now"] = "Mettre à jour",
             ["update_btn_postpone"] = "Plus tard (24h)",
             ["update_btn_skip"] = "Ignorer",
@@ -953,7 +953,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ Pilote USB supprimé",
             ["log_checking_updates"] = "🔍 Recherche de mises à jour...",
             ["log_update_status"] = "📊 Version actuelle : v{0} | Dernière : v{1}",
-            ["log_update_available"] = "⬆️ Mise à jour disponible : v{0}",
+            ["log_update_available"] = "⬆️ Mise à jour disponible : USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 Téléchargement de la mise à jour...",
             ["log_update_failed"] = "❌ Échec de la mise à jour : {0}",
             ["log_update_latest"] = "✅ Vous disposez de la dernière version (v{0})",
@@ -962,7 +962,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ Paramètres enregistrés",
             ["log_diagnostics_shown"] = "🔍 Diagnostics affichés",
             ["update_available_title"] = "Mise à jour disponible",
-            ["update_available_prompt"] = "Nouvelle version disponible : v{0}\n\n{1}\n\nVoulez-vous télécharger et installer la mise à jour maintenant ?",
+            ["update_available_prompt"] = "Nouvelle version disponible : USBAnywhere v{0}\n\n{1}\n\nVoulez-vous télécharger et installer la mise à jour maintenant ?",
             ["update_downloading_status"] = "Téléchargement de la mise à jour...",
             ["update_checking_status"] = "Recherche de mises à jour...",
             ["update_error_status"] = "Erreur : {0}",
@@ -1070,7 +1070,7 @@ public partial class LocalizationService
         // Portuguese
         translations["pt"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Nova versão v{0} disponível",
+            ["update_banner_title"] = "SnakeUSBIP agora é USBAnywhere: v{0} disponível",
             ["update_btn_now"] = "Atualizar agora",
             ["update_btn_postpone"] = "Depois (24h)",
             ["update_btn_skip"] = "Ignorar",
@@ -1165,7 +1165,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ Driver USB removido",
             ["log_checking_updates"] = "🔍 Verificando atualizações...",
             ["log_update_status"] = "📊 Versão atual: v{0} | Mais recente: v{1}",
-            ["log_update_available"] = "⬆️ Atualização disponível: v{0}",
+            ["log_update_available"] = "⬆️ Atualização disponível: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 Baixando atualização...",
             ["log_update_failed"] = "❌ Falha na atualização: {0}",
             ["log_update_latest"] = "✅ Você tem a versão mais recente (v{0})",
@@ -1174,7 +1174,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ Configurações salvas",
             ["log_diagnostics_shown"] = "🔍 Diagnóstico exibido",
             ["update_available_title"] = "Atualização disponível",
-            ["update_available_prompt"] = "Nova versão disponível: v{0}\n\n{1}\n\nDeseja baixar e instalar a atualização agora?",
+            ["update_available_prompt"] = "Nova versão disponível: USBAnywhere v{0}\n\n{1}\n\nDeseja baixar e instalar a atualização agora?",
             ["update_downloading_status"] = "Baixando atualização...",
             ["update_checking_status"] = "Verificando atualizações...",
             ["update_error_status"] = "Erro: {0}",
@@ -1282,7 +1282,7 @@ public partial class LocalizationService
         // Hindi
         translations["hi"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "नया संस्करण v{0} उपलब्ध है",
+            ["update_banner_title"] = "SnakeUSBIP अब USBAnywhere है: v{0} उपलब्ध",
             ["update_btn_now"] = "अभी अपडेट करें",
             ["update_btn_postpone"] = "बाद में (24h)",
             ["update_btn_skip"] = "छोड़ें",
@@ -1377,7 +1377,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ USB ड्राइवर हटा दिया गया",
             ["log_checking_updates"] = "🔍 अपडेट जांचे जा रहे हैं...",
             ["log_update_status"] = "📊 वर्तमान संस्करण: v{0} | नवीनतम: v{1}",
-            ["log_update_available"] = "⬆️ अपडेट उपलब्ध: v{0}",
+            ["log_update_available"] = "⬆️ अपडेट उपलब्ध: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 अपडेट डाउनलोड हो रहा है...",
             ["log_update_failed"] = "❌ अपडेट विफल: {0}",
             ["log_update_latest"] = "✅ आपके पास नवीनतम संस्करण है (v{0})",
@@ -1386,7 +1386,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ सेटिंग्स सहेजी गईं",
             ["log_diagnostics_shown"] = "🔍 डायग्नोस्टिक्स दिखाए गए",
             ["update_available_title"] = "अपडेट उपलब्ध है",
-            ["update_available_prompt"] = "नया संस्करण उपलब्ध है: v{0}\n\n{1}\n\nक्या आप अभी अपडेट डाउनलोड और इंस्टॉल करना चाहते हैं?",
+            ["update_available_prompt"] = "नया संस्करण उपलब्ध है: USBAnywhere v{0}\n\n{1}\n\nक्या आप अभी अपडेट डाउनलोड और इंस्टॉल करना चाहते हैं?",
             ["update_downloading_status"] = "अपडेट डाउनलोड हो रहा है...",
             ["update_checking_status"] = "अपडेट जांचे जा रहे हैं...",
             ["update_error_status"] = "त्रुटि: {0}",
@@ -1494,7 +1494,7 @@ public partial class LocalizationService
         // Arabic (RTL)
         translations["ar"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "يتوفر الإصدار الجديد v{0}",
+            ["update_banner_title"] = "أصبح SnakeUSBIP الآن USBAnywhere: الإصدار v{0} متوفر",
             ["update_btn_now"] = "التحديث الآن",
             ["update_btn_postpone"] = "لاحقًا (24س)",
             ["update_btn_skip"] = "تخطي",
@@ -1589,7 +1589,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ تمت إزالة برنامج تشغيل USB",
             ["log_checking_updates"] = "🔍 جارٍ التحقق من التحديثات...",
             ["log_update_status"] = "📊 الإصدار الحالي: v{0} | الأحدث: v{1}",
-            ["log_update_available"] = "⬆️ يتوفر تحديث: v{0}",
+            ["log_update_available"] = "⬆️ يتوفر تحديث: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 جارٍ تنزيل التحديث...",
             ["log_update_failed"] = "❌ فشل التحديث: {0}",
             ["log_update_latest"] = "✅ لديك أحدث إصدار (v{0})",
@@ -1598,7 +1598,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ تم حفظ الإعدادات",
             ["log_diagnostics_shown"] = "🔍 تم عرض التشخيصات",
             ["update_available_title"] = "يتوفر تحديث",
-            ["update_available_prompt"] = "يتوفر إصدار جديد: v{0}\n\n{1}\n\nهل تريد تنزيل التحديث وتثبيته الآن؟",
+            ["update_available_prompt"] = "يتوفر إصدار جديد: USBAnywhere v{0}\n\n{1}\n\nهل تريد تنزيل التحديث وتثبيته الآن؟",
             ["update_downloading_status"] = "جارٍ تنزيل التحديث...",
             ["update_checking_status"] = "جارٍ التحقق من التحديثات...",
             ["update_error_status"] = "خطأ: {0}",
@@ -1706,7 +1706,7 @@ public partial class LocalizationService
         // Russian
         translations["ru"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Доступна новая версия v{0}",
+            ["update_banner_title"] = "SnakeUSBIP теперь USBAnywhere: доступна v{0}",
             ["update_btn_now"] = "Обновить сейчас",
             ["update_btn_postpone"] = "Позже (24ч)",
             ["update_btn_skip"] = "Пропустить",
@@ -1801,7 +1801,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ Драйвер USB удалён",
             ["log_checking_updates"] = "🔍 Проверка обновлений...",
             ["log_update_status"] = "📊 Текущая версия: v{0} | Последняя: v{1}",
-            ["log_update_available"] = "⬆️ Доступно обновление: v{0}",
+            ["log_update_available"] = "⬆️ Доступно обновление: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 Загрузка обновления...",
             ["log_update_failed"] = "❌ Не удалось обновить: {0}",
             ["log_update_latest"] = "✅ У вас последняя версия (v{0})",
@@ -1810,7 +1810,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ Параметры сохранены",
             ["log_diagnostics_shown"] = "🔍 Диагностика отображена",
             ["update_available_title"] = "Доступно обновление",
-            ["update_available_prompt"] = "Доступна новая версия: v{0}\n\n{1}\n\nСкачать и установить обновление сейчас?",
+            ["update_available_prompt"] = "Доступна новая версия: USBAnywhere v{0}\n\n{1}\n\nСкачать и установить обновление сейчас?",
             ["update_downloading_status"] = "Загрузка обновления...",
             ["update_checking_status"] = "Проверка обновлений...",
             ["update_error_status"] = "Ошибка: {0}",
@@ -1918,7 +1918,7 @@ public partial class LocalizationService
         // Italian
         translations["it"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Nuova versione v{0} disponibile",
+            ["update_banner_title"] = "SnakeUSBIP ora è USBAnywhere: v{0} disponibile",
             ["update_btn_now"] = "Aggiorna ora",
             ["update_btn_postpone"] = "Più tardi (24h)",
             ["update_btn_skip"] = "Salta",
@@ -2013,7 +2013,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ Driver USB rimosso",
             ["log_checking_updates"] = "🔍 Controllo aggiornamenti...",
             ["log_update_status"] = "📊 Versione attuale: v{0} | Ultima: v{1}",
-            ["log_update_available"] = "⬆️ Aggiornamento disponibile: v{0}",
+            ["log_update_available"] = "⬆️ Aggiornamento disponibile: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 Download dell'aggiornamento...",
             ["log_update_failed"] = "❌ Aggiornamento non riuscito: {0}",
             ["log_update_latest"] = "✅ Hai l'ultima versione (v{0})",
@@ -2022,7 +2022,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ Impostazioni salvate",
             ["log_diagnostics_shown"] = "🔍 Diagnostica visualizzata",
             ["update_available_title"] = "Aggiornamento disponibile",
-            ["update_available_prompt"] = "Nuova versione disponibile: v{0}\n\n{1}\n\nVuoi scaricare e installare l'aggiornamento ora?",
+            ["update_available_prompt"] = "Nuova versione disponibile: USBAnywhere v{0}\n\n{1}\n\nVuoi scaricare e installare l'aggiornamento ora?",
             ["update_downloading_status"] = "Download dell'aggiornamento...",
             ["update_checking_status"] = "Controllo aggiornamenti...",
             ["update_error_status"] = "Errore: {0}",
@@ -2130,7 +2130,7 @@ public partial class LocalizationService
         // Indonesian
         translations["id"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Versi baru v{0} tersedia",
+            ["update_banner_title"] = "SnakeUSBIP kini menjadi USBAnywhere: v{0} tersedia",
             ["update_btn_now"] = "Perbarui sekarang",
             ["update_btn_postpone"] = "Nanti (24j)",
             ["update_btn_skip"] = "Lewati",
@@ -2225,7 +2225,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ Driver USB dihapus",
             ["log_checking_updates"] = "🔍 Memeriksa pembaruan...",
             ["log_update_status"] = "📊 Versi saat ini: v{0} | Terbaru: v{1}",
-            ["log_update_available"] = "⬆️ Pembaruan tersedia: v{0}",
+            ["log_update_available"] = "⬆️ Pembaruan tersedia: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 Mengunduh pembaruan...",
             ["log_update_failed"] = "❌ Pembaruan gagal: {0}",
             ["log_update_latest"] = "✅ Anda menggunakan versi terbaru (v{0})",
@@ -2234,7 +2234,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ Pengaturan disimpan",
             ["log_diagnostics_shown"] = "🔍 Diagnostik ditampilkan",
             ["update_available_title"] = "Pembaruan tersedia",
-            ["update_available_prompt"] = "Versi baru tersedia: v{0}\n\n{1}\n\nApakah Anda ingin mengunduh dan menginstal pembaruan sekarang?",
+            ["update_available_prompt"] = "Versi baru tersedia: USBAnywhere v{0}\n\n{1}\n\nApakah Anda ingin mengunduh dan menginstal pembaruan sekarang?",
             ["update_downloading_status"] = "Mengunduh pembaruan...",
             ["update_checking_status"] = "Memeriksa pembaruan...",
             ["update_error_status"] = "Kesalahan: {0}",
@@ -2342,7 +2342,7 @@ public partial class LocalizationService
         // Turkish
         translations["tr"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Yeni sürüm v{0} mevcut",
+            ["update_banner_title"] = "SnakeUSBIP artık USBAnywhere: v{0} mevcut",
             ["update_btn_now"] = "Şimdi güncelle",
             ["update_btn_postpone"] = "Daha sonra (24s)",
             ["update_btn_skip"] = "Atla",
@@ -2437,7 +2437,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ USB sürücüsü kaldırıldı",
             ["log_checking_updates"] = "🔍 Güncellemeler denetleniyor...",
             ["log_update_status"] = "📊 Mevcut sürüm: v{0} | En son: v{1}",
-            ["log_update_available"] = "⬆️ Güncelleme mevcut: v{0}",
+            ["log_update_available"] = "⬆️ Güncelleme mevcut: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 Güncelleme indiriliyor...",
             ["log_update_failed"] = "❌ Güncelleme başarısız: {0}",
             ["log_update_latest"] = "✅ En son sürümü kullanıyorsunuz (v{0})",
@@ -2446,7 +2446,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ Ayarlar kaydedildi",
             ["log_diagnostics_shown"] = "🔍 Tanılamalar görüntülendi",
             ["update_available_title"] = "Güncelleme Mevcut",
-            ["update_available_prompt"] = "Yeni sürüm mevcut: v{0}\n\n{1}\n\nGüncellemeyi şimdi indirip yüklemek istiyor musunuz?",
+            ["update_available_prompt"] = "Yeni sürüm mevcut: USBAnywhere v{0}\n\n{1}\n\nGüncellemeyi şimdi indirip yüklemek istiyor musunuz?",
             ["update_downloading_status"] = "Güncelleme indiriliyor...",
             ["update_checking_status"] = "Güncellemeler denetleniyor...",
             ["update_error_status"] = "Hata: {0}",
@@ -2554,7 +2554,7 @@ public partial class LocalizationService
         // Polish
         translations["pl"] = new Dictionary<string, string>
         {
-            ["update_banner_title"] = "Dostępna nowa wersja v{0}",
+            ["update_banner_title"] = "SnakeUSBIP to teraz USBAnywhere: dostępna v{0}",
             ["update_btn_now"] = "Aktualizuj teraz",
             ["update_btn_postpone"] = "Później (24h)",
             ["update_btn_skip"] = "Pomiń",
@@ -2649,7 +2649,7 @@ public partial class LocalizationService
             ["log_driver_uninstalled"] = "✅ Sterownik USB usunięty",
             ["log_checking_updates"] = "🔍 Sprawdzanie aktualizacji...",
             ["log_update_status"] = "📊 Bieżąca wersja: v{0} | Najnowsza: v{1}",
-            ["log_update_available"] = "⬆️ Dostępna aktualizacja: v{0}",
+            ["log_update_available"] = "⬆️ Dostępna aktualizacja: USBAnywhere v{0}",
             ["log_update_downloading"] = "📥 Pobieranie aktualizacji...",
             ["log_update_failed"] = "❌ Aktualizacja nie powiodła się: {0}",
             ["log_update_latest"] = "✅ Masz najnowszą wersję (v{0})",
@@ -2658,7 +2658,7 @@ public partial class LocalizationService
             ["log_settings_saved"] = "⚙️ Ustawienia zapisano",
             ["log_diagnostics_shown"] = "🔍 Wyświetlono diagnostykę",
             ["update_available_title"] = "Dostępna aktualizacja",
-            ["update_available_prompt"] = "Dostępna nowa wersja: v{0}\n\n{1}\n\nCzy chcesz teraz pobrać i zainstalować aktualizację?",
+            ["update_available_prompt"] = "Dostępna nowa wersja: USBAnywhere v{0}\n\n{1}\n\nCzy chcesz teraz pobrać i zainstalować aktualizację?",
             ["update_downloading_status"] = "Pobieranie aktualizacji...",
             ["update_checking_status"] = "Sprawdzanie aktualizacji...",
             ["update_error_status"] = "Błąd: {0}",

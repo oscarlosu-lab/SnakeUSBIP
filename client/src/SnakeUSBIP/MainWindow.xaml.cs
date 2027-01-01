@@ -2227,7 +2227,7 @@ public partial class MainWindow : Window
         _pendingUpdate = info;
         RefreshUpdateBannerTexts();
         updateBanner.Visibility = Visibility.Visible;
-        lblStatus.Text = $"⬆️ {_localization.GetText("update_available", _currentLanguage)}: v{info.LatestVersion}";
+        lblStatus.Text = $"⬆️ {_localization.GetText("update_available", _currentLanguage)}: USBAnywhere v{info.LatestVersion}";
         lblStatus.Foreground = (SolidColorBrush)FindResource("StatusWarning");
     }
 

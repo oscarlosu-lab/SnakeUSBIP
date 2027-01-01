@@ -21,7 +21,7 @@ data class UpdateCheckResult(
 )
 
 object AndroidUpdateChecker {
-    private const val LATEST_RELEASE_API = "https://api.github.com/repos/oscarlosu-lab/SnakeUSBIP/releases/latest"
+    internal const val LATEST_RELEASE_API = "https://api.github.com/repos/oscarlosu-lab/USBAnywhere-Android/releases/latest"
     private const val CONNECT_TIMEOUT_MS = 10_000
     private const val READ_TIMEOUT_MS = 30_000
     private const val USER_AGENT = "SnakeUSBIP-Updater/1.0"

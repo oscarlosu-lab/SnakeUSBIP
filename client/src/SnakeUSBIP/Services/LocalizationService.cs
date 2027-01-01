@@ -22,7 +22,7 @@ public partial class LocalizationService : ILocalizationService
         {
             ["es"] = new Dictionary<string, string>
             {
-                ["update_banner_title"] = "Nueva versión v{0} disponible",
+                ["update_banner_title"] = "SnakeUSBIP ahora es USBAnywhere: v{0} disponible",
                 ["update_btn_now"] = "Actualizar ahora",
                 ["update_btn_postpone"] = "Posponer (24 h)",
                 ["update_btn_skip"] = "Omitir",
@@ -266,7 +266,7 @@ public partial class LocalizationService : ILocalizationService
                 ["log_listing_devices"] = "Listando dispositivos en {0} servidor(es)...",
                 ["log_listed_devices"] = "Listados {0} dispositivos en {1} servidor(es)",
                 ["log_checking_updates"] = "Buscando actualizaciones...",
-                ["log_update_available"] = "Nueva versión disponible: {0}",
+                ["log_update_available"] = "Nueva versión disponible: USBAnywhere v{0}",
                 ["log_downloading_update"] = "Descargando actualización...",
                 ["log_update_failed"] = "Actualización fallida",
                 ["log_latest_version"] = "Tienes la última versión (v{0})",
@@ -317,7 +317,7 @@ public partial class LocalizationService : ILocalizationService
 
             ["en"] = new Dictionary<string, string>
             {
-                ["update_banner_title"] = "New version v{0} available",
+                ["update_banner_title"] = "SnakeUSBIP is now USBAnywhere: v{0} available",
                 ["update_btn_now"] = "Update now",
                 ["update_btn_postpone"] = "Later (24h)",
                 ["update_btn_skip"] = "Skip",
@@ -561,7 +561,7 @@ public partial class LocalizationService : ILocalizationService
                 ["log_listing_devices"] = "Listing devices on {0} server(s)...",
                 ["log_listed_devices"] = "Listed {0} devices on {1} server(s)",
                 ["log_checking_updates"] = "Checking for updates...",
-                ["log_update_available"] = "New version available: {0}",
+                ["log_update_available"] = "New version available: USBAnywhere v{0}",
                 ["log_downloading_update"] = "Downloading update...",
                 ["log_update_failed"] = "Update failed",
                 ["log_latest_version"] = "You have the latest version (v{0})",

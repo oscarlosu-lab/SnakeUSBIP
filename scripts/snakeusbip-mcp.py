@@ -128,7 +128,7 @@ def handle_rpc_request(req: dict, ctl_mod=None) -> dict | None:
             "id": req_id,
             "result": {
                 "protocolVersion": "2024-11-05",
-                "serverInfo": {"name": "snakeusbip-mcp", "version": "3.6.0"},
+                "serverInfo": {"name": "snakeusbip-mcp", "version": "2.0.2"},
                 "capabilities": {"tools": {}},
             },
         }

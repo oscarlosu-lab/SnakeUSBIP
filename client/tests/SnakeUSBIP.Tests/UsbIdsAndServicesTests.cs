@@ -179,6 +179,17 @@ public class UsbIdsAndServicesTests
     }
 
     [Fact]
+    public void UpdateService_OffersUsbAnywhere()
+    {
+        Assert.Equal("oscarlosu-lab/USBAnywhere", UpdateService.GITHUB_REPO);
+        var names = new[] { "SHA256SUMS.txt", "USBAnywhere-Linux-v4.0.1.tar.gz", "USBAnywhere-v4.0.1-arm64.zip", "USBAnywhere-v4.0.1-x64.zip", "USBAnywhere_Setup_v4.0.1.exe" };
+        var assets = names.Select(n => new UpdateService.GitHubAsset { Name = n, BrowserDownloadUrl = "https://example.com/" + n }).ToList();
+
+        Assert.Equal("USBAnywhere_Setup_v4.0.1.exe", UpdateService.SelectClientAsset(assets, isInstalled: true)?.Name);
+        Assert.EndsWith(".zip", UpdateService.SelectClientAsset(assets, isInstalled: false)?.Name);
+    }
+
+    [Fact]
     public void ConnectionMonitorService_OfflineFavorite_StartsMonitoringWithInitiallyConnectedFalse()
     {
         using var monitor = new ConnectionMonitorService(new StubUsbipService(), new StubFavoritesService());

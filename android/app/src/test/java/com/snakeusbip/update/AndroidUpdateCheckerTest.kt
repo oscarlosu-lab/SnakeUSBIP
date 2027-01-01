@@ -78,4 +78,37 @@ class AndroidUpdateCheckerTest {
         assertTrue(AndroidUpdateChecker.shouldRunAutomaticCheck(true, now - 12L * 3600_000L, now))
         assertTrue(AndroidUpdateChecker.shouldRunAutomaticCheck(true, now + 3600_000L, now))
     }
+
+    @Test
+    fun latestReleaseApiPointsToUSBAnywhereAndroidAndParsesBridgeRelease() {
+        assertEquals(
+            "https://api.github.com/repos/oscarlosu-lab/USBAnywhere-Android/releases/latest",
+            AndroidUpdateChecker.LATEST_RELEASE_API
+        )
+        assertTrue(AndroidUpdateChecker.isNewerVersion("2.0.2", "v4.0.1"))
+
+        val json = """
+        {
+          "tag_name": "v4.0.1",
+          "body": "Install USBAnywhere Android and uninstall SnakeUSBIP Android afterward.",
+          "assets": [
+            {
+              "name": "USBAnywhere-Android-v4.0.1.apk",
+              "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/download/v4.0.1/USBAnywhere-Android-v4.0.1.apk"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/download/v4.0.1/SHA256SUMS.txt"
+            }
+          ]
+        }
+        """.trimIndent()
+        val res = AndroidUpdateChecker.parseReleaseJson(json, "2.0.2")
+        assertTrue(res.updateAvailable)
+        assertEquals("2.0.2", res.currentVersion)
+        assertEquals("4.0.1", res.latestVersion)
+        assertEquals("USBAnywhere-Android-v4.0.1.apk", res.apkName)
+        assertTrue(AndroidUpdateChecker.isAllowedDownloadUrl(res.apkUrl))
+        assertNotNull(res.checksumUrl)
+    }
 }

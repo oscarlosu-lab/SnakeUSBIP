@@ -48,4 +48,45 @@ public class LinuxUpdateServiceTests
         Assert.False(UpdatePromptPolicy.ShouldPromptForUpdate("4.0.0", "v4.2.0", true, "4.2.0", null, Now, false));
         Assert.True(UpdatePromptPolicy.ShouldPromptForUpdate("4.0.0", "v4.3.0", true, "4.2.0", null, Now, false));
     }
+
+    [Fact]
+    public void DefaultRepo_PointsToUSBAnywhere_AndParsesBridgeRelease()
+    {
+        Assert.Equal("oscarlosu-lab/USBAnywhere", LinuxUpdateService.DefaultRepo);
+
+        const string json = """
+        {
+          "tag_name": "v4.0.1",
+          "html_url": "https://github.com/oscarlosu-lab/USBAnywhere/releases/tag/v4.0.1",
+          "assets": [
+            { "name": "USBAnywhere-Linux-linux-x64-v4.0.1.tar.gz", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere/releases/download/v4.0.1/USBAnywhere-Linux-linux-x64-v4.0.1.tar.gz" },
+            { "name": "SHA256SUMS.txt", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere/releases/download/v4.0.1/SHA256SUMS.txt" }
+          ]
+        }
+        """;
+
+        var info = LinuxUpdateService.ParseLatestReleaseJson(json, "2.0.2");
+        Assert.True(info.UpdateAvailable);
+        Assert.Equal("2.0.2", info.CurrentVersion);
+        Assert.Equal("4.0.1", info.LatestVersion);
+        Assert.Equal("USBAnywhere-Linux-linux-x64-v4.0.1.tar.gz", info.AssetName);
+        Assert.True(LinuxUpdateService.IsTrustedDownloadUrl(info.DownloadUrl));
+        Assert.True(LinuxUpdateService.IsTrustedDownloadUrl(info.Sha256SumsUrl));
+
+        const string sums = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb  USBAnywhere-Linux-linux-x64-v4.0.1.tar.gz\n";
+        Assert.Equal(
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            LinuxUpdateService.ParseExpectedSha256(sums, info.AssetName!));
+
+        const string debJson = """
+        {
+          "tag_name": "v4.0.1",
+          "assets": [
+            { "name": "usbanywhere_4.0.1_amd64.deb", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere/releases/download/v4.0.1/usbanywhere_4.0.1_amd64.deb" },
+            { "name": "SHA256SUMS.txt", "browser_download_url": "https://github.com/oscarlosu-lab/USBAnywhere/releases/download/v4.0.1/SHA256SUMS.txt" }
+          ]
+        }
+        """;
+        Assert.Equal("usbanywhere_4.0.1_amd64.deb", LinuxUpdateService.ParseLatestReleaseJson(debJson, "2.0.2").AssetName);
+    }
 }

@@ -77,7 +77,7 @@ fi
 # If binary is not yet in /usr/local/bin, download pre-built release binary
 if [[ ! -f "${BINARY_TARGET}" ]]; then
     echo -e "${CYAN}⬇️ Fetching official release binary for ${ARCH}...${NC}"
-    RELEASE_URL="https://github.com/oscarlosu-lab/SnakeUSBIP-Server/releases/latest/download/snakeusbip-server-mac"
+    RELEASE_URL="https://github.com/oscarlosu-lab/USBAnywhere-Server/releases/latest/download/usbanywhere-server-mac"
     if curl -fsSL -o "${BINARY_TARGET}" "${RELEASE_URL}"; then
         chmod +x "${BINARY_TARGET}"
         echo -e "${GREEN}✓ Downloaded and installed to ${BINARY_TARGET}${NC}"
@@ -129,7 +129,7 @@ if [[ -f "${SCRIPT_DIR}/snakeusbip-ctl" ]]; then
     cp "${SCRIPT_DIR}/snakeusbip-ctl" "${CTL_TARGET}"
     chmod +x "${CTL_TARGET}"
 else
-    curl -fsSL "https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP-Server/main/scripts/snakeusbip-ctl" -o "${CTL_TARGET}" || true
+    curl -fsSL "https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP/main/scripts/snakeusbip-ctl" -o "${CTL_TARGET}" || true
     chmod +x "${CTL_TARGET}" 2>/dev/null || true
 fi
 echo -e "${GREEN}✓ Control Suite installed to ${CTL_TARGET}.${NC}"
