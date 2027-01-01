@@ -36,7 +36,7 @@ Creemos firmemente que las herramientas de software, en particular las utilidade
 
 ### 2.3. Comprobación de Actualizaciones de Software
 * Al buscar actualizaciones (manualmente o mediante la opción de comprobación automática), SnakeUSBIP realiza una petición HTTPS GET estándar a la API pública de GitHub:
-  `https://api.github.com/repos/oscarlosu-lab/SnakeUSBIP/releases/latest`
+  `https://api.github.com/repos/oscarlosu-lab/USBAnywhere/releases/latest` (o `USBAnywhere-Server` / `USBAnywhere-Android`, según la app)
 * Únicamente se envían las cabeceras HTTP anónimas estándar del sistema operativo a GitHub. No se transmite ningún dato personal, identificador de dispositivo ni estadística de uso.
 
 ---

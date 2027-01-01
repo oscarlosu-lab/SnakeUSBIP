@@ -10,7 +10,20 @@
 - **Windows, portable server**: the update replaces the program in the same folder and keeps your settings. The portable client opens the downloaded ZIP so you can extract it yourself.
 - **Android**: USBAnywhere installs as a separate app. Set it up, then uninstall SnakeUSBIP by hand.
 
+### Added
+- **Take a device back (Windows server)**: the owner can disconnect a remote user from the server window. The device is released at once, and that computer cannot take it again for 5 minutes unless someone else uses it first or you stop and share it again.
+- **Other USB sharing programs (Windows)**: the activity log tells you when VirtualHere, USB Network Gate, USB Redirector or FlexiHub is running. Nothing is closed or blocked.
+
 ### Fixed
+- **Controllers lost in the middle of a stream (Windows)**: when a device comes back with another USB bus ID, for example after turning a controller off and on, the client finds it again and stops trying the old address. Thanks to **[@MoisQT](https://github.com/MoisQT)** for testing it on real hardware and reporting it.
+- **Devices taken back by the server owner (Windows)**: the client tells you and stops reconnecting by itself.
+- **Release requests without an answer (Windows)**: after you ask another user to release a device, the client now tells you if the request was accepted, declined or expired.
+- **TLS connections and sleep (Windows)**: devices connected through TLS are no longer treated as lost, and after the PC wakes up `only-during-stream` favorites are restored only if a stream is active.
+- **Devices "not available" after restarting Windows**: if Windows left the USB capture driver stopped, the server now starts it. Before, sharing kept failing until the driver was reinstalled.
+- **Devices stay shared after a client releases them (Windows server)**, and the log explains why a device could not be handed to a client.
+- **Linux suspend and resume**: devices attached through a TCP port other than 3240 are restored through that same port.
+- **Device policies now apply (Android)**: **Stream Only** and the other per-device policies were saved but had no effect. They now decide which devices clients can see and use. Every device starts on **Always PC**, so nothing changes unless you choose another policy; choose it again if you had set one before.
+- **Internal Bluetooth and Wi-Fi chips are not shared by default (Android)**: wireless chips connected inside the phone, tablet or TV box stay private until you share them yourself.
 - **Empty box instead of the diagnostics icon**: the diagnostics and log export buttons on Windows now use an icon that Windows can draw.
 - **Uninstalling the Windows server while it is open**: the uninstaller now closes the server first. Before, it kept running and its program file was left behind.
 - **Updating on macOS**: after the download, Finder now shows the new version. Before, it was unpacked in a hidden temporary folder and the update notice just disappeared.

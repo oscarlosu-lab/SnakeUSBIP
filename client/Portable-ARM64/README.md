@@ -2,12 +2,15 @@
 
 🌐 **Language / Idioma:** **English** | [Español](README_ES.md)
 
-**v2.0.1** | [🌍 Official Website](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases & Downloads](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Final Product)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [📖 User Manual](docs/USAGE_EN.md) | [🌐 VPN Connection](docs/VPN_INTERNET_EN.md)
+**v2.0.2** | [🌍 Official Website](https://oscarlosu-lab.github.io/SnakeUSBIP/) | [📦 Releases & Downloads](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest) | [🌐 USBAnywhere (Final Product)](https://github.com/oscarlosu-lab/USBAnywhere) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [📖 User Manual](docs/USAGE_EN.md) | [🌐 VPN Connection](docs/VPN_INTERNET_EN.md)
 
 > [!IMPORTANT]
-> **Migration Notice — Moving to [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere):** `SnakeUSBIP` is currently being migrated into **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**. `SnakeUSBIP` serves as the staging and testing branch where new improvements are introduced before full validation, while **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)** is the final, recommended production product.
+> **SnakeUSBIP is now [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere).** `v2.0.2` is the last version of SnakeUSBIP: its update notice takes you to USBAnywhere, where development continues. On Windows, the USBAnywhere installer keeps your settings. New users should install [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere) directly.
 
-> **Why pay $49.00 per server and be restricted to a single USB device?**
+> [!CAUTION]
+> **Security Warning — Official Downloads Only:** Official releases are distributed **exclusively** via [oscarlosu-lab/USBAnywhere/releases](https://github.com/oscarlosu-lab/USBAnywhere/releases), [oscarlosu-lab/USBAnywhere-Downloads](https://github.com/oscarlosu-lab/USBAnywhere-Downloads), [oscarlosu-lab/USBAnywhere-Android/releases](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases), and [oscarlosu-lab/SnakeUSBIP/releases](https://github.com/oscarlosu-lab/SnakeUSBIP/releases). Do **not** download files from third-party GitHub Pages mirrors or impersonation clones (such as `kingakov2908/USBAnywhere`, `kingakov2908.github.io`, `Sabinsuborderhyperoartia354/USBAnywhere-Android`, or `sabinsuborderhyperoartia354.github.io`). Always verify SHA-256 checksums.
+
+> **Why settle for a 1-device free limit or pay $49.00 per server?**
 > **SnakeUSBIP** connects **unlimited** remote USB peripherals over LAN, Wi-Fi, and Internet with **zero licensing fees**, **Microsoft WHQL-certified drivers**, and **tunable ultra-low latency**.
 
 Transform any Linux device (or Windows PC) into a high-performance Virtual USB Hub accessible from Windows 10 and 11. Compatible with **Raspberry Pi, Orange Pi, Banana Pi, Proxmox/HomeLab, Steam Deck, OpenWRT routers, CrealityBox**, and any ARM/x86 Linux server.
@@ -17,7 +20,8 @@ Transform any Linux device (or Windows PC) into a high-performance Virtual USB H
 [![Gitleaks Secret Scan](https://github.com/oscarlosu-lab/SnakeUSBIP/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/SnakeUSBIP/actions/workflows/security.yml)
 [![GitHub Pages](https://github.com/oscarlosu-lab/SnakeUSBIP/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/SnakeUSBIP/actions/workflows/pages.yml)
 [![Latest Release](https://img.shields.io/github/v/release/oscarlosu-lab/SnakeUSBIP?style=flat-square&logo=github&color=0ea5e9)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/latest)
-[![GitHub Downloads](https://img.shields.io/github/downloads/oscarlosu-lab/SnakeUSBIP/total?style=flat-square&logo=github&color=blue)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases)
+[![USBAnywhere Suite](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/oscarlosu-lab/oscarlosu-lab/main/badges/usbanywhere-suite.json&style=flat-square&logo=github)](https://github.com/oscarlosu-lab/USBAnywhere/releases)
+[![GitHub Downloads](https://img.shields.io/github/downloads/oscarlosu-lab/SnakeUSBIP/total?style=flat-square&logo=github&color=blue&label=SnakeUSBIP%20Downloads)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases)
 [![Last Commit](https://img.shields.io/github/last-commit/oscarlosu-lab/SnakeUSBIP?style=flat-square&color=10b981)](https://github.com/oscarlosu-lab/SnakeUSBIP/commits/main)
 [![Security Policy](https://img.shields.io/badge/Security-Policy%20%26%20Zero--Trust-10b981?style=flat-square&logo=shield&logoColor=white)](SECURITY.md)
 [![Code Signing](https://img.shields.io/badge/Code%20Signing-SignPath%20Foundation-6366f1?style=flat-square&logo=letsencrypt&logoColor=white)](CODE_SIGNING_POLICY.md)
@@ -41,10 +45,10 @@ The project continues to evolve through a mix of usability, interoperability, an
 
 ## ⚔️ Why Switch from VirtualHere to SnakeUSBIP?
 
-| Feature | **SnakeUSBIP v2.0.1** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
+| Feature | **SnakeUSBIP v2.0.2** | **VirtualHere** | **FlexiHub** | **USB Network Gate** |
 | :--- | :---: | :---: | :---: | :---: |
-| **Price & License** | **100% Free & Open Source (GPLv3)** | $49.00 USD / Server | ~$15–$30+ / mo SaaS | $159.00+ USD |
-| **Simultaneous Devices (Free)** | **♾️ Unlimited** | ⚠️ 1 Device Only | ❌ 20-min Trial / 1 Conn | ❌ Trial Expired |
+| **Price & License** | **100% Free & Open Source (GPLv3)** | Free (1 device) · $49+ / Server | ~$15–$30+ / mo SaaS | $159.00+ USD |
+| **Simultaneous Devices (Free)** | **♾️ Unlimited** | ⚠️ 1 Device (Free tier) | ❌ 20-min Trial / 1 Conn | ❌ Trial Expired |
 | **Account & Cloud Privacy** | **✅ 100% Offline / Zero Account** | ✅ Local License | ❌ Mandatory Cloud Login | ✅ Offline License |
 | **1-Click Linux Server Setup** | ✅ **Built-in SSH & `udev` Hotplug Auto-Installer** | ❌ Manual CLI setup | ⚠️ Closed Binary Daemon | ❌ Proprietary daemon |
 | **Windows Kernel Communication** | ✅ **Direct Native VHCI IOCTL + Push Events** | ✅ Native Client/Driver | ✅ Proprietary Service | ✅ Proprietary Service |
@@ -58,15 +62,17 @@ The project continues to evolve through a mix of usability, interoperability, an
 
 ## 🎯 Built for the Communities Left Behind by Paywalls
 
-1. 🎮 **Cloud Gaming, Moonlight / Sunshine & Steam Deck**
-   Pass Xbox/DualSense controllers (with full rumble, adaptive triggers, and audio), wireless headset dongles, and keyboards from your living room Raspberry Pi or handheld directly to your gaming rig.
-2. 🏎️ **SimRacing & Flight Simulators (HOTAS / VR)**
-   Connect steering wheels, load-cell pedals, shifters, button boxes, and VR trackers simultaneously over Ethernet using **Low-Latency WSK mode** without hitting a 1-device paywall.
-3. 🖨️ **3D Printing (Klipper, Mainsail, OctoPrint, CrealityBox)**
+1. 🔥 **Laser Cutters & Engravers (LightBurn, GRBL, Ruida + Overhead Camera)**
+   Share your diode or CO2 laser (`CH340`, `CP2102`, `FT232R`, xTool, Sculpfun, Ortur, Creality Falcon, OMTech) together with your overhead alignment camera over Wi-Fi or VPN with zero mid-burn disconnects. 👉 **[Read the Laser & 3D Printing Guide](docs/LASER_3D_PRINTING_EN.md)** ([Web Guide](https://oscarlosu-lab.github.io/SnakeUSBIP/laser-3d-printing.html)).
+2. 🖨️ **3D Printing (Klipper, Marlin, Prusa, Creality, OctoPrint, OrcaSlicer / Cura)**
    Bridge multiple USB webcams, ADXL345 resonance accelerometers, and printer mainboards effortlessly.
-4. 🖥️ **HomeLab, Proxmox & Self-Hosted**
+3. 🎮 **Cloud Gaming, Moonlight / Sunshine & Steam Deck**
+   Pass Xbox/DualSense controllers (with full rumble, adaptive triggers, and audio), wireless headset dongles, and keyboards from your living room Raspberry Pi or handheld directly to your gaming rig.
+4. 🏎️ **SimRacing & Flight Simulators (HOTAS / VR)**
+   Connect steering wheels, load-cell pedals, shifters, button boxes, and VR trackers simultaneously over Ethernet using **Low-Latency WSK mode** without hitting a 1-device paywall.
+5. 🖥️ **HomeLab, Proxmox & Self-Hosted**
    Attach Zigbee/Z-Wave coordinators, hardware security keys, and license dongles (AutoCAD, iLok, eToken) over LAN or Tailscale VPN.
-5. 🥽 **Virtual Reality & Facial Tracking (HTC Vive Facial Tracker, VRChat, Quest)**
+6. 🥽 **Virtual Reality & Facial Tracking (HTC Vive Facial Tracker, VRChat, Quest)**
    Stream uncompressed 60 FPS dual IR camera streams into VRCFaceTracking (VRCFT) with **Zero-Copy mode** and **Start Minimized to Tray** automation without the stuttering or disconnects common in VirtualHere. 👉 **[Read the VR Facial Tracker Optimization Guide](docs/VR_FACIAL_TRACKER_GUIDE_EN.md)**.
 
 ---
@@ -91,36 +97,25 @@ Connect your diode laser (GRBL/Ruida) and overhead alignment camera simultaneous
 
 ---
 
-## 🆕 What's New in v2.0.0
+## 🆕 What's New in v2.0.2
 
-- 🌐 **Complete EN/ES Localization (`#27`)**: Fixed duplicate `btn_pair` override, localized `PairServerDialog` and runtime logs, and added `[CustomMessages]` to Client and Server Windows installers.
-- 🔍 **CIDR-Aware LAN Subnet Scanning (`#28`)**: Uses actual `IPv4Mask` (`/22`, `/23`, `/25`, etc.) for host enumeration and real subnet broadcast probes instead of assuming `/24`.
-- 🏷️ **Dynamic Version Display**: Shows current assembly version consistently across Client, Server, macOS, and Android.
+- ➡️ **Move to USBAnywhere**: The update notice now offers USBAnywhere on Windows, Linux, macOS and Android.
+- 🔌 **USB Device in Use (Windows)**: The client now says so clearly instead of waiting for more than a minute.
+- 📱 **Android USB Permission**: Requested when the server starts, only for devices you already chose to share.
 
-## 🆕 What's New in v2.0.0
-- 🔐 **Zero-Config 6-Digit / `UA2:` Pairing & Pinned TLS 1.3 Tunneling** - Unified pairing UI/CLI (`PairServerDialog`, `WanMeshCard`, `snakeusbip-ctl pair`), `BindAddress` scoping, and automatic loopback TLS bridging.
-- 🎬 **Multi-Provider Streaming Handoff & Multi-Session Isolation** - Supports **Sunshine, Apollo, Vibeshine, Vibepollo, Parsec, and Steam Remote Play**, `only-during-stream` device modes, and WTS session port ownership.
-- 🧩 **Loopback REST API, 6-Tool MCP Server & macOS `IOUSBHost`** - Local API (`127.0.0.1:13241`), `snakeusbip-mcp.py`, `SnakeUSBIP.Server.Mac` real `IOUSBHost` + `AVAudioEngine` mic, Smart Favorites `[Rev:XXXX]`, and Driver `0.9.8.2` dual-ABI readiness.
+### Since v2.0.1
 
-## 🆕 What's New in v2.0.0
+- 🎬 **Stream-Only Favorites**: They stay detached once the stream ends. If your streaming program is not recognized (for example, Virtual Desktop), choose the `always` mode.
+- 🐧 **Linux `snakeusbip-ctl`**: `attach`, `detach` and `suspend` no longer fail when a device is already attached.
 
-- 📌 **Kernel Boot Persistence & Retry Control (`VhciNativeClient.cs`)** - Persist attached USB devices in `usbip2_ude` across Windows reboots and cancel active kernel attach retries from the context menu.
-- 🏷️ **Custom USB Serial Numbers & Virtual Hub Ports (`KernelConfigService.cs`)** - Assign persistent custom `Serial` strings per device and configure Virtual Hub USB 2.0 / USB 3.0 port capacity (`30` / `30` default).
-- 🩺 **One-Click Diagnostics Bundle (`KernelDiagnosticsService.cs`)** - Export a `.zip` diagnostics archive containing driver state, imported VHCI ports, hub configuration, and logs.
-- 🔒 **Control Plane & Android Hardening (`snakeusbip-ctl`, `ControlServer.swift`, `SunshineHandoffServer.kt`)** - Optional `allowed_ips` whitelist and constant-time HMAC `control_token` on TCP `3241`, UAS external SSD warnings, and optional Sunshine webhook token authentication on Android port `3242`.
+### Since v2.0.0
 
-## 🆕 What's New in v2.0.0 (SnakeUSBIP Multiplatform Suite)
+- 🔐 **Mutual TLS 1.3 / 1.2 Secure Pairing (`#48`)**: Per-server pairing over TCP `3243` on Windows, Linux and Android, with SHA-256 pinning, instant revoke/forget and 15 languages.
+- 🪟 **100% Native Windows Client & Server**: No `usbipd-win` or other third-party user-space software; only the untouched signed kernel drivers.
+- 💾 **More Reliable Android USB Storage** and an opt-in persistent USB permission filter (FTDI, Xilinx, ASIX and common classes).
+- 🎨 **Refreshed UI**: `English ↔ System` toggle (15 languages) and 1-click Zero-Leak diagnostics.
 
-- ⚡ **Direct Kernel VHCI IOCTL & Real-Time Push Events (`VhciNativeClient.cs`)** - Communicates directly with the `usbip2_ude` Windows kernel driver via Win32 `DeviceIoControl` and async overlapped `ReadFile` events (eliminating third-party CLI executables, regex parsing, and per-call SHA-256 checks, with Windows 11 tray icon sizing).
-- ⌨️ **Global Hotkey (`Ctrl+Alt+D`) & Headless CLI Controls** - Instantly release all remote USB peripherals via configurable hotkey, tray `Disconnect All`, or headless CLI flags (`--disconnect-all`, `--disconnect <port>`, `--quit`).
-- 🐧 **Universal Linux Client Mode (`snakeusbip-ctl` v2.0.0)** - Full client support on Linux (SteamOS, Bazzite, Ubuntu, Debian, Mint, Arch, Fedora) via `vhci_hcd` with automatic **On-Demand Dynamic Binding (`TCP 3241` `LIST`/`BIND`/`UNBIND`)** (`scan`, `remote`, `connect`, `disconnect`, `ports` + interactive Dashboard `[9]` / `[0]`).
-- ⌨️ **Android USB Keyboard, String Fallback & Pure HID Enumeration Fix (`UrbSession.kt`)** - Accurate Full/Low/High-Speed deduction (`deduceSpeed`), `URB_SHORT_NOT_OK` clearance, `rawDescriptors` fallback (`0x01`/`0x02`/`0x03`/`0x21`), `bInterval == 0` sanitizer, synthesized `0x22` HID Report Descriptors, and benign `SET_IDLE`/`SET_PROTOCOL` completion for Windows UDE clients.
-- 📺 **Android TV / Nvidia Shield D-Pad & Gamepad Navigation (`TvFocus.kt`)** - Full remote-control and gamepad focus navigation across all tabs, switches, and device cards.
-- 🎮 **DualSense Audio Interface De-Authorization & Raspberry Pi `dwc_otg` Diagnostics** - Class-based `udev` rule (`ENV{DEVTYPE}=="usb_interface", ATTRS{idVendor}=="054c", ATTR{bInterfaceClass}=="01", ATTR{authorized}="0"`) preventing `usbip_host` isochronous audio panics across all DualSense (`0ce6`/`0df2`) firmware revisions.
-- ⚡ **1-Click SSH & Plug & Play Server Auto-Setup** - Turn any Raspberry Pi, Debian, or Ubuntu machine into a ready-to-use USB over IP server with automatic On-Demand dynamic export.
-- 🏎️ **Interactive Dual Performance Modes (`⚡ Mode: Zero-Copy` / `🏎️ Mode: Low-Latency`)** - Switch between `zero-copy` (high bandwidth storage/video) and `low-latency` (fast WSK event callbacks for HID/gaming/SimRacing) directly from the status bar.
-- 🛡️ **Certified WHQL Drivers** - Official Microsoft-certified drivers for Windows 10/11 x64 with full Core Isolation (HVCI) support.
-- 📦 **Hybrid Portable & Installer Mode** - ZIP releases store config locally; the hardened Inno Setup installer uses `%AppData%\SnakeUSBIP` and supports quiet `--minimized` Windows startup.
+> 📜 Full history of previous versions: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -134,7 +129,7 @@ Connect your diode laser (GRBL/Ruida) and overhead alignment camera simultaneous
 - ⭐ **Favorites & Auto-Reconnect** - Save devices with automatic 3-attempt reconnection and per-device latency profiles
 - 📋 **Detailed Hardware Info & Renaming** - Real-time VID:PID, vendor lookup for 25,000+ USB devices, and custom device names
 - 🎨 **Modern Native GUI** - Fast .NET 9 WPF interface with live Dark and Light themes
-- 🌐 **Multi-language** - Instant switching between English and Spanish
+- 🌐 **Multi-language (15 Languages)** - Auto-detects system language with a 1-click **English ↔ System** toggle and RTL Arabic support
 - 🔄 **Secure Auto-Update** - Verifies GitHub releases with mandatory SHA-256 cryptographic checks (`SHA256SUMS.txt`)
 
 ---
@@ -142,14 +137,14 @@ Connect your diode laser (GRBL/Ruida) and overhead alignment camera simultaneous
 ## 📦 Installation
 
 ### Option 1: Portable (No installation required)
-1. Download from [SnakeUSBIP Releases (v2.0.1)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.1):
-   - **Windows x64 (Client + Server Portable)**: `SnakeUSBIP_v2.0.1_Portable_win-x64.zip`
+1. Download from [SnakeUSBIP Releases (v2.0.2)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.2):
+   - **Windows x64 (Client + Server Portable)**: `SnakeUSBIP_v2.0.2_Portable_win-x64.zip`
 2. Extract the ZIP to any folder
 3. Run `SnakeUSBIP.exe` as Administrator
 4. Done!
 
 ### Option 2: Installer (x64 Recommended)
-1. Download `SnakeUSBIP_Setup_v2.0.1.exe` (Client) or `SnakeUSBIP-Server_Setup_v2.0.1.exe` (Server) from [SnakeUSBIP Releases (v2.0.1)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.1)
+1. Download `SnakeUSBIP_Setup_v2.0.2.exe` (Client) or `SnakeUSBIP-Server_Setup_v2.0.2.exe` (Server) from [SnakeUSBIP Releases (v2.0.2)](https://github.com/oscarlosu-lab/SnakeUSBIP/releases/tag/v2.0.2)
 2. Run the installer as Administrator
 3. Follow the installation wizard
 
@@ -176,6 +171,13 @@ curl -fsSL https://raw.githubusercontent.com/oscarlosu-lab/SnakeUSBIP/main/scrip
 ```
 > 💡 **100% Plug & Play (Like VirtualHere!):** Installs `usbipd`, creates a `systemd` service, and adds a **`udev` hotplug rule** that **automatically exports any USB device as soon as you plug it into your Raspberry Pi/Linux server** — zero manual `usbip bind` commands required!
 
+**Update an existing Linux / Raspberry Pi Server:**
+```bash
+snakeusbip-ctl update --check      # Check if a newer server/control-suite version is available
+sudo snakeusbip-ctl update         # Update snakeusbip-ctl, systemd units & udev rules (preserves /etc/snakeusbip)
+sudo snakeusbip-ctl update --force # Force reinstall even if already on the latest version
+```
+
 ### 🐳 Docker / HomeLab / NAS Server (`docker-compose.yml`)
 Run a Plug & Play USB/IP server on **Unraid, TrueNAS, Synology, or Proxmox** using [`docker/docker-compose.yml`](docker/docker-compose.yml):
 ```bash
@@ -192,15 +194,21 @@ sudo snakeusbip-ctl ports                 # List currently attached virtual USB 
 sudo snakeusbip-ctl disconnect all        # Detach client port(s) & release back to remote host
 ```
 
-### 🎮 Moonlight / Sunshine / Playnite CLI Automation & Global Hotkey
-Automate controller, wheel, or headset attachment & instant emergency teardown:
+### 🎮 Moonlight / Sunshine / Apollo / Playnite CLI Automation & Global Hotkey
+Automate controller, wheel, or dongle attachment in Sunshine/Apollo **Do / Undo** app commands (supports IP, hostname/mDNS, MAC address, BusID, or `VID:PID`):
 ```powershell
-SnakeUSBIP.exe --minimized --connect 192.0.2.50 1-1.4   # Connect silently in tray
-SnakeUSBIP.exe --disconnect-all                           # Detach all ports cleanly
-SnakeUSBIP.exe --disconnect 1                             # Detach specific VHCI port
-SnakeUSBIP.exe --quit                                     # Graceful detach & exit running instance
+# Do Command (stream start): attach by IP, mDNS hostname, MAC, BusID, or VID:PID (e.g. Xbox Wireless Adapter 045e:02fe)
+SnakeUSBIP.exe --minimized --connect 192.0.2.50 1-1.4              # Connect silently in tray
+SnakeUSBIP.exe --minimized --connect usbip-host.local 045e:02fe    # Connect by mDNS hostname + VID:PID
+SnakeUSBIP.exe --minimized --connect dc:a6:32:aa:bb:cc 1-1.4       # Connect by MAC address (ARP)
+
+# Undo Command (stream end) / manual teardown
+SnakeUSBIP.exe --disconnect-all                                    # Detach all ports cleanly
+SnakeUSBIP.exe --disconnect 1                                      # Detach specific VHCI port
+SnakeUSBIP.exe --quit                                              # Graceful detach & exit running instance
 ```
 > ⌨️ **Global Emergency Hotkey:** Press **`Ctrl+Alt+D`** anytime (configurable via `DisconnectAllHotkey` in `config.json`) or right-click the Tray icon → **Disconnect all** to immediately release every remote device and cancel pending reconnects.
+> 🎧 **Android TV / Nvidia Shield — USB Audio Dongles (No-Root):** Grant the Android USB Host permission prompt with D-pad navigation; after deep sleep/suspend Android TV may reset OTG bus power (enable **Auto-Share** on remembered devices or wake/replug the dongle). Isochronous audio runs over the rootless `usbfs` bridge, so high-bandwidth UAC2 24-bit/multi-channel headsets or OS audio-HAL grabs may still encounter dropouts without root.
 
 ### 🌐 Internet Connection (VPN)
 1. Install **[Tailscale](https://tailscale.com/download)** on Windows and your server
@@ -234,11 +242,24 @@ See [docs/RASPBERRY_PI_SERVER_EN.md](docs/RASPBERRY_PI_SERVER_EN.md) for complet
 
 ---
 
+## ❓ FAQ
+
+- **When should I use `Low-Latency (WSK)` vs `Zero-Copy`?**
+  - Use **`Low-Latency (WSK)`** for interactive HID/gaming devices (controllers, racing wheels, VR trackers, mice/keyboards, DualSense haptics) where minimal latency matters most.
+  - Use **`Zero-Copy`** for throughput-heavy or buffered peripherals (mass storage, webcams/alignment cameras, 3D printers / Klipper) to reduce CPU overhead.
+- **Why do I get ghost inputs with HOTAS (e.g., Logitech X56) on Raspberry Pi 4 or Zero 2 W?**
+  - Older Pi boards share a single xHCI USB host controller across ports, which can saturate or cause ghost inputs under heavy simultaneous polling. **Raspberry Pi 5** (with independent xHCI controllers via RP1) avoids this issue. For Pi 4, connect via an external powered USB 3.0 hub and reduce polling/concurrent load.
+- **Why doesn't my device connect when VirtualHere or a similar program is installed?**
+  - VirtualHere, USB Network Gate, FlexiHub, USB Redirector or `usbipd-win` can keep a device for themselves, even in the background as a Windows service. SnakeUSBIP names the program in its activity log if it finds one running: close it (or stop its service in `services.msc`), replug the device and share it again.
+
+---
+
 ## 📚 Documentation & Technical Manuals
 
 | Guide | Description | Language |
 |---|---|---|
 | **[Security Policy](SECURITY.md)** | Zero-Trust defense, WHQL drivers & Authenticode validation | [English](SECURITY.md) · [Español](SECURITY_ES.md) |
+| **[Laser & 3D Printing Guide](docs/LASER_3D_PRINTING_EN.md)** | LightBurn lasers, overhead cameras, GRBL/Ruida & 3D printers | [English](docs/LASER_3D_PRINTING_EN.md) · [Español](docs/LASER_3D_PRINTING_ES.md) |
 | **[Privacy Policy](PRIVACY.md)** | Zero-telemetry, zero-tracking, P2P & local storage governance | [English](PRIVACY.md) · [Español](PRIVACY_ES.md) |
 | **[Windows Client Manual](docs/USAGE_EN.md)** | Comprehensive UI navigation, latency modes & shortcuts | [English](docs/USAGE_EN.md) · [Español](docs/USAGE_ES.md) |
 | **[Desktop Server Guide](server-windows/README.md)** | Unified Windows (.NET 9) & macOS (Swift) server suite | [English](server-windows/README.md) · [Español](server-windows/README_ES.md) |
@@ -273,8 +294,9 @@ See [LICENSE](LICENSE) for full legal terms and conditions.
 | Component | Platform / Role | Description |
 |---|---|---|
 | **[SnakeUSBIP Client](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🖥️ Windows 10/11 (x64 / ARM64) | Connect to remote USB devices with WHQL drivers & WSK engine |
-| **[SnakeUSBIP Server](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🌐 Windows & 🍎 macOS | Windows USB/IP server; macOS currently supports device discovery/listing only, with USB transfers disabled |
+| **[SnakeUSBIP Server](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 🌐 Windows & 🍎 macOS | 100% native Windows USB/IP server (signed VBoxUSB drivers) & macOS Swift IOUSBHost server |
 | **[SnakeUSBIP Android](https://github.com/oscarlosu-lab/SnakeUSBIP)** | 📱 Android & Android TV | Rootless USB/IP server, Sunshine handoff & DualSense haptics |
+| **[ha-neat-scanner (Community HACS)](https://github.com/skyu0221/ha-neat-scanner)** | 🏠 Home Assistant | Rootless Neat ADF document scanner integration over USB/IP |
 | **[Official Website](https://oscarlosu-lab.github.io/SnakeUSBIP/)** | 🌍 Web Portal | Interactive guides, documentation & download hub |
 | **[Reddit Community](https://www.reddit.com/r/UsbAnywhere/)** | 💬 r/UsbAnywhere | Support, discussions, community setups & announcements |
 | **[Support on Ko-fi](https://ko-fi.com/oscarlosu)** | ☕ Community | Support hosting, driver testing & open-source engineering |
@@ -287,11 +309,33 @@ If SnakeUSBIP helped your sim rig, cloud gaming, or 3D printing setup, consider 
 
 ---
 
+
+## 📸 Screenshots (v2.0.0)
+
+| Windows Client (Dark) | Windows Client (Light) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 Windows Dark](docs/assets/captures/capture_01_mainwindow_dark.png) | ![SnakeUSBIP v2.0.0 Windows Light](docs/assets/captures/capture_04_mainwindow_light.png) |
+
+| mTLS 1.3 Mutual Pairing (Port 3243) | Linux Desktop GUI (Avalonia) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 mTLS Pairing](docs/assets/captures/capture_05_mtls_pairing.png) | ![SnakeUSBIP v2.0.0 Linux GUI](docs/assets/captures/capture_06_linux_gui.png) |
+
+| Windows Server (Dark) | Windows Server (Light) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 Server Dark](docs/assets/captures/capture_07_server_dark.png) | ![SnakeUSBIP v2.0.0 Server Light](docs/assets/captures/capture_07_server_light.png) |
+
+| SSH Linux / Raspberry Pi Wizard | VPN Peer Discovery (Tailscale / ZeroTier) |
+|---|---|
+| ![SnakeUSBIP v2.0.0 SSH Setup](docs/assets/captures/capture_02_ssh_dialog.png) | ![SnakeUSBIP v2.0.0 VPN Peers](docs/assets/captures/capture_03_vpn_dialog.png) |
+
+> **Key highlights in v2.0.0**: Full feature parity with USBAnywhere v4.0.0 — mutual TLS 1.3/1.2 pairing, unified Linux desktop GUI (Avalonia), native WHQL `usbip2_ude` & VBoxUSB 7.2.24 drivers, 15 languages, and 1-click redacted diagnostics.
+
 ## 🙏 Credits
 
 | Project | Author | Contribution |
 |---------|--------|--------------|
-| [usbip-win2](https://github.com/vadimgrn/usbip-win2) | **Vadim Grn** | Microsoft-signed USB/IP drivers (WHQL certified). Core of the Windows client. |
+| [usbip-win2](https://github.com/vadimgrn/usbip-win2) | **Vadim Grn** | Untouched Microsoft WHQL-signed USB/IP UDE kernel drivers (`usbip2_ude` / `usbip2_filter`). |
+| **Community & Testers** | **[@drowhunter](https://github.com/drowhunter)**, **[@Syntax-Read3r](https://github.com/Syntax-Read3r)**, **[@DaydreamerPP](https://github.com/DaydreamerPP)**, **[@wzb19880917](https://github.com/wzb19880917)**, **[@MoisQT](https://github.com/MoisQT)**, **[@chinalaunchkit](https://github.com/chinalaunchkit)**, **[@drxenonbloom](https://github.com/drxenonbloom)**, **[@zer0ish](https://github.com/zer0ish)**, **[@50P15](https://github.com/50P15)**, **[@C-Losch](https://github.com/C-Losch)**, **@MaestroLiendre**, **r/UsbAnywhere** | mTLS secure pairing inspiration (`#48`), Android persistent USB `device_filter.xml` inspiration, Windows Server startup crash report (`#20`), Android Auto-Share `BIND`/`UNBIND` fix (`#19`), Simplified Chinese (`zh-CN`) localization review (`#35`), multi-user teams & custom ports (`#44`/`#45`), VID:PID favorites (`#41`), OEM controller naming, PR improvements, and real-hardware validation. |
 | [OctoWrt](https://github.com/ihrapsa/OctoWrt) | **ihrapsa** | Original OpenWrt guide for CrealityBox. Inspiration for embedded device support. |
 | [OctoWrt Fork](https://github.com/shivajiva101/OctoWrt) | **ShivaJiva** | Active OctoWrt maintenance. Updated releases for CrealityBox. |
 | [USB/IP](https://www.kernel.org/doc/html/latest/usb/usbip_protocol.html) | **Linux Kernel** | Original USB/IP protocol |

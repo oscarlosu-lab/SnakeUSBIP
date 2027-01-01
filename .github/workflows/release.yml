@@ -389,36 +389,24 @@ jobs:
           files: |
             final-dist/*
           name: "${{ steps.vars.outputs.release_title }}"
-          generate_release_notes: true
+          # Keep this short: older versions show the whole text inside the update window.
+          generate_release_notes: false
           body: |
-            > [!IMPORTANT]
-            > **Migration Notice — Moving to [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere):** `SnakeUSBIP` is currently being migrated into **USBAnywhere**. `SnakeUSBIP` serves as the staging/testing branch where new improvements are introduced before full stabilization, while **[USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)** is the final, recommended production product.
+            # SnakeUSBIP ${{ steps.vars.outputs.tag }}: last version, now USBAnywhere
 
-            ## 🐍 SnakeUSBIP ${{ steps.vars.outputs.tag }} — Multiplatform Ecosystem
-            
-            100% Free and Open Source (GNU GPLv3).
-            Official hardened multiplatform builds published by `oscarlosu-lab`.
-            
-            ### 📦 Paquetes Oficiales Incluidos
-            * **Windows Client**: `SnakeUSBIP_Setup_v${{ steps.vars.outputs.version }}.exe` (Instalador completo con drivers y filtros UDE)
-            * **Windows Server**: `SnakeUSBIP-Server_Setup_v${{ steps.vars.outputs.version }}.exe` (Instalador dedicado para servidor Windows)
-            * **Windows Portable**: `SnakeUSBIP_v${{ steps.vars.outputs.version }}_Portable_win-x64.zip` (Cliente + Servidor ReadyToRun sin instalación)
-            * **macOS Server**: `SnakeUSBIP-Server-macOS-v${{ steps.vars.outputs.version }}.tar.gz` & `SnakeUSBIP-Server-macOS-App-v${{ steps.vars.outputs.version }}.zip` (Servidor Swift y app bundle para Apple Silicon / Intel)
-            * **Linux Client & Server**: `SnakeUSBIP-Server-Linux-v${{ steps.vars.outputs.version }}.tar.gz` (Cliente `vhci_hcd` + Servidor `usbip_host` universal y servicio systemd)
-            * **Linux Desktop GUI**: `SnakeUSBIP-Linux-linux-x64-v${{ steps.vars.outputs.version }}.tar.gz` & `snakeusbip_${{ steps.vars.outputs.version }}_amd64.deb` (App nativa .NET 9 + Avalonia con soporte Polkit, TrayIcon, temas y 15 idiomas)
-            * **Android App**: `SnakeUSBIP-Android-v${{ steps.vars.outputs.version }}.apk` (App servidor rootless para dispositivos Android)
-            
-            ### 🔒 Verificación Criptográfica de Integridad (SHA-256)
-            Todos los binarios cuentan con atestación de procedencia **Sigstore ($0)** registrada públicamente:
-            ```bash
-            sha256sum -c SHA256SUMS.txt
-            ```
-            
-            ### ⚖️ Licencia y Marca
-            * **SnakeUSBIP** es un proyecto de `oscarlosu-lab` bajo licencia **GNU GPLv3**.
-            
-            ---
-            ☕ **Apoya este proyecto libre**: [Ko-fi](https://ko-fi.com/oscarlosu)
+            **SnakeUSBIP continues as [USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere).** After installing this version, its update notice offers USBAnywhere.
+
+            - **Windows:** the USBAnywhere installer keeps your settings and favorites.
+            - **Android:** USBAnywhere is a separate app. Set it up, then uninstall SnakeUSBIP.
+            - **Linux and macOS:** the notice offers the USBAnywhere download.
+
+            It also includes the fixes of USBAnywhere 4.0.1.
+
+            [Full changelog](https://github.com/oscarlosu-lab/SnakeUSBIP/blob/main/CHANGELOG.md)
+
+            Thanks to [@MoisQT](https://github.com/MoisQT) for the reports and testing.
+
+            [Support on Ko-fi](https://ko-fi.com/oscarlosu)
           # Drafts are published by hand after testing the packages on real hardware.
           draft: true
           prerelease: ${{ steps.vars.outputs.is_prerelease == 'true' }}

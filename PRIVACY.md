@@ -36,7 +36,7 @@ We believe that software tools, especially low-level networking and hardware uti
 
 ### 2.3. Software Update Checks
 * When checking for updates (either manually or via the update check setting), SnakeUSBIP sends a secure HTTPS GET request to the public GitHub API:
-  `https://api.github.com/repos/oscarlosu-lab/SnakeUSBIP/releases/latest`
+  `https://api.github.com/repos/oscarlosu-lab/USBAnywhere/releases/latest` (or `USBAnywhere-Server` / `USBAnywhere-Android`, depending on the app)
 * Only standard anonymous HTTP headers provided by your operating system are sent to GitHub. No personal data, device identifiers, or usage statistics are attached.
 
 ---
