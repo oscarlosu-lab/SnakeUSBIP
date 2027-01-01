@@ -79,6 +79,9 @@ jobs:
           echo "Scanning Linux & macOS shell scripts..."
           shellcheck --severity=error scripts/*.sh server/scripts/*.sh client/packaging/linux/*.sh
 
+      - name: Run Linux CLI Tests (snakeusbip-ctl)
+        run: python3 server/tests/test_control_suite.py
+
       - name: Verify Python CLI Syntax (snakeusbip-ctl)
         run: |
           echo "Verifying Python syntax of control daemons..."
