@@ -5,6 +5,7 @@ using Xunit;
 
 namespace SnakeUSBIP.Server.Tests;
 
+[Collection("SettingsServiceMutations")]
 public class SettingsServiceTests
 {
     [Fact]
